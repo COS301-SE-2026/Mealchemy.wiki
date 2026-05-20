@@ -2,7 +2,7 @@
 
 ## Functional Requirements
 
-#### R1: Registration and Login
+### R1: Registration and Login
 
 - **R1.1** The system shall allow users to sign up for an account.
     - R1.1.1 Users should be able to signup with an email address and password. 
@@ -11,7 +11,7 @@
 
 ---
 
-#### R2: User Profile and Preference Management
+### R2: User Profile and Preference Management
 
 - **R2.1** The system shall allow users to store and update their profile details.
     - R2.1.1 Set their display name. 
@@ -28,7 +28,7 @@
 
 ---
 
-#### R3: Vault Creation and Management
+### R3: Vault Creation and Management
 
 - **R3.1** The system shall have a global recipe vault.
    - R3.1.1 The system shall allow users to publish standardised recipes to the global vault.

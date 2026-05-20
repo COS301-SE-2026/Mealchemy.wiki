@@ -5,20 +5,20 @@
 ### R1: Registration and Login
 
 - **R1.1** The system shall allow users to sign up for an account.
-    - R1.1.1 Users should be able to signup with an email address and password. 
+   - R1.1.1 Users should be able to signup with an email address and password. 
 - **R1.2** The system shall allow users to log into their account.
-   - R1.1.2 Users should be able to log into their account with their email address and password.
+   - R1.2.1 Users should be able to log into their account with their email address and password.
 
 ---
 
 ### R2: User Profile and Preference Management
 
 - **R2.1** The system shall allow users to store and update their profile details.
-    - R2.1.1 Set their display name. 
-    - R2.1.2 Set their profile picture.
-    - R2.1.3 Set their preferred unit of measurement (imperial or metric).
-    - R2.1.4 Set the cooking equipment they have available to them.
-    - R2.1.5 Set their preferred font size.
+   - R2.1.1 Set their display name. 
+   - R2.1.2 Set their profile picture.
+   - R2.1.3 Set their preferred unit of measurement (imperial or metric).
+   - R2.1.4 Set the cooking equipment they have available to them.
+   - R2.1.5 Set their preferred font size.
 
 - **R2.2** The system shall allow users to store and update their preferences.
    - R2.2.1 Set their dietary restrictions.
@@ -120,3 +120,55 @@
    - R5.5.2 Users will be able to restore an out of stock ingredient by updating its quantity.
 
 ---
+
+### R6: Recipe Recommendation and Generation
+
+- **R6.1** The system will generate recipe suggestions based on the user's pantry ingredients.
+- **R6.2** The system will consider user dietary restrictions, allergies, disliked ingredients, and flavour profile when generating recipes.
+- **R6.3** The system will identify which recipe ingredients are available in the user's pantry.
+- **R6.4** The system will identify which recipe ingredients are missing from the user's pantry.
+- **R6.5** The system will allow users to regenerate recipe suggestions.
+- **R6.6** The system will allow users to filter generated recipes by cuisine type, cooking time, dietary restriction, and serving size.
+
+---
+
+### R7: Guided Discovery
+
+- **R7.1** The system will provide a guided recipe discovery interface.
+   - R7.1.1 Users will be able to view one recipe suggestion card at a time.
+   - R7.1.2 Users will be able to like a recipe suggestion.
+   - R7.1.3 Users will be able to pass on a recipe suggestion.
+   - R7.1.4 Users will be able to preview full recipe details before liking or passing.
+   - R7.1.5 Users will be able to undo their most recent swipe action.
+   - R7.1.6 Users will be able to view recipes liked during the current discovery session.
+   - R7.1.7 Users will be able to save liked recipes to their vault.
+
+- **R7.2** The system will use discovery feedback to improve future recipe suggestions.
+
+---
+
+### R8: Shopping List Management
+
+- **R8.1** The system will generate a shopping list from missing recipe ingredients.
+- **R8.2** The system will exclude pantry ingredients that the user already has in sufficient quantity.
+- **R8.3** The system will allow users to add missing ingredients from multiple recipes to one shopping list.
+- **R8.4** The system will allow users to manually add custom shopping list items.
+- **R8.5** The system will allow users to remove shopping list items.
+- **R8.6** The system will allow users to check off purchased items.
+- **R8.7** The system will allow users to update their pantry from checked-off shopping list items.
+
+---
+
+### R9: Nutritional Information
+
+- **R9.1** The system will calculate nutritional information for recipes.
+- **R9.2** The system will display calories and macronutrient information for recipes.
+- **R9.3** The system will update nutritional information when recipe ingredients are edited.
+- **R9.4** The system will allow nutritional values to scale according to serving size.
+- **R9.5** The system will display a nutritional data accuracy disclaimer.
+
+---
+
+### R10: Session and Account Access Management
+
+- **R10.1** The system will allow users to log out of their account.

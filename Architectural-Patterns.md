@@ -1,6 +1,6 @@
 ## Architectural Patterns
 
-Mealchemy follows a layered N-tier architecture combined with a client-server communication model. The system is separated into presentation, business logic, data access, persistence, and recommendation-processing responsibilities. This separation of concerns improves maintainability, modularity, scalability, and independent development across frontend, backend, database, and recommendation components.
+Mealchemy follows a layered 4-tier architecture combined with a client-server communication model. The system is separated into presentation, business logic, data access, persistence, and recommendation-processing responsibilities. This separation of concerns improves maintainability, modularity, scalability, and independent development across frontend, backend, database, and recommendation components.
 
 ### Client-Server Architecture
 

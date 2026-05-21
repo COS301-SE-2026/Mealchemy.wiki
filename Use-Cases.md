@@ -77,3 +77,76 @@
 
 **TUCBW** the user opens the preferred units section in their profile.  
 **TUCEW** the user has selected and saved their preferred unit system, such as metric or imperial.
+
+
+## Recipe and Vault Editing Use Case Diagram
+
+---
+
+## 1: View Recipe Vault
+
+**TUCBW** the logged-in user navigates to their recipe vault. 
+**TUCEW** the user can see all saved recipes and folders in their personal vault.
+
+## 2: Create Recipe Folder
+
+**TUCBW** the logged-in user selects the option to create a new folder within their recipe vault and enters a folder name.
+**TUCEW** the new folder is created and appears in the user's vault, ready to have recipes moved into it.
+
+## 3: Upload Custom Recipe
+
+**TUCBW** the logged-in user selects the option to add a custom recipe and enters the recipe title, ingredients, steps, and an optional photo.
+**TUCEW** the recipe is saved to the user's personal vault and is immediately accessible.
+
+## 4: View Saved Recipe
+
+**TUCBW** the logged-in user selects a recipe from their vault. 
+**TUCEW** the full recipe details including title, ingredients, steps, and nutritional information are displayed.
+
+## 5: Edit Recipe
+
+**TUCBW** the logged-in user opens a saved recipe and selects the option to edit it. 
+**TUCEW** the user has updated one or more recipe fields and the changes are saved to their vault.
+
+## 6: Delete Recipe
+
+**TUCBW** the logged-in user selects the option to delete a recipe from their vault and confirms the action.
+**TUCEW** the recipe is permanently removed from the user's vault.
+
+## 7: Publish Recipe to Global Vault
+
+**TUCBW** the logged-in user opens a saved recipe and selects the option to publish it to the global vault. 
+**TUCEW** the recipe is marked as public and becomes visible to all users in the community repository.
+
+## 8: Save Recipe from Global Vault
+
+**TUCBW** the logged-in user browses the global vault and selects a recipe to save. 
+**TUCEW** a copy of the recipe is added to the user's personal vault and can be edited independently of the original.
+
+## 9: Manage Shared Vault
+
+**TUCBW** the logged-in user navigates to a shared vault they own.
+**TUCEW** the user can view the vault's current members, recipes, and folders, and access member and content management options.
+
+## 10: Add Member to Shared Vault
+
+**TUCBW** the logged-in user opens the member management section of a shared vault they own and enters the details of the user to add.
+**TUCEW** the specified user is added as a member of the shared vault and gains access to its contents.
+
+## 11: Remove Member from Shared Vault
+
+**TUCBW** the logged-in user opens the member management section of a shared vault they own and selects a member to remove. 
+**TUCEW** the selected user is removed from the shared vault and can no longer access its contents.
+
+## 12: Upload Recipe to Shared Vault
+
+**TUCBW** the logged-in user selects a recipe from their personal vault and chooses to upload it to a shared vault they belong to. 
+**TUCEW** the recipe is added to the shared vault and becomes accessible to all members of that vault.
+
+
+
+
+
+
+
+

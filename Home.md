@@ -13,11 +13,16 @@
 | [Introduction](Introduction) | Project background, motivation, and scope |
 | [Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |
 | [Use Cases](Use-Cases) | High-level use case diagrams and descriptions |
-| [User Stories & User Characteristics](User-Stories-User-Characteristics) | Intended users and how they interact with the system |
-| [Domain Model](Domain-model) | UML class diagram of the data model |
+| [User Stories](User-Stories-User-Characteristics) | Intended users and how they interact with the system |
 | [Architectural Diagram](Architectural-Diagram) | System architecture and component overview |
 | [Architectural Patterns](Architectural-Patterns) | Design and architectural pattern decisions |
+| [Design Patterns](Design-Patterns) | Design and architectural pattern decisions |
+| [Architectural Constraints](Architectural-Constraints) | Architectural Constraints |
+| [Domain Model](Domain-model) | UML class diagram |
 | [Quality Requirements](Quality-Requirements) | Performance, security, scalability targets |
+| [Technology Requirements](Technology-Requirements) | Technology Requirements |
+
+
 
 ---
 

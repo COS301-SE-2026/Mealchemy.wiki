@@ -9,7 +9,7 @@
     - **QR1.1.2** The recommendation engine shall return ranked recipe suggestions in 2 000 ms at p95.
     - **QR1.1.3** The Flutter appplication shall reach an interactive state within 3 seconds of cold-start.
 
-- **QR1.2** The system shall allow usable without an internet connection.
+- **QR1.2** The system shall allow basic usability without an internet connection.
     - QR1.2.1 Saved recipes and pantry data will be accessible offline via local caching.
     - QR1.2.2 Data will sync automatically once connectivity is restored.
 

@@ -23,6 +23,18 @@
 
 ---
 
+### Setup Guides
+
+- [Docker Setup](docker_setup)
+- [CI Setup](ci_setup)
+- [ACT Setup](act_setup)
+- [pgAdmin Setup](pgAdmin_setup)
+- [Security Setup](security_setup)
+- [Render Setup](render_setup)
+- [Design Spec Deployment](design_spec_deployment_setup)
+- [Wiki Submodule](wiki_submodule_setup)
+---
+
 ### Quick Links
 
 - [GitHub Project Board](https://github.com/orgs/COS301-SE-2026/projects/67)

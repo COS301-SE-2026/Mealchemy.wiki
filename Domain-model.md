@@ -1,1 +1,1 @@
-// look at srs demo 1 instructions
+## [View Domain Model](https://github.com/cos301-se-2026/Mealchemy/blob/main/diagrams/Domain-Model.pdf)

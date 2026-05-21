@@ -29,9 +29,9 @@
 | [CI Setup](ci_setup) | GitHub Actions pipeline overview and job breakdown |
 | [ACT Setup](act_setup) | Running the CI pipeline locally with act |
 | [pgAdmin Setup](pgAdmin_setup) | Connecting to the local database via pgAdmin |
-| [Security Setup](security_setup) | JWT, BCrypt, and environment variable configuration |
+| [Security Setup](security_setup) | Repo security measurements implace |
 | [Render Setup](render_setup) | Deployment configuration on Render |
-| [Design Spec Deployment](design_spec_deployment_setup) | Publishing the design spec to GitHub Pages |
+| [Design Spec Deployment](design_spec_deployment_setup) | Design Deployment setup to GitHub Pages |
 | [Wiki Submodule](wiki_submodule_setup) | Managing the wiki as a git submodule |
 
 ---

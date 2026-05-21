@@ -8,7 +8,7 @@ Mealchemy follows a client-server architecture. The mobile frontend acts as the 
 
 The frontend does not communicate directly with the database. All requests and data operations are routed through the backend to ensure security, validation, and consistent application behaviour.
 
-### Layered N-Tier Architecture
+### Layered 4-Tier Architecture
 
 The backend follows a layered structure where each layer has a specific responsibility:
 

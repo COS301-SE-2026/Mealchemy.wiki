@@ -2,7 +2,7 @@
 
 ---
 
-<img width="587" height="801" alt="Use Case 2 drawio" src="https://github.com/user-attachments/assets/fdab8f8c-3bac-4d2b-a497-cecb77c2c292" />
+<img width="587" height="763" alt="Use Case Diagrams-Page-2 drawio" src="https://github.com/user-attachments/assets/7ebbd080-43fa-439b-a5af-fbe88ee43478" />
 
 ---
 

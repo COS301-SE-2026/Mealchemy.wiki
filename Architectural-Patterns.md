@@ -20,11 +20,3 @@ The backend follows a layered structure where each layer has a specific responsi
 This pattern is used to keep the system modular and maintainable. Controllers do not directly access the database, and repositories do not contain business logic. This matches the backend architecture described in the project documentation, where requests move through Controller, Service, Repository, and Entity/Model layers.
 
 ---
-
-## Client-Server Architecture
-
-Mealchemy follows a client-server architecture. The mobile application acts as the client, while the backend acts as the server responsible for authentication, business logic, recommendation coordination, and data access.
-
-The frontend does not communicate directly with the database. All requests and data operations are routed through backend services to ensure security, validation, and consistent application behaviour.
-
-

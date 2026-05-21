@@ -1,54 +1,155 @@
-## Design Patterns
+# Design Patterns
 
-Mealchemy uses selected object-oriented design patterns to support modularity, extensibility, and maintainability.
+Mealchemy uses selected object-oriented design patterns to improve modularity, maintainability, extensibility, and separation of concerns across the frontend, backend, and recommendation systems.
 
-### Strategy Pattern
+The proposed participants and implementations described below are based on the current system design and domain model and may evolve as implementation progresses.
 
-The Strategy Pattern is used for recommendation and ingredient substitution logic. Mealchemy may need to support different recommendation strategies depending on the user’s pantry, dietary restrictions, flavour profile, nutritional goals, or discovery history.
+---
 
-Instead of hardcoding one recommendation algorithm, the system can define a common recommendation strategy interface and provide different implementations, such as:
-- Pantry-based recommendation strategy
-- Preference-based recommendation strategy
-- Nutrition-aware recommendation strategy
-- Discovery-history recommendation strategy
+## Strategy Pattern
 
-This allows the recommendation engine to switch or combine strategies without changing the rest of the system.
+### Purpose
 
-### Factory Method Pattern
+The Strategy Pattern is used when multiple interchangeable algorithms or processing approaches are required for the same operation.
 
-The Factory Method Pattern is used where the system needs to create different objects that share a common parent type.
+### Mealchemy Participants
 
-In Mealchemy, this applies to vault creation. A vault may be one of the following types:
-- Private Vault
-- Shared Vault
-- Global Vault
+- **Context:** RecommendationEngine
+- **Strategy Interface:** RecommendationStrategy
+- **Concrete Strategies:**
+  - PantryBasedRecommendationStrategy
+  - PreferenceBasedRecommendationStrategy
+  - NutritionBasedRecommendationStrategy
+  - DiscoveryHistoryRecommendationStrategy
+- **Supporting Domain Classes:**
+  - PantryIngredients
+  - UserPreferences
+  - Recipe
+  - DiscoverySwipe
+  - NutritionalInfo
 
-Instead of creating each vault type manually throughout the codebase, a vault factory can create the correct vault type based on the requested vault category. This matches the domain model where `Vault` is specialised into `Private`, `Shared`, and `Global`.
+### Use in Mealchemy
 
-The same pattern can also be applied to user role creation, where a user may be created as a general user or an admin.
+Mealchemy generates recipe recommendations using several forms of user context, including pantry contents, dietary restrictions, nutritional goals, flavour preferences, and discovery history.
 
-### Template Method Pattern
+The domain model includes classes such as PantryIngredients, UserPreferences, Recipe, DiscoverySwipe, and NutritionalInfo, all of which contribute to recommendation generation.
 
-The Template Method Pattern can be used for recipe processing workflows. Recipes may come from different sources, such as manually uploaded recipes, generated recipes, or community recipes, but they still follow the same overall processing steps:
+Using the Strategy Pattern allows the recommendation engine to switch between or combine different recommendation algorithms without changing the rest of the system.
 
-1. Validate recipe details.
-2. Process recipe ingredients.
-3. Process recipe steps.
-4. Save the recipe.
-5. Add the recipe to a vault or folder.
+---
 
-The shared workflow can be defined in a base recipe-processing class, while source-specific steps can be implemented by subclasses.
+## Factory Method Pattern
 
-### Observer Pattern
+### Purpose
 
-The Observer Pattern is useful where one change should trigger updates in dependent parts of the system.
+The Factory Method Pattern is used to create specialised object types while centralising object creation logic.
 
-In Mealchemy, pantry updates affect other features such as recipe recommendations and shopping lists. For example, when a pantry ingredient quantity changes, the system may need to update ingredient availability, recipe coverage, and generated shopping list suggestions.
+### Mealchemy Participants
 
-Using an observer-style approach helps keep dependent features updated without tightly coupling every feature directly to pantry management.
+- **Creator:** VaultFactory
+- **ConcreteCreator:** Vault
+- **Concrete Products:**
+  - Private
+  - Shared
+  - Global
 
-### Adapter Pattern
+### Use in Mealchemy
 
-The Adapter Pattern can be used for external service integration. Mealchemy may use external systems for AI recommendation support, nutritional data, shopping or pricing information, and media storage.
+The domain model shows Vault specialised into Private, Shared, and Global vault types.
 
-Each external service may expose data differently. Adapters can convert external responses into the internal format expected by Mealchemy. This prevents external API changes from spreading throughout the rest of the codebase.
+Instead of manually creating vault objects throughout the codebase, a VaultFactory can determine and instantiate the correct vault type based on user actions or system requirements.
+
+This improves maintainability and allows additional vault types to be introduced later without modifying the client code responsible for vault creation.
+
+The same pattern may also be applied to user role creation, where users may be instantiated as Admin or General User.
+
+---
+
+## Observer Pattern
+
+### Purpose
+
+The Observer Pattern is used when changes in one part of the system should automatically notify or trigger updates in dependent components.
+
+### Mealchemy Participants
+
+- **Subject:** PantryIngredients
+- **Observers:**
+  - ShoppingList
+  - RecommendationEngine
+  - DiscoverySession
+- **Related Domain Classes:**
+  - ShoppingListItem
+  - Recipe
+  - DiscoverySwipe
+
+### Use in Mealchemy
+
+Changes to pantry ingredients affect multiple areas of the system. For example:
+- ingredient availability may affect recipe recommendations,
+- shopping list generation may need updating,
+- discovery recommendations may change based on available ingredients.
+
+The domain model shows relationships between pantry management, recipes, shopping lists, and discovery systems.
+
+Using the Observer Pattern allows dependent systems to react to pantry updates without tightly coupling all components directly together.
+
+---
+
+## Adapter Pattern
+
+### Purpose
+
+The Adapter Pattern is used to integrate external systems while isolating the rest of the application from external API structures or protocol differences.
+
+### Mealchemy Participants
+
+- **Target Interface:** Internal recommendation and nutrition service interfaces
+- **Adapters:**
+  - AIRecommendationAdapter
+  - NutritionDataAdapter
+  - ShoppingPricingAdapter
+- **Adaptees:** External recommendation, nutrition, and pricing services
+
+### Use in Mealchemy
+
+Mealchemy integrates with external systems for recommendation support, nutritional analysis, and shopping or pricing information.
+
+Each external service may expose different request formats, authentication methods, or response structures. Adapter classes convert external responses into a consistent internal format used by Mealchemy services.
+
+This reduces coupling between the application and third-party systems and simplifies future API replacement or modification.
+
+---
+
+## Template Method Pattern
+
+### Purpose
+
+The Template Method Pattern is used when multiple workflows follow the same high-level process but differ in specific implementation steps.
+
+### Mealchemy Participants
+
+- **Abstract Template Class:** RecipeProcessor
+- **Concrete Implementations:**
+  - ManualRecipeProcessor
+  - GeneratedRecipeProcessor
+  - SharedVaultRecipeProcessor
+- **Related Domain Classes:**
+  - Recipe
+  - RecipeIngredient
+  - RecipeStep
+  - Vault
+
+### Use in Mealchemy
+
+Recipes may originate from different sources, including manually uploaded recipes, generated recipes, or recipes stored in shared vaults.
+
+Despite different sources, recipe processing generally follows the same sequence:
+1. Validate recipe data
+2. Process ingredients
+3. Process recipe steps
+4. Generate nutritional information
+5. Store the recipe
+6. Add the recipe to a vault
+
+The Template Method Pattern allows the shared processing structure to remain consistent while allowing source-specific processing behaviour to vary between implementations.

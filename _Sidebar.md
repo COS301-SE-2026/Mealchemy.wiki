@@ -4,22 +4,20 @@
 
 ---
 
-### Documentation
+### SRS Documentation
 
 - [Home](Home)
 - [Introduction](Introduction)
 - [Functional Requirements](Functional-Requirements)
 - [Use Cases](Use-Cases)
 - [User Stories](User-Stories-User-Characteristics)
-
----
-
-### Architecture
-
 - [Architectural Diagram](Architectural-Diagram)
 - [Architectural Patterns](Architectural-Patterns)
+- [Design Patterns](Design-Patterns)
+- [Architectural Constraints](Architectural-Constraints)
 - [Domain Model](Domain-model)
 - [Quality Requirements](Quality-Requirements)
+- [Technology Requirements] (Technology-Requirements)
 
 ---
 

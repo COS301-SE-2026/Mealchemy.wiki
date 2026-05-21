@@ -21,7 +21,7 @@
 
 ---
 
-## 🔗 Quick Links
+## Quick Links
 
 -  [GitHub Project Board](https://github.com/orgs/COS301-SE-2026/projects/67)
 -  [Design Documentation](https://cos301-se-2026.github.io/Mealchemy/)

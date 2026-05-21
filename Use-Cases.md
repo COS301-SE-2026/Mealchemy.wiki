@@ -143,6 +143,8 @@
 **TUCBW** the logged-in user selects a recipe from their personal vault and chooses to upload it to a shared vault they belong to.   
 **TUCEW** the recipe is added to the shared vault and becomes accessible to all members of that vault.
 
+Note: Will be added to throughout the next sprint
+
 
 
 

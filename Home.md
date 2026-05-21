@@ -1,1 +1,55 @@
-Welcome to the Mealchemy wiki!
+#  Mealchemy
+
+> An intelligent recipe management and discovery ecosystem - eliminating meal-time 
+> indecision by transforming your pantry into personalized, shoppable culinary experiences.
+
+---
+
+
+##  Wiki Navigation
+
+| Page | Description |
+|------|-------------|
+| [Introduction](Introduction) | Project background, motivation, and scope |
+| [Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |
+| [Use Cases](Use-Cases) | High-level use case diagrams and descriptions |
+| [User Stories](User-Stories-User-Characteristics) | Intended users and how they interact with the system |
+| [Architectural Diagram](Architectural-Diagram) | System architecture and component overview |
+| [Architectural Patterns](Architectural-Patterns) | Design and architectural pattern decisions |
+| [Design Patterns](Design-Patterns) | Design and architectural pattern decisions |
+| [Architectural Constraints](Architectural-Constraints) | Architectural Constraints |
+| [Domain Model](Domain-model) | UML class diagram |
+| [Quality Requirements](Quality-Requirements) | Performance, security, scalability targets |
+| [Technology Requirements](Technology-Requirements) | Technology Requirements |
+| [API Contracts](API-Contracts) | API Contracts |
+
+
+
+---
+
+### Setup Guides
+
+| Page | Description |
+|------|-------------|
+| [Docker Setup](docker_setup) | Running the full stack locally with Docker Compose |
+| [CI Setup](ci_setup) | GitHub Actions pipeline overview and job breakdown |
+| [ACT Setup](act_setup) | Running the CI pipeline locally with act |
+| [pgAdmin Setup](pgAdmin_setup) | Connecting to the local database via pgAdmin |
+| [Security Setup](security_setup) | Repo security measurements implace |
+| [Render Setup](render_setup) | Deployment configuration on Render |
+| [Design Spec Deployment](design_spec_deployment_setup) | Design Deployment setup to GitHub Pages |
+| [Wiki Submodule](wiki_submodule_setup) | Managing the wiki as a git submodule |
+
+---
+
+
+
+## Quick Links
+
+-  [GitHub Project Board](https://github.com/orgs/COS301-SE-2026/projects/67)
+-  [Design Documentation](https://cos301-se-2026.github.io/Mealchemy/)
+-  [Main Repository](https://github.com/cos301-se-2026/Mealchemy)
+
+---
+
+*Last updated: 21 May 2026 - Team PULSE*

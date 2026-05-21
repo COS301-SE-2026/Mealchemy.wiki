@@ -17,7 +17,7 @@
 - [Architectural Constraints](Architectural-Constraints)
 - [Domain Model](Domain-model)
 - [Quality Requirements](Quality-Requirements)
-- [Technology Requirements] (Technology-Requirements)
+- [Technology Requirements](Technology-Requirements) 
 
 ---
 

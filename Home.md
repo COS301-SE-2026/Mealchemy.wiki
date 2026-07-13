@@ -22,6 +22,10 @@
 | [Architectural Diagram](Architectural-Diagram) | System architecture and component overview |
 | [Technology Requirements](Technology-Requirements) | Technology Requirements |
 | [Use Cases](Use-Cases) | High-level use case diagrams and descriptions |
+| [User Manual](User-Manual) | How to use the app - screenshots and feature walkthroughs |
+| [Testing Policy Document](Testing-Policy-Document) | Testing standards, types, tools, and responsibilities |
+| [Coding Standards Document](Coding-Standards-Document) | Code style conventions and repository structure guidelines |
+| [Changelog](Changelog) | Version history and what changed each demo |
 
 
 

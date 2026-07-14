@@ -52,4 +52,63 @@ After signing in or creating an account, users can begin exploring the main feat
 Mealchemy uses a bottom navigation bar to help users move between the different components and features of the app. The navigation bar stays at the bottom of the screen so users can quickly switch between pages.
 
 The main navigation options are:
+* preference profile
+* dashboard
+* guided discovery
+* pantry
+* vault (private, shared, global)
+* recipe management
+* shopping list
+
+<img width="216" height="43" alt="Navbar" src="https://github.com/user-attachments/assets/d2a3d311-36d6-404b-ac88-f1b977df1b7c" />
+
+*Figure 4: Bottom navigation bar used to move between the main app sections.*
+
+To open a section, users tap the matching icon or label in the bottom navigation bar. The selected section is highlighted so users can see where they are in the app.
+
+## Feature Walkthroughs
+
+This section explains the main features available in Mealchemy. Each feature includes a short description, basic steps, and screenshots to help users understand how to use the app.
+
+### Dashboard
+
+The Dashboard is one of the main starting points in Mealchemy. It helps users browse recipe-related content and move into discovery features such as Guided Discovery.
+
+Users can access this page by selecting **Home** from the bottom navigation bar.
+
+<img width="212" height="470" alt="Dashboard" src="https://github.com/user-attachments/assets/bd4bb556-aead-480c-959a-17cfb6a6d5ed" />
+
+*Figure 5: Dashboard where users can begin exploring recipes.*
+
+#### How to Use the Dashboard
+
+1. Open the app and sign in.
+2. Select **Home** from the bottom navigation bar.
+3. Browse the recommended recipe discovery options shown on the screen.
+4. Select a recipe or discovery option to view more details.
+
+From the Dashboard, users can view recommended recipes, open recipe details, and manually add ingredients to their pantry.
+
+The Guided Discovery feature can also be accessed from the Dashboard area. This feature is explained later in the manual.
+
+### Discover
+
+The Discover page allows users to explore recipe recommendations and browse different meal ideas. Users can view popular categories, filter recipe content, and open recipe cards for more information.
+
+Users can access this page by selecting **Discover** from the bottom navigation bar.
+
+<img width="216" height="467" alt="Discover Dashboard" src="https://github.com/user-attachments/assets/a4ac7e18-8625-4824-819f-58ba6510a8d8" />
+
+*Figure 6: Discover page showing recipe categories and recommended meal ideas.*
+
+#### How to Use Discover
+
+1. Open the app and sign in.
+2. Select **Discover** from the bottom navigation bar.
+3. Browse the available recipe categories, such as Italian, Japanese, Indian, Mexican, and Chinese.
+4. Use the filter options, such as **Favourites**, **History**, **Following**, and **Trending**, to change the type of recipes shown.
+5. Tap a recipe card to view more details about that recipe.
+6. Select **View All** to see more recipes in a selected section.
+
+The Discover page helps users find meal inspiration by showing recipe ideas across different categories and cuisines.
 

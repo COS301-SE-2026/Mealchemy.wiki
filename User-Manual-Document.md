@@ -16,3 +16,31 @@ This manual covers how to:
 * store recipes in a vault
 * use guided recipe discovery
 * manage shopping lists
+
+## Getting Started
+
+This section explains how to open Mealchemy and begin using the app.
+
+### Opening the App
+
+When the user opens the Mealchemy app, they are taken to the welcome and login screen. From here, they can either log in with an existing account or create a new account.
+
+<img width="211" height="462" alt="Welcome and Login" src="https://github.com/user-attachments/assets/ecb7bd39-eae5-4c07-a184-1a4be320588b" />
+
+*Figure 1: Mealchemy welcome and login screen.*
+
+### Signing In
+
+To sign in, the user enters their email address and password, then selects the 'Log In' button. After successfully logging in, the user is redirected to the main app area.
+
+<img width="209" height="458" alt="Login details" src="https://github.com/user-attachments/assets/4f377a69-9e6f-4a41-a661-175c514f2784" />
+
+*Figure 2: Login form where users enter their email address and password.*
+
+### Creating an Account
+
+New users can create an account by selecting the 'Create Account' button. They will be asked to input their personal details before accessing the app.
+
+<img width="211" height="465" alt="Create Account with details" src="https://github.com/user-attachments/assets/52cda6b9-4b5e-4cee-a159-0539f28236cc" />
+
+*Figure 3: Create Account screen for creating a new Mealchemy account.*

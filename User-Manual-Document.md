@@ -44,3 +44,12 @@ New users can create an account by selecting the 'Create Account' button. They w
 <img width="211" height="465" alt="Create Account with details" src="https://github.com/user-attachments/assets/52cda6b9-4b5e-4cee-a159-0539f28236cc" />
 
 *Figure 3: Create Account screen for creating a new Mealchemy account.*
+
+After signing in or creating an account, users can begin exploring the main features of Mealchemy. This includes the pantry, preferences, recipe discovery, recipe vault, and shopping lists.
+
+## App Navigation
+
+Mealchemy uses a bottom navigation bar to help users move between the different components and features of the app. The navigation bar stays at the bottom of the screen so users can quickly switch between pages.
+
+The main navigation options are:
+

@@ -112,3 +112,47 @@ Users can access this page by selecting **Discover** from the bottom navigation 
 
 The Discover page helps users find meal inspiration by showing recipe ideas across different categories and cuisines.
 
+### Pantry
+
+The Pantry page helps users keep track of the ingredients they currently have. Ingredients are grouped by category, such as proteins, vegetables, and dairy. Each item shows useful details such as quantity, storage notes, and freshness status.
+
+Users can access this page by selecting **Pantry** from the bottom navigation bar.
+
+<img width="218" height="466" alt="Pantry" src="https://github.com/user-attachments/assets/c927cd35-3244-4e36-9a25-7936114972ef" /> <img width="216" height="470" alt="Pantry2" src="https://github.com/user-attachments/assets/f7262da4-3fcc-4c65-92a7-31d095a612ba" />
+
+*Figure 7: Pantry overview showing ingredient categories and freshness information.*
+
+#### How to Use the Pantry
+
+1. Open the app and sign in.
+2. Select **Pantry** from the bottom navigation bar.
+3. Use the search bar to look for a specific ingredient.
+4. Select a category filter, such as **Proteins**, **Vegetables**, or **Dairy**, to narrow down the pantry items.
+5. Review each ingredient’s quantity, storage details, and freshness status.
+6. Use the edit icon on an ingredient card to update its details.
+7. Select the plus button to add a new ingredient.
+
+### Add Ingredient
+
+The Add Ingredient page allows users to manually add ingredients to their pantry. This helps Mealchemy keep pantry information up to date and improves recipe matching.
+
+Users can access this page by selecting the plus button from the Pantry page or from the Dashboard pantry card.
+
+
+<img width="217" height="466" alt="Add ingredient from Dashboard page" src="https://github.com/user-attachments/assets/ecc1ccab-3028-45e8-a3dc-580dbb7fa171" /> <img width="217" height="467" alt="Add ingredient from Dashboard page 2" src="https://github.com/user-attachments/assets/e8cbdc1c-d0b1-449f-9943-994c1628fae8" />
+
+*Figure 8: Add Ingredient page where users enter ingredient details.*
+
+#### How to Add an Ingredient
+
+1. Open the **Pantry** page or the **Home** Dashboard.
+2. Select the plus button to open the Add Ingredient page.
+3. Enter the ingredient name.
+4. Select the ingredient category, such as **Produce**, **Dairy**, **Meat**, or **Grains**.
+5. Enter the quantity and unit.
+6. Add the price paid, if available.
+7. Use the **Mark as out of stock** option if the ingredient should remain listed but not count as currently available.
+8. Select **Save Ingredient** to add the item to the pantry.
+9. Select **Cancel** to return without saving.
+
+Keeping the pantry updated helps Mealchemy suggest recipes that better match the ingredients users already have.

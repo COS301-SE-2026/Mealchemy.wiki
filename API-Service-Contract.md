@@ -33,12 +33,12 @@
     - [Create Vault Folder Recipe](#create-vault-folder-recipe)
     - [Update Vault Folder Recipe](#update-vault-folder-recipe)
     - [Delete Vault Folder Recipe](#delete-vault-folder-recipe)
- - [6. Pantry Services](#6-pantry-services)
-    - [Get User Pantry Ingredients Service](#get-user-pantry-ingredients)
-    - [Add New Pantry Ingredient Service](#add-new-pantry-ingredient)
-    - [Update Existing Pantry Ingredient Service](#update-existing-pantry-ingredient)
-    - [Delete Existing Pantry Ingredient Service](#delete-existing-pantry-ingredient)
-    - [Search Pantry Ingredient By Name Service](#search-pantry-ingredient-by-name)
+  - [6. Pantry Services](#6-pantry-services)
+    - [Get User Pantry Ingredients](#get-user-pantry-ingredients)
+    - [Add New Pantry Ingredient](#add-new-pantry-ingredient)
+    - [Update Existing Pantry Ingredient](#update-existing-pantry-ingredient)
+    - [Delete Existing Pantry Ingredient](#delete-existing-pantry-ingredient)
+    - [Search Pantry Ingredient By Name](#search-pantry-ingredient-by-name)
 
 
 ---
@@ -643,7 +643,7 @@
 
 ## 6. Pantry Services
 
-### Get User Pantry Ingredients Service
+### Get User Pantry Ingredients
 
 **Description:** Retrieves all pantry ingredients that belong to the logged-in user.
 
@@ -674,7 +674,7 @@
 
 ---
 
-### Add New Pantry Ingredient Service
+### Add New Pantry Ingredient
 
 **Description:** Manually adds a new ingredient to the logged-in user's pantry
 
@@ -709,7 +709,7 @@
 
 ---
 
-### Update Existing Pantry Ingredient Service
+### Update Existing Pantry Ingredient
 
 **Description:** Manually updates an existing ingredient in the logged-in user's pantry
 
@@ -745,7 +745,7 @@
 
 ---
 
-### Delete Existing Pantry Ingredient Service
+### Delete Existing Pantry Ingredient
 
 **Description:** Manually deletes an existing ingredient in the logged-in user's pantry
 
@@ -768,7 +768,7 @@
 
 ---
 
-### Search Pantry Ingredient By Name Service
+### Search Pantry Ingredient By Name
 
 **Description:** Searches the logged in user's pantry by ingredient name
 

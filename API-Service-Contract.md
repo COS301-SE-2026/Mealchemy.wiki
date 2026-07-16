@@ -631,3 +631,162 @@
 **Usage / Interaction Rules:**
 - Send a DELETE request to /recipefolders/{id}
 - Returns 200 OK (no body)
+
+---
+
+## 6. Pantry Services
+
+### Get User Pantry Ingredients Service
+
+**Description:** Retrieves all pantry ingredients that belong to the logged-in user.
+
+**Endpoint:** GET /api/pantry
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| p_ingredient_id | integer | Unique ID of the pantry ingredient record |
+| ing_id | integer | Foreign key that uniquely identifies ingredients from the ingredient catalogue |
+| name | string | The ingredient name |
+| category | string | The food category the ingredient belongs to |
+| quantity | BigDecimal | The amount of the ingredient |
+| unit | string | The unit of measurement of the amount |
+| created_at | OffsetDateTime | When the ingredient was added to the pantry |
+| updated_at | OffsetDateTime | When the pantry ingredient was most recently updated |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /api/pantry
+- Returns 200 OK with the pantry ingredient information
+
+---
+
+### Add New Pantry Ingredient Service
+
+**Description:** Manually adds a new ingredient to the logged-in user's pantry
+
+**Endpoint:** POST /api/pantry
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
+| ing_id | integer | Foreign key that uniquely identifies ingredients from the ingredient catalogue |
+| quantity | BigDecimal | The amount of the ingredient |
+| unit | string | The unit of measurement of the amount |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| p_ingredient_id | integer | Unique ID of the pantry ingredient record |
+| ing_id | integer | Foreign key that uniquely identifies ingredients from the ingredient catalogue |
+| name | string | The ingredient name |
+| category | string | The food category the ingredient belongs to |
+| quantity | BigDecimal | The amount of the ingredient |
+| unit | string | The unit of measurement of the amount |
+| created_at | OffsetDateTime | When the ingredient was added to the pantry |
+| updated_at | OffsetDateTime | When the pantry ingredient was most recently updated |
+
+**Usage / Interaction Rules:**
+- Send a POST request to /api/pantry
+- Quantity should be greater than zero
+- Returns 200 OK with the pantry ingredient information
+
+---
+
+### Update Existing Pantry Ingredient Service
+
+**Description:** Manually updates an existing ingredient in the logged-in user's pantry
+
+**Endpoint:** PUT /api/pantry/{id}
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
+| p_ingredient_id | integer | Unique ID of the pantry ingredient record |
+| ing_id | integer | Foreign key that uniquely identifies ingredients from the ingredient catalogue |
+| quantity | BigDecimal | The amount of the ingredient |
+| unit | string | The unit of measurement of the amount |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| p_ingredient_id | integer | Unique ID of the pantry ingredient record |
+| ing_id | integer | Foreign key that uniquely identifies ingredients from the ingredient catalogue |
+| name | string | The ingredient name |
+| category | string | The food category the ingredient belongs to |
+| quantity | BigDecimal | The amount of the ingredient |
+| unit | string | The unit of measurement of the amount |
+| created_at | OffsetDateTime | When the ingredient was added to the pantry |
+| updated_at | OffsetDateTime | When the pantry ingredient was most recently updated |
+
+**Usage / Interaction Rules:**
+- Send a PUT request to /api/pantry/{id}
+- Users can only update their own pantry items
+- Returns 200 OK with the pantry ingredient information
+
+---
+
+### Delete Existing Pantry Ingredient Service
+
+**Description:** Manually deletes an existing ingredient in the logged-in user's pantry
+
+**Endpoint:** DELETE /api/pantry/{id}
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
+| p_ingredient_id | integer | Unique ID of the pantry ingredient record |
+
+**Outputs:** None
+
+**Usage / Interaction Rules:**
+- Sends a DELETE request to /api/pantry/{id}
+- Users can only delete their own pantry items
+- Deleted items should o longer appear in pantry ingredient lists or in recommendation engine pantry comparison
+- Returns 204 OK with no response body
+
+---
+
+### Search Pantry Ingredient By Name Service
+
+**Description:** Searches the logged in user's pantry by ingredient name
+
+**Endpoint:** GET /api/pantry/search?q={query}
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
+| q | string | Pantry Ingredient name |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| p_ingredient_id | integer | Unique ID of the pantry ingredient record |
+| ing_id | integer | Foreign key that uniquely identifies ingredients from the ingredient catalogue |
+| name | string | The ingredient name |
+| category | string | The food category the ingredient belongs to |
+| quantity | BigDecimal | The amount of the ingredient |
+| unit | string | The unit of measurement of the amount |
+| created_at | OffsetDateTime | When the ingredient was added to the pantry |
+| updated_at | OffsetDateTime | When the pantry ingredient was most recently updated |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /api/pantry/search?q={query}
+- Returns 200 OK with the pantry ingredient information

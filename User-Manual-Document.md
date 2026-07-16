@@ -166,3 +166,44 @@ Users can access this page by selecting **Profile** from the bottom navigation b
 <img width="218" height="469" alt="Preference Profile1" src="https://github.com/user-attachments/assets/47461bba-537c-472e-9059-b29cc7a3c4a6" /> <img width="214" height="472" alt="Preference Profile2" src="https://github.com/user-attachments/assets/0a318608-bd60-46f1-b22a-84d5ebb69ebf" />
 
 *Figure 9: Preference Profile screen showing dietary directives and allergy options.*
+
+#### How to Use the Preference Profile
+
+1. Open the app and sign in.
+2. Select **Profile** from the bottom navigation bar.
+3. Review the available dietary directives.
+4. Select any dietary directive that applies, such as **Celiac Friendly / Gluten-Free**.
+5. Add or remove critical allergies, such as **Peanuts** or **Shellfish**.
+6. Add ingredients the user dislikes under **Aversions & Dislikes**.
+7. Select one or more flavour profiles that match the user’s taste preferences.
+8. Select **Update Profile** to save the changes.
+9. Select **Reset All Directives** to return the profile options to their original state.
+
+Selected options are highlighted so users can easily see which preferences are currently active.
+
+### Guided Discovery
+
+Guided Discovery helps users discover recipes through a swipe-style interface. The app shows one recipe at a time, and users can either like or skip the recipe. These choices help Mealchemy understand the user’s taste preferences. A right swipe indicates a like, and a left swipe indicates a dislike to the recommended recipe.
+
+At the end of the Guided Discovery session, Mealchemy gives a recommendation based on the recipes the user liked or skipped.
+
+Users can access Guided Discovery from the **Dashboard**.
+
+<img width="215" height="468" alt="Guided Discovery" src="https://github.com/user-attachments/assets/bb49c5f1-a00e-4485-bc45-e2640d775fb9" />
+
+*Figure 10: Guided Discovery screen where users can like or skip recipe recommendations.*
+
+#### How to Use Guided Discovery
+
+1. Open the app and sign in.
+2. Go to the **Dashboard**.
+3. Open the **Guided Discovery** feature.
+4. Review the recipe card shown on the screen.
+5. Swipe right or select the heart button to like a recipe.
+6. Swipe left or select the cross button to skip a recipe.
+7. Use the filter chips, such as **Quick Meals**, **High Protein**, or **Vegetarian**, to narrow down the recipe options.
+8. Select **View Full Recipe** to see more details about a recipe.
+9. Continue liking or skipping recipes until the session is complete.
+10. Review the final recommendation generated from the user’s choices.
+
+Guided Discovery is useful when users are unsure what to cook and want Mealchemy to suggest recipes based on their reactions.

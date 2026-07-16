@@ -33,6 +33,13 @@
     - [Create Vault Folder Recipe](#create-vault-folder-recipe)
     - [Update Vault Folder Recipe](#update-vault-folder-recipe)
     - [Delete Vault Folder Recipe](#delete-vault-folder-recipe)
+ - [6. Pantry Services](#6-pantry-services)
+    - [Get User Pantry Ingredients Service](#get-user-pantry-ingredients)
+    - [Add New Pantry Ingredient Service](#add-new-pantry-ingredient)
+    - [Update Existing Pantry Ingredient Service](#update-existing-pantry-ingredient)
+    - [Delete Existing Pantry Ingredient Service](#delete-existing-pantry-ingredient)
+    - [Search Pantry Ingredient By Name Service](#search-pantry-ingredient-by-name)
+
 
 ---
 

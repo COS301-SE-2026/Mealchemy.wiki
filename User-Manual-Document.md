@@ -156,3 +156,13 @@ Users can access this page by selecting the plus button from the Pantry page or 
 9. Select **Cancel** to return without saving.
 
 Keeping the pantry updated helps Mealchemy suggest recipes that better match the ingredients users already have.
+
+### Preference Profile
+
+The Preference Profile page allows users to personalise their Mealchemy experience. Users can set dietary preferences, allergies, disliked ingredients, and flavour profiles. These choices help Mealchemy tailor recipe suggestions to the user’s lifestyle and food preferences.
+
+Users can access this page by selecting **Profile** from the bottom navigation bar.
+
+<img width="218" height="469" alt="Preference Profile1" src="https://github.com/user-attachments/assets/47461bba-537c-472e-9059-b29cc7a3c4a6" /> <img width="214" height="472" alt="Preference Profile2" src="https://github.com/user-attachments/assets/0a318608-bd60-46f1-b22a-84d5ebb69ebf" />
+
+*Figure 9: Preference Profile screen showing dietary directives and allergy options.*

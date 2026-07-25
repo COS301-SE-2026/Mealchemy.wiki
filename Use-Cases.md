@@ -65,9 +65,9 @@
 
 ## 11: Set Preferred Units
 **TUCBW** the user opens the preferred units section in their profile.  
-**TUCEW** the user has selected and saved their preferred unit system, such as metric or imperial.
+**TUCEW** the user has selected and saved their preferred unit system, such as metric or imperial.  
 
-
+  
 ## Recipe and Vault Editing Use Case Diagram
 
 ---
@@ -109,7 +109,7 @@
 **TUCEW** a copy of the recipe is added to the user's personal vault and can be edited independently of the original.
 
 ## 10: Manage Shared Vault
-**TUCBW** the logged-in user navigates to a shared vault they own.
+**TUCBW** the logged-in user navigates to a shared vault they own.  
 **TUCEW** the user can view the vault's current members, recipes, and folders, and access member and content management options.  
 
 ## 11: Add Member to Shared Vault
@@ -122,10 +122,9 @@
 
 ## 13: Upload Recipe to Shared Vault
 **TUCBW** the logged-in user selects a recipe from their personal vault and chooses to upload it to a shared vault they belong to.   
-**TUCEW** the recipe is added to the shared vault and becomes accessible to all members of that vault.
+**TUCEW** the recipe is added to the shared vault and becomes accessible to all members of that vault.  
 
-
-
+  
 ## Pantry and Shopping List Use Case Diagram
 
 ---
@@ -143,35 +142,35 @@
 **TUCEW** the user has updated one or more of the pantry ingredient fields and the changes are saved to their pantry.
 
 ## 4: Remove Ingredient from Pantry
-**TUCBW** the logged-in user selects the option to remove a pantry ingredient.
+**TUCBW** the logged-in user selects the option to remove a pantry ingredient.  
 **TUCEW** the pantry ingredient is permanently removed from their pantry.
 
 ## 5. View Shopping Lists
-**TUCBW** the logged-in user navigates to their personal shopping lists.
+**TUCBW** the logged-in user navigates to their personal shopping lists.  
 **TUCEW** the user can see all their shopping lists with the respective names and number of items.
 
 ## 6. Generate Shopping List
-**TUCBW** the logged-in user selects the option to create a new shopping list and enters the new shopping list name.
+**TUCBW** the logged-in user selects the option to create a new shopping list and enters the new shopping list name.  
 **TUCEW** the new list is saved to the user’s shopping lists and is ready for items to be added to it.
 
 ## 7. Delete Shopping List
-**TUCBW** the logged-in user selects the option to delete an entire shopping list.
+**TUCBW** the logged-in user selects the option to delete an entire shopping list.  
 **TUCEW** the shopping list and all its items are permanently deleted from the user’s shopping lists.
 
 ## 8. Add Manual Shopping List Item
-**TUCBW** the logged-in user navigates to a shopping list and selects the option to add a new item to the list, then enters the name, quantity and unit of measure of the item. 
+**TUCBW** the logged-in user navigates to a shopping list and selects the option to add a new item to the list, then enters the name, quantity and unit of measure of the item.  
 **TUCEW** the item is saved to the user’s selected shopping list and can be view under the corresponding category.
 
 ## 9. Remove Item from Shopping List
-**TUCBW** the logged-in user navigates to a shopping list and selects the option to remove an item.
+**TUCBW** the logged-in user navigates to a shopping list and selects the option to remove an item.  
 **TUCEW** the item is permanently removed from the shopping list.
 
 ## 10. Check off Purchased Item
-**TUCBW** the logged-in user navigates to a shopping list and selects items.
-**TUCEW** the items are marked as purchased.
+**TUCBW** the logged-in user navigates to a shopping list and selects items.  
+**TUCEW** the items are marked as purchased.  
 
 ## 11. Update Pantry from Shopping List
-**TUCBW** the logged-in user navigates to a shopping list and selects the option to update pantry.
+**TUCBW** the logged-in user navigates to a shopping list and selects the option to update pantry.  
 **TUCEW** all the items marked as purchased are automatically added to the user’s personal pantry and permanently removed from the shopping list.
 
 

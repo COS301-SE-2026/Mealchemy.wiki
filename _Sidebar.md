@@ -10,6 +10,7 @@
 
 <details>
   <summary>Demo 2</summary>
+
 - Software Requirements Specifications (SRS)
     - [Introduction](Introduction)
     - [User Stories](User-Stories-User-Characteristics)

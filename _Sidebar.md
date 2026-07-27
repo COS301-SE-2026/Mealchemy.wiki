@@ -12,19 +12,19 @@
   <summary>Demo 2</summary>
 
 - Software Requirements Specifications (SRS)
-    - [Introduction](Introduction)
-    - [User Stories](User-Stories-User-Characteristics)
-    - [Use Cases](Use-Cases)
-    - [Functional Requirements](Functional-Requirements)
-    - [Non-Functional Requirements](Functional-Requirements)
-    - [Domain Model](Domain-model)
+    - [Introduction](SRS-Introduction-Demo-2)
+    - [User Stories](User-Stories-and-Characteristics-Demo-2)
+    - [Use Cases](Uses-Cases-Demo-2)
+    - [Functional Requirements](Functional-Requirements-Demo-2) 
+    - [Non-Functional Requirements](<Non-Functional Requirements Demo 2>)
+    - [Domain Model](Domain-Model-Demo-2)
 
 - Software Architecture Specifications (SAS)
-    - [Introduction](Introduction)
-    - [Architectural Requirements](User-Stories-User-Characteristics)
-    - [Technology Requirements](Technology-Requirements)
-    - [API Contracts](API-Contracts)
-    - [Deployment](API-Contracts)
+    - [Introduction](SAS-Introduction-Demo-2)
+    - [Architectural Requirements](Architectural-Requirements-Demo-2) 
+    - [Technology Requirements](Technology-Requirements-Demo-2)
+    - [API Contracts](API-Contracts-Demo-2)
+    - [Deployment](Deployment-Demo-2)
 
 
 </details>

@@ -16,7 +16,7 @@
     - [User Stories](User-Stories-and-Characteristics-Demo-2)
     - [Use Cases](Use-Cases-Demo-2)
     - [Functional Requirements](Functional-Requirements-Demo-2) 
-    - [Non-Functional Requirements](<Non-Functional Requirements Demo 2>)
+    - [Non-Functional Requirements](Non‐Functional-Requirements-Demo-2)
     - [Domain Model](Domain-Model-Demo-2)
 
 - Software Architecture Specifications (SAS)

@@ -34,7 +34,7 @@
 | [API Contracts](API-Contracts-Demo-2) | API Contracts |
 | [Deployment](Deployment-Demo-2) | Deployment |
 
-### Other Documents (SAS)
+### Other Documents
 
 | Page | Description |
 |------|-------------|

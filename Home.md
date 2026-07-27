@@ -54,7 +54,7 @@
 | [User Stories](User-Stories-User-Characteristics-Demo-1) | Intended users and how they interact with the system |
 | [Use Cases](Uses-Cases-Demo-1) | High-level use case diagrams and descriptions |
 | [Functional Requirements](Functional-Requirements-Demo-1) | Feature breakdown by subsystem |
-| [API Contracts](API-Contracts-Demo-1) | API Contracts |
+| [API Service Contracts](API-Service-Contracts-Demo-1) | API Contracts |
 | [Domain Model](Domain-model-Demo-1) | UML class diagram |
 | [Quality Requirements](Quality-Requirements-Demo-1) | Performance, security, scalability targets |
 | [Architectural Patterns](Architectural-Patterns-Demo-1) | Design and architectural pattern decisions |

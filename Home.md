@@ -24,7 +24,7 @@
 | [Non-Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |
 | [Domain Model](Domain-model) | UML class diagram |
 
-### Software Architecture Specifications (SAS
+### Software Architecture Specifications (SAS)
 
 | Page | Description |
 |------|-------------|

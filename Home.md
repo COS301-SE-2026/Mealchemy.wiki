@@ -38,10 +38,10 @@
 
 | Page | Description |
 |------|-------------|
-| [Coding Standards Document](Coding-Standards-Document) | Code style conventions and repository structure guidelines |
-| [User Manual](User-Manual) | How to use the app - screenshots and feature walkthroughs |
-| [Testing Policy Document](Testing-Policy-Document) | Testing standards, types, tools, and responsibilities |
-| [Changelog](Changelog) | Version history and what changed each demo |
+| [Coding Standards Document](Coding-Standards-Document-Demo-2) | Code style conventions and repository structure guidelines |
+| [User Manual](User-Manual-Document-Demo-2) | How to use the app - screenshots and feature walkthroughs |
+| [Testing Policy Document](Testing-Policy-Document-Demo-2) | Testing standards, types, tools, and responsibilities |
+| [Changelog](Changelog-Demo-2) | Version history and what changed each demo |
 
 </details>
 

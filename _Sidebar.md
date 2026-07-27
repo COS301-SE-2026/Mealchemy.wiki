@@ -11,20 +11,20 @@
 <details>
   <summary>Demo 2</summary>
 - Software Requirements Specifications (SRS)
- -- [Introduction](Introduction)
- - [User Stories](User-Stories-User-Characteristics)
- - [Use Cases](Use-Cases)
- - [Functional Requirements](Functional-Requirements)
- - [Non-Functional Requirements](Functional-Requirements)
- - [Domain Model](Domain-model)
+    - [Introduction](Introduction)
+    - [User Stories](User-Stories-User-Characteristics)
+    - [Use Cases](Use-Cases)
+    - [Functional Requirements](Functional-Requirements)
+    - [Non-Functional Requirements](Functional-Requirements)
+    - [Domain Model](Domain-model)
 
 - Software Architecture Specifications (SAS)
- - [Introduction](Introduction)
- - [User Stories](User-Stories-User-Characteristics)
- - [Use Cases](Use-Cases)
- - [Functional Requirements](Functional-Requirements)
- - [Non-Functional Requirements](Functional-Requirements)
- - [Domain Model](Domain-model)
+    - [Introduction](Introduction)
+    - [User Stories](User-Stories-User-Characteristics)
+    - [Use Cases](Use-Cases)
+    - [Functional Requirements](Functional-Requirements)
+    - [Non-Functional Requirements](Functional-Requirements)
+    - [Domain Model](Domain-model)
 
 
 </details>

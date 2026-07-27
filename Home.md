@@ -18,11 +18,11 @@
 | Page | Description |
 |------|-------------|
 | [Introduction](SRS-Introduction-Demo-2) | Project background, motivation, and scope |
-| [User Stories](User-Stories-User-Characteristics) | Intended users and how they interact with the system |
-| [Use Cases](Use-Cases) | High-level use case diagrams and descriptions |
-| [Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |
-| [Non-Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |
-| [Domain Model](Domain-model) | UML class diagram |
+| [User Stories](User-Stories-and-Characteristics-Demo-2) | Intended users and how they interact with the system |
+| [Use Cases](Uses-Cases-Demo-2) | High-level use case diagrams and descriptions |
+| [Functional Requirements](Functional-Requirements-Demo2) | Feature breakdown by subsystem |
+| [Non-Functional Requirements](Non-Functional-Requirements-Demo-2) | Feature breakdown by subsystem |
+| [Domain Model](Domain-Model-Demo-2) | UML class diagram |
 
 ### Software Architecture Specifications (SAS)
 

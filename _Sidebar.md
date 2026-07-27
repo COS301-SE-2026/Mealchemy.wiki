@@ -4,9 +4,13 @@
 
 ---
 
-### SRS Documentation
+### Documentation
 
 - [Home](Home)
+
+<details>
+ <summary>Demo 1</summary>
+
 - [Introduction](Introduction)
 - [User Stories](User-Stories-User-Characteristics)
 - [Functional Requirements](Functional-Requirements)
@@ -19,6 +23,8 @@
 - [Architectural Diagram](Architectural-Diagram)
 - [Technology Requirements](Technology-Requirements) 
 - [Use Cases](Use-Cases)
+
+</details>
 
 ---
 

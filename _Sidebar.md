@@ -21,11 +21,10 @@
 
 - Software Architecture Specifications (SAS)
     - [Introduction](Introduction)
-    - [User Stories](User-Stories-User-Characteristics)
-    - [Use Cases](Use-Cases)
-    - [Functional Requirements](Functional-Requirements)
-    - [Non-Functional Requirements](Functional-Requirements)
-    - [Domain Model](Domain-model)
+    - [Architectural Requirements](User-Stories-User-Characteristics)
+    - [Technology Requirements](Technology-Requirements)
+    - [API Contracts](API-Contracts)
+    - [Deployment](API-Contracts)
 
 
 </details>
@@ -34,10 +33,15 @@
  <summary>Demo 1</summary>
 
 - [Introduction](Introduction)
-- [Architectural Requirements](User-Stories-User-Characteristics)
-- [Technology Requirements](Technology-Requirements)
+- [User Stories](User-Stories-User-Characteristics)
+- [Functional Requirements](Functional-Requirements)
 - [API Contracts](API-Contracts)
-- [Deployment](API-Contracts)
+- [Domain Model](Domain-model)
+- [Quality Requirements](Quality-Requirements)
+- [Architectural Patterns](Architectural-Patterns)
+- [Design Patterns](Design-Patterns)
+- [Architectural Constraints](Architectural-Constraints)
+- [Architectural Diagram](Architectural-Diagram)
 
 </details>
 

@@ -21,7 +21,7 @@
 | [User Stories](User-Stories-and-Characteristics-Demo-2) | Intended users and how they interact with the system |
 | [Use Cases](Use-Cases-Demo-2) | High-level use case diagrams and descriptions |
 | [Functional Requirements](Functional-Requirements-Demo-2) | Feature breakdown by subsystem |
-| [Non-Functional Requirements](Non-Functional%20Requirements%20Demo%202) | Feature breakdown by subsystem |
+| [Non-Functional Requirements](<Non‐Functional Requirements Demo 2>) | Feature breakdown by subsystem |
 | [Domain Model](Domain-Model-Demo-2) | UML class diagram |
 
 ### Software Architecture Specifications (SAS)

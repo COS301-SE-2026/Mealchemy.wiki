@@ -29,7 +29,7 @@
 - [Coding Standards Document](Coding-Standards-Document-Demo-2)
 - [User Manual](User-Manual-Document-Demo-2) 
 - [Testing Policy Document](Testing-Policy-Document-Demo-2)
-- [Testing Policy Document](Testing-Policy-Document-Demo-2)
+- [Changelog](Changelog-Demo-2) 
 
 
 </details>

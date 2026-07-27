@@ -10,8 +10,8 @@
 
 <details>
   <summary>Demo 2</summary>
-* Software Requirements Specifications (SRS)
- * [Introduction](Introduction)
+- Software Requirements Specifications (SRS)
+ -- [Introduction](Introduction)
  - [User Stories](User-Stories-User-Characteristics)
  - [Use Cases](Use-Cases)
  - [Functional Requirements](Functional-Requirements)

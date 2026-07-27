@@ -36,7 +36,7 @@
 - [User Stories](User-Stories-User-Characteristics-Demo-1)
 - [Use Cases](Uses-Cases-Demo-1) 
 - [Functional Requirements](Functional-Requirements-Demo-1)
-- [API Contracts](API-Service-Contracts-Demo-1)
+- [API Services Contracts](API-Service-Contracts-Demo-1)
 - [Domain Model](Domain-model-Demo-1) 
 - [Quality Requirements](Quality-Requirements-Demo-1)
 - [Architectural Patterns](Architectural-Patterns-Demo-1)

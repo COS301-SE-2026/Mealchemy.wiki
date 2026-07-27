@@ -32,16 +32,18 @@
 <details>
  <summary>Demo 1</summary>
 
-- [Introduction](Introduction)
-- [User Stories](User-Stories-User-Characteristics)
-- [Functional Requirements](Functional-Requirements)
-- [API Contracts](API-Contracts)
-- [Domain Model](Domain-model)
-- [Quality Requirements](Quality-Requirements)
-- [Architectural Patterns](Architectural-Patterns)
-- [Design Patterns](Design-Patterns)
-- [Architectural Constraints](Architectural-Constraints)
-- [Architectural Diagram](Architectural-Diagram)
+- [Introduction](Introduction-Demo-1) 
+- [User Stories](User-Stories-User-Characteristics-Demo-1)
+- [Use Cases](Uses-Cases-Demo-1) 
+- [Functional Requirements](Functional-Requirements-Demo-1)
+- [API Contracts](API-Service-Contracts-Demo-1)
+- [Domain Model](Domain-model-Demo-1) 
+- [Quality Requirements](Quality-Requirements-Demo-1)
+- [Architectural Patterns](Architectural-Patterns-Demo-1)
+- [Design Patterns](Design-Patterns-Demo-1)
+- [Architectural Constraints](Architectural-Constraints-Demo-1)
+- [Architectural Diagram](Architectural-Diagram-Demo-1)
+- [Technology Requirements](Technology-Requirements-Demo-1)
 
 </details>
 

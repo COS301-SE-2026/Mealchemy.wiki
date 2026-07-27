@@ -26,6 +26,11 @@
     - [API Service Contracts](API-Service-Contracts-Demo-2)
     - [Deployment](Deployment-Demo-2)
 
+- [Coding Standards Document](Coding-Standards-Document-Demo-2)
+- [User Manual](User-Manual-Document-Demo-2) 
+- [Testing Policy Document](Testing-Policy-Document-Demo-2)
+- [Testing Policy Document](Testing-Policy-Document-Demo-2)
+
 
 </details>
 

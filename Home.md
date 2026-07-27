@@ -8,6 +8,9 @@
 
 ##  Wiki Navigation
 
+<details>
+ <summary>Demo 1 - Click to expand</summary>
+
 | Page | Description |
 |------|-------------|
 | [Introduction](Introduction) | Project background, motivation, and scope |
@@ -27,7 +30,7 @@
 | [Coding Standards Document](Coding-Standards-Document) | Code style conventions and repository structure guidelines |
 | [Changelog](Changelog) | Version history and what changed each demo |
 
-
+</details>
 
 
 

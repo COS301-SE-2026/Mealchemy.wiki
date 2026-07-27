@@ -34,6 +34,15 @@
 | [API Contracts](API-Contracts-Demo-2) | API Contracts |
 | [Deployment](Deployment-Demo-2) | Deployment |
 
+### Other Documents (SAS)
+
+| Page | Description |
+|------|-------------|
+| [Coding Standards Document](Coding-Standards-Document) | Code style conventions and repository structure guidelines |
+| [User Manual](User-Manual) | How to use the app - screenshots and feature walkthroughs |
+| [Testing Policy Document](Testing-Policy-Document) | Testing standards, types, tools, and responsibilities |
+| [Changelog](Changelog) | Version history and what changed each demo |
+
 </details>
 
 <details>
@@ -41,20 +50,16 @@
 
 | Page | Description |
 |------|-------------|
-| [Introduction](Introduction) | Project background, motivation, and scope |
-| [User Stories](User-Stories-User-Characteristics) | Intended users and how they interact with the system |
-| [Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |
-| [API Contracts](API-Contracts) | API Contracts |
-| [Domain Model](Domain-model) | UML class diagram |
-| [Quality Requirements](Quality-Requirements) | Performance, security, scalability targets |
-| [Architectural Patterns](Architectural-Patterns) | Design and architectural pattern decisions |
-| [Design Patterns](Design-Patterns) | Design and architectural pattern decisions |
-| [Architectural Constraints](Architectural-Constraints) | Architectural Constraints |
-| [Architectural Diagram](Architectural-Diagram) | System architecture and component overview |
-| [User Manual](User-Manual) | How to use the app - screenshots and feature walkthroughs |
-| [Testing Policy Document](Testing-Policy-Document) | Testing standards, types, tools, and responsibilities |
-| [Coding Standards Document](Coding-Standards-Document) | Code style conventions and repository structure guidelines |
-| [Changelog](Changelog) | Version history and what changed each demo |
+| [Introduction](Introduction-Demo-1) | Project background, motivation, and scope |
+| [User Stories](User-Stories-User-Characteristics-Demo-1) | Intended users and how they interact with the system |
+| [Functional Requirements](Functional-Requirements-Demo-1) | Feature breakdown by subsystem |
+| [API Contracts](API-Contracts-Demo-1) | API Contracts |
+| [Domain Model](Domain-model-Demo-1) | UML class diagram |
+| [Quality Requirements](Quality-Requirements-Demo-1) | Performance, security, scalability targets |
+| [Architectural Patterns](Architectural-Patterns-Demo-1) | Design and architectural pattern decisions |
+| [Design Patterns](Design-Patterns-Demo-1) | Design and architectural pattern decisions |
+| [Architectural Constraints](Architectural-Constraints-Demo-1) | Architectural Constraints |
+| [Architectural Diagram](Architectural-Diagram-Demo-1) | System architecture and component overview |
 
 </details>
 

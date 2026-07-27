@@ -60,7 +60,7 @@
 | [Design Patterns](Design-Patterns-Demo-1) | Design and architectural pattern decisions |
 | [Architectural Constraints](Architectural-Constraints-Demo-1) | Architectural Constraints |
 | [Architectural Diagram](Architectural-Diagram-Demo-1) | System architecture and component overview |
-| [Technology Requirements](Technology-Requirements-Demo1) | Technology Requirements |
+| [Technology Requirements](Technology-Requirements-Demo-1) | Technology Requirements |
 
 </details>
 

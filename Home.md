@@ -17,7 +17,7 @@
 
 | Page | Description |
 |------|-------------|
-| [Introduction](Introduction) | Project background, motivation, and scope |
+| [Introduction](SRS-Introduction-Demo-2) | Project background, motivation, and scope |
 | [User Stories](User-Stories-User-Characteristics) | Intended users and how they interact with the system |
 | [Use Cases](Use-Cases) | High-level use case diagrams and descriptions |
 | [Functional Requirements](Functional-Requirements) | Feature breakdown by subsystem |

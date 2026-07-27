@@ -10,8 +10,21 @@
 
 <details>
   <summary>Demo 2</summary>
+- Software Requirements Specifications (SRS)
+ - [Introduction](Introduction)
+ - [User Stories](User-Stories-User-Characteristics)
+ - [Use Cases](Use-Cases)
+ - [Functional Requirements](Functional-Requirements)
+ - [Non-Functional Requirements](Functional-Requirements)
+ - [Domain Model](Domain-model)
 
-
+- Software Architecture Specifications (SAS)
+ - [Introduction](Introduction)
+ - [User Stories](User-Stories-User-Characteristics)
+ - [Use Cases](Use-Cases)
+ - [Functional Requirements](Functional-Requirements)
+ - [Non-Functional Requirements](Functional-Requirements)
+ - [Domain Model](Domain-model)
 
 
 </details>
@@ -20,17 +33,10 @@
  <summary>Demo 1</summary>
 
 - [Introduction](Introduction)
-- [User Stories](User-Stories-User-Characteristics)
-- [Functional Requirements](Functional-Requirements)
-- [API Service Contracts](API-Service-Contract)
-- [Domain Model](Domain-model)
-- [Quality Requirements](Quality-Requirements)
-- [Architectural Patterns](Architectural-Patterns)
-- [Design Patterns](Design-Patterns)
-- [Architectural Constraints](Architectural-Constraints)
-- [Architectural Diagram](Architectural-Diagram)
-- [Technology Requirements](Technology-Requirements) 
-- [Use Cases](Use-Cases)
+- [Architectural Requirements](User-Stories-User-Characteristics)
+- [Technology Requirements](Technology-Requirements)
+- [API Contracts](API-Contracts)
+- [Deployment](API-Contracts)
 
 </details>
 

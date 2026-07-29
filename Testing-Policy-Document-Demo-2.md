@@ -112,3 +112,8 @@ For continuous integration and code quality, the project uses:
 * Checkstyle for backend formatting and style rules.
 * Test coverage tools, where applicable, to help identify untested areas.
 * Security scanning tools such as Trivy where included in the CI pipeline.
+
+These tools ensure that both local testing and pull request validation follow a consistent process across the team.
+
+## Test Environment and Configuration
+

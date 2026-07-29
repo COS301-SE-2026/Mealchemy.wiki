@@ -117,3 +117,36 @@ These tools ensure that both local testing and pull request validation follow a 
 
 ## Test Environment and Configuration
 
+Mealchemy testing is performed in both local development environments and automated CI environments. Each environment must be configured consistently so that tests behave predictably and do not depend on one developer’s machine or personal database state.
+
+For local development, the backend, PostgreSQL database, and supporting services are run using Docker Compose. This allows developers to test backend and integration behaviour against a controlled local environment. The frontend can be tested using Flutter’s testing tools and can be run against either mock repositories or the local backend API, depending on the feature being tested.
+
+Backend integration tests require a test configuration file named application-test.properties. This file is stored locally in backend/src/test/resources/ and is not committed to Git because it contains developer-specific database credentials. Developers should create it from the provided example file and ensure that the database URL, username, password, and JWT configuration match their local .env setup.
+
+Mock data may be used during frontend development and isolated testing, especially when a backend endpoint is incomplete or when the test should not depend on a running server. However, features that are being integrated with the backend must also be tested with mock data disabled, using the real API and local Docker environment.
+
+The test environment should support:
+
+* Running frontend tests without a live backend where possible.
+* Running backend unit tests without a database.
+* Running backend integration tests with PostgreSQL and Flyway migrations.
+* Running API integration checks against the local backend.
+* Keeping secrets, passwords, and machine-specific configuration out of Git.
+* Ensuring that test results are repeatable for all developers.
+
+This separation between mock testing, local integration testing, and CI testing helps the team identify whether failures are caused by frontend logic, backend logic, API contracts, database configuration, or environment setup.
+
+## Test Management
+
+Test data in Mealchemy must be controlled, repeatable, and suitable for the type of test being performed. Tests should not depend on random data, personal developer data, or database records that may change unexpectedly.
+
+For frontend unit and widget tests, mock data should be used where possible. Mock repositories and mocked API responses allow tests to run quickly and consistently without requiring Docker, PostgreSQL, or a live backend. This is especially useful for testing model mapping, provider state changes, screen rendering, form validation, and user interactions.
+
+For backend unit tests, mocked dependencies should be used so that business logic can be tested independently of the database. These tests should define only the data needed for the specific behaviour being tested.
+
+For backend integration tests, test data can be inserted into the local PostgreSQL database as part of the test setup. These tests should rely on known database state and should clean up or isolate data where necessary so that one test does not affect another. Flyway migrations should be used to ensure that the database schema is consistent before integration tests are run.
+
+For manual integration testing, developers may use local test accounts and local database records. This data should not be treated as permanent or shared project data. If data needs to exist for all developers or deployed environments, it should be added through a migration or agreed setup process rather than manually inserted into one developer’s local database.
+
+Sensitive information, such as database passwords, JWT secrets, and personal credentials, must not be committed to Git. Any required test configuration should be stored in ignored local files or documented through example files.
+

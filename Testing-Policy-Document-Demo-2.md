@@ -150,3 +150,24 @@ For manual integration testing, developers may use local test accounts and local
 
 Sensitive information, such as database passwords, JWT secrets, and personal credentials, must not be committed to Git. Any required test configuration should be stored in ignored local files or documented through example files.
 
+## Test Execution Procedure
+
+Testing should be performed throughout development and before code is submitted for review. Developers are responsible for running the tests that are relevant to the feature or fix they are working on, while CI provides an additional automated check before merging.
+
+For frontend changes, developers should run static analysis and the relevant Flutter tests. The usual commands are:
+* _cd frontend_
+* _flutter analyze_
+* _flutter test_
+
+For smaller changes, developers may first run only the affected test file, such as a specific repository, provider, or screen test. Before opening or updating a pull request, the relevant test suite should be rerun to confirm that the feature still passes after all changes.
+
+For backend changes, developers should run the appropriate Maven test command based on the type of change. Unit tests can be run without a database, while integration tests require the local PostgreSQL database and test configuration to be available.
+* _cd backend_
+* _./mvnw test_
+* _./mvnw verify_
+* _./mvnw checkstyle:check_
+
+When backend integration tests are required, Docker Compose should be used to start the required local services:
+* _docker compose -f infrastructure/docker-compose.yml --env-file .env --profile engine up --build_
+
+Before a pull request is considered ready for review, the developer should confirm that:

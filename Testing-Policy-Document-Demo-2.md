@@ -73,3 +73,42 @@ This is important because many Mealchemy features depend on backend integration.
 
 Regression testing ensures that existing functionality still works after changes are made. Whenever a bug is fixed or a feature is changed, relevant existing tests should be rerun. Automated CI checks also support regression testing by running tests before code is merged.
 
+### Non-Functional Testing
+
+Non-functional testing focuses on qualities such as performance, usability, reliability, maintainability, portability, and security. These tests may not always be fully automated, but they should be considered when a feature affects user experience, system stability, authentication, protected data, or deployment behaviour.
+
+In Mealchemy, non-functional testing includes checking that the app remains usable on supported screen sizes, API calls respond within acceptable time, protected endpoints require authentication, and the code remains maintainable through linting and review.
+
+## Testing Tools and Technologies
+
+Mealchemy uses a combination of testing tools to support frontend, backend, integration, and quality assurance activities. These tools help the team test features consistently across different parts of the system.
+
+For the Flutter frontend, the main tools are:
+
+* _flutter analyze_ for static analysis and linting.
+* _flutter test_ for model, repository, provider, and widget tests.
+* Dio interceptors or mocked responses for testing API repository behaviour without calling the real backend.
+* Riverpod _ProviderContainer_ and provider overrides for testing state management in isolation.
+
+For the Spring Boot backend, the main tools are:
+
+* JUnit 5 for writing and running automated backend tests.
+* Mockito for mocking dependencies in service unit tests.
+* Spring Boot Test for full-context backend integration tests.
+* MockMvc for testing controller routes and HTTP request/response behaviour.
+* Spring Security Test for testing secured endpoints and authenticated controller behaviour.
+* Maven commands such as _./mvnw test_, _./mvnw verify_, and _./mvnw checkstyle:check_.
+
+For the local development and integration environment, the team uses:
+
+* Docker Compose to run the backend, PostgreSQL database, and supporting services such as the engine.
+* PostgreSQL for database-backed integration testing.
+* Flyway migrations to keep the database schema consistent.
+* Local environment files such as _.env_ and _application-test.properties_ for developer-specific configuration.
+
+For continuous integration and code quality, the project uses:
+
+* GitHub Actions to run automated checks on pull requests.
+* Checkstyle for backend formatting and style rules.
+* Test coverage tools, where applicable, to help identify untested areas.
+* Security scanning tools such as Trivy where included in the CI pipeline.

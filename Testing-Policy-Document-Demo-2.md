@@ -338,7 +338,46 @@ The goal of maintaining the policy is to keep testing consistent, useful, and re
 ## Testing Commands Reference:
 
 ### Frontend Commands:
+
 * _flutter pub get_
 * _flutter analyze_
 * _flutter test_
 * _flutter test --coverage_
+
+To run a specific frontend test file:
+
+* _flutter test test/features/<feature>/<test_file>.dart_
+
+### Backend Commands:
+
+* _./mvnw test_
+* _./mvnw verify_
+* _./mvnw checkstyle:check_
+
+To run backend unit tests only:
+
+* _./mvnw test -Dtest="*UnitTest" -DfailIfNoTests=true_
+
+To run backend integration tests only:
+
+* _./mvnw test -Dtest="*IntegrationTest" -DfailIfNoTests=true_
+
+### Docker Commands
+
+* _docker compose -f infrastructure/docker-compose.yml --env-file .env up -d --build_
+* _docker compose -f infrastructure/docker-compose.yml --env-file .env down_
+* _docker compose -f infrastructure/docker-compose.yml --env-file .env down -v_
+
+### E2E Commands
+
+* _cd frontend_
+* _flutter run -d android --dart-define=BACKEND_URL=http://10.0.2.2:8080_
+
+After the app appears on the emulator, stop Flutter with q, then run:
+
+* _cd .._
+* _maestro test e2e/flows/auth-register.yaml_
+
+To run all Maestro flows:
+
+* _maestro test e2e/flows/_

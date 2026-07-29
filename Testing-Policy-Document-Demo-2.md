@@ -1,3 +1,22 @@
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Testing Objectives](#testing-objectives)
+- [Testing Scope](#testing-scope)
+- [Testing Levels and Types](#testing-levels-and-types)
+- [Testing Tools and Technologies](#testing-tools-and-technologies)
+- [Test Environment and Configuration](#test-environment-and-configuration)
+- [Test Data Management](#test-data-management)
+- [Test Execution Procedure](#test-execution-procedure)
+- [Defect Management](#defect-management)
+- [Acceptance Criteria](#acceptance-criteria)
+- [Roles and Responsibilities](#roles-and-responsibilities)
+- [CI and Review Process](#ci-and-review-process)
+- [Non-Functional Testing Policy](#non-functional-testing-policy)
+- [Test Documentation and Reporting](#test-documentation-and-reporting)
+- [Policy Maintenance](#policy-maintenance)
+- [Testing Commands Reference](#testing-commands-reference)
+
 ## Introduction
 
 The Mealchemy testing policy defines the standards and procedures followed when testing the system throughout development. Its purpose is to ensure that new features are verified before they are merged, and that existing functionality is protected against regressions as the project grows.

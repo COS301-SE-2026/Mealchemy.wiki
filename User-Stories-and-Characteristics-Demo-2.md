@@ -5,10 +5,10 @@
 ## Intended Users and System Usage
 
 ### Home Cook
-The primary user of Mealchemy. A home cook uses the app to manage their personal pantry inventory, generate recipe suggestions based on ingredients they already have, and store recipes in a personal vault. They can set dietary restrictions, allergies, and flavour preferences in a saved profile so that every recommendation is personalised to them. They also use the guided discovery feature to swipe through recipe suggestions and build a shopping list for any ingredients they are missing.
+The primary user of Mealchemy. A home cook uses the app to store recipes in a personal vault, manage their personal pantry inventory, create shopping lists, generate recipe suggestions based on ingredients they already have as well as their preferences, and discover new recipes. They can set dietary restrictions, allergies, and flavour preferences (cuisine affinities) in a saved profile so that every recommendation is personalised to them. They also use the guided discovery feature to swipe through recipe suggestions and can build a shopping list for any ingredients they are missing after selecting a recipe. They can also create shared vaults to share recipes with their friends and family or other users in which they choose.
 
 ### Community Member
-A home cook who additionally participates in the shared community repository. Community members can publish their own recipes to the global vault for others to discover, browse recipes shared by other users, and view the profiles of authors whose cooking style they enjoy. Every registered user can act as a community member.
+A home cook who additionally participates in the shared community repository (global vault). Community members can publish their own recipes to the global vault for others to discover, browse recipes shared by other users and save those recipes to their own private vault. Every registered user can act as a community member.
 
 ### Administrator
 A privileged user responsible for moderating the community repository. Administrators review flagged recipes and user-submitted content, remove recipes that violate community guidelines, and manage the safety and integrity of the shared recipe space. Administrators do not manage individual users' personal vaults or pantries.
@@ -27,41 +27,41 @@ A privileged user responsible for moderating the community repository. Administr
 
 ## 2. Recipe Vault (Core)
 
-2.1. As a home cook, I want to upload my own recipe with a title, ingredients, steps, and an optional photo, so that I can keep all my personal recipes in one place.
+2.1. As a home cook, I want to upload my own recipe with a title, ingredients, steps, and an optional photo and or video, so that I can keep all my personal recipes in one place.
 
 2.2. As a home cook, I want to paste a URL from an external website and save it to my vault, so that I can access recipes I find online without losing them.
 
-2.3. As a home cook, I want to save a recipe suggested by the app directly to my vault, so that I can revisit it later without having to regenerate it.
+2.3. As a home cook, I want to browse recipes shared by other users in the community repository (global vault), so that I can discover new meals beyond my own vault.
 
-2.4. As a home cook, I want to browse recipes shared by other users in a community repository (global vault), so that I can discover new meals beyond my own vault.
+2.4. As a home cook, I want to save a community recipe directly to my personal vault, so that I can access and edit it as my own.
 
-2.5. As a home cook, I want to save a community recipe directly to my personal vault, so that I can access and edit it as my own.
+2.5. As a home cook, I want to open any saved recipe and see all its details clearly, so that I can follow it while cooking without confusion.
 
-2.6. As a home cook, I want to create folders and move recipes into them, so that I can keep my vault organised by category.
+2.6. As a home cook, I want to delete a recipe from my vault, so that I can remove recipes I no longer need.
 
-2.7. As a home cook, I want to open any saved recipe and see all its details clearly, so that I can follow it while cooking without confusion.
+2.7. As a home cook, I want to create a shared vault and add or remove other users to and from it, so that we can share recipes with each other.
 
-2.8. As a home cook, I want to delete a recipe from my vault, so that I can remove recipes I no longer need.
+2.8. As a home cook, I want to save a recipe that another member has added in the shared vault to my private vault, so that I can access and edit it as my own.
+
+2.9. As a home cook, I want to create folders and move recipes into them, so that I can keep my private and shared vaults organised by categories of my choosing.
+
+ 
 
 ---
 
-## 3. Recipe Generator (Core)
+## 3. Recipe Recommendation (Core)
 
-3.1. As a home cook, I want the app to generate recipe suggestions based on the ingredients currently in my pantry, so that I can decide what to cook without manually searching for ideas.
+3.1. As a home cook, I want the app to recommend recipes based on the ingredients currently in my pantry, so that I can decide what to cook without manually searching for ideas.
 
-3.2. As a home cook, I want to request a new recipe suggestion if I dislike the current one, so that I can keep looking for a meal I actually want to cook without restarting the whole process.
+3.2. As a home cook, I want to see clearly which ingredients in a suggested recipe I already have and which I still need to buy, so that I can make an informed decision about whether to cook it.
 
-3.3. As a home cook, I want to see clearly which ingredients in a generated recipe I already have and which I still need to buy, so that I can make an informed decision about whether to cook it.
+3.3. As a home cook with dietary requirements, I want the app to use my saved preference profile when recommending a recipe, so that every suggestion is suitable for me to eat without having to re-enter my restrictions each time.
 
-3.4. As a home cook with dietary requirements, I want the app to use my saved preference profile when generating a recipe, so that every suggestion is suitable for me to eat without having to re-enter my restrictions each time.
+3.4. As a home cook in a hurry, I want to sort recommended recipes by cooking time, so that I receive suggestions I can realistically prepare within my available time.
 
-3.5. As a home cook, I want to specify a preferred cuisine or cooking style before generating a recipe, so that suggestions match the kind of meal I am in the mood for.
+3.5. As a health-conscious home cook, I want the app to use my saved nutritional goals when recommending a recipe, so that every suggestion is suitable for me to eat and meets my nutritional goals.
 
-3.6. As a home cook in a hurry, I want to set a maximum cooking time before generating a recipe, so that I only receive suggestions I can realistically prepare within my available time.
-
-3.7. As a health-conscious home cook, I want to set a target calorie range or macronutrient goal before generating a recipe, so that suggestions align with my dietary plan.
-
-3.8. As a home cook, I want to specify how many people I am cooking for before or after a recipe is generated, so that ingredient quantities and nutritional info are scaled to the right portion size automatically.
+3.6. As a home cook, I want to specify how many people I am cooking for, so that ingredient quantities and nutritional info are scaled to the right portion size automatically.
 
 ---
 
@@ -81,9 +81,7 @@ A privileged user responsible for moderating the community repository. Administr
 
 4.7. As a home cook, I want to see all the recipes I liked during my current discovery session in one place, so that I can compare them and decide which one to cook tonight.
 
-4.8. As a home cook, I want to set my preferences such as dietary restriction, cuisine, and disliked ingredients before starting a discovery session, so that every card I see is relevant to my current mood and constraints.
-
-4.9. As a returning home cook, I want the discovery feed to surface recipes that better match my taste over time based on my swipe history, so that the app becomes more useful the more I use it.
+4.8. As a returning home cook, I want the discovery feed to surface recipes that better match my taste over time based on my swipe history, so that the app becomes more useful the more I use it.
 
 ---
 
@@ -91,17 +89,19 @@ A privileged user responsible for moderating the community repository. Administr
 
 5.1. As a home cook, I want the app to automatically generate a shopping list containing only the ingredients I am missing for a chosen recipe, so that I know exactly what to buy without cross-referencing my pantry manually.
 
-5.2. As a home cook planning meals for the week, I want to add missing ingredients from several recipes to a single shopping list, so that I can do one consolidated grocery shop for multiple meals.
+5.2. As a home cook, I want the option to generate a shopping list containing all the ingredients from a chosen recipe, so that I can buy for a specific meal if I would like.
 
-5.3. As a home cook who has just finished shopping, I want to mark items on my shopping list as purchased, so that I can track what I have already bought during a shop.
+5.3. As a home cook planning meals for the week, I want to add missing ingredients from several recipes to a single shopping list, so that I can do one consolidated grocery shop for multiple meals.
 
-5.4. As a home cook, I want the app to add my purchased shopping list items to my pantry inventory, so that my pantry stays up to date and future recipe generation reflects what I now have available.
+5.4. As a home cook who has just finished shopping, I want to mark items on my shopping list as purchased, so that I can track what I have already bought during a shop.
+
+5.5. As a home cook, I want the app to add my purchased shopping list items to my pantry inventory, so that my pantry stays up to date and future recipe generation reflects what I now have available.
 
 ---
 
 ## 6. Pantry Inventory (Core)
 
-6.1. As a home cook, I want to add an ingredient to my pantry with a name, quantity, and unit, so that the app knows what I currently have available and can generate accurate recipe suggestions.
+6.1. As a home cook, I want to add an ingredient to my pantry with a selected name, quantity, and unit, so that the app knows what I currently have available and can generate accurate recipe suggestions.
 
 6.2. As a home cook, I want to view all ingredients currently in my pantry in a list, so that I know at a glance what I have available without having to rely on memory.
 
@@ -121,7 +121,7 @@ A privileged user responsible for moderating the community repository. Administr
 
 ## 8. Preference Profile (Core)
 
-8.1. As a home cook, I want to set and save my dietary restrictions and allergies to my profile, so that I do not have to re-enter them every time I generate a recipe or start a discovery session.
+8.1. As a home cook, I want to set and save my dietary restrictions and allergies to my profile, so that I do not have to re-enter them every time I start a discovery session.
 
 8.2. As a home cook, I want to specify ingredients I dislike and save them to my profile, so that recipes containing those ingredients are automatically excluded from suggestions.
 
@@ -137,7 +137,9 @@ A privileged user responsible for moderating the community repository. Administr
 
 9.3. As an administrator, I want to view the details of any community-shared recipe, so that I can make an informed decision about whether it should remain in the repository.
 
-9.4. As a community member, I want to flag a recipe in the community repository as inappropriate, so that an administrator can review and take action on content that does not belong.
+9.4. As an administrator, I want to dismiss a flagged recipe that is deemed as community repository friendly, so that it can remain in the community repository.
+
+9.5. As a community member, I want to flag a recipe in the community repository as inappropriate, so that an administrator can review and take action on content that does not belong.
 
 ---
 
@@ -161,7 +163,7 @@ A privileged user responsible for moderating the community repository. Administr
 
 ## 12. Pantry Scanning (Wow)
 
-12.1. As a home cook with products that have no barcode, I want to point my camera at the text on a food label and have the app extract the ingredient name automatically.
+12.1. As a home cook with products that have no barcode, I want to point my camera at the text on a food label and have the app extract the ingredient name automatically, so that it is easy to add items to my pantry.
 
 ---
 

@@ -271,3 +271,74 @@ The team is responsible for:
 
 This shared responsibility helps ensure that quality is built into the development process instead of being handled only at the end.
 
+## CI and Review Process
+
+Continuous integration is used to provide automated feedback before changes are merged into the development branch. CI checks help confirm that the code compiles, follows project standards, and passes the required automated tests.
+
+When a pull request is opened or updated, the relevant GitHub Actions workflows should run automatically. These checks may include frontend analysis, frontend tests, backend unit tests, backend integration tests, backend Checkstyle linting, build verification, and security scanning. A pull request should not be merged if required CI checks are failing.
+
+The review process should include both code review and testing review. Reviewers should check that the implementation is correct, follows the project structure, and includes appropriate tests for the feature. They should also check that no local configuration files, secrets, test credentials, generated files, or unrelated changes have been committed.
+
+E2E tests are handled separately because they are slower and require a full application environment. Maestro E2E tests can be run locally by developers and may also be run through the manual GitHub Actions workflow. E2E testing should be used for important workflows where the team needs confidence that the frontend, backend, database, authentication, and mobile environment work together correctly.
+
+If a CI check fails, the developer responsible for the pull request should inspect the failure logs, reproduce the problem locally where possible, fix the issue, rerun the relevant tests, and push the correction. If the failure is caused by an environment or pipeline problem rather than the feature itself, this should be communicated clearly in the pull request.
+
+A pull request is ready to merge only when the implementation has been reviewed, the required tests pass, the test coverage is above 80%, the relevant CI checks are successful, and any blocking review comments have been resolved.
+
+## Non-Functional Testing Policy
+
+Non-functional testing focuses on qualities that affect how well the system works. In Mealchemy, non-functional testing is considered throughout development because it affects the user experience, system reliability, maintainability, and security of the application.
+
+The main non-functional areas considered are:
+
+* Usability: Screens should be clear, readable, and easy to use on supported devices. Important workflows such as login, pantry management, recipe discovery, vault usage, and shopping list management should be understandable and efficient for users.
+* Performance: The application should respond within a reasonable time during normal use. API calls, loading states, database queries, and large UI lists should be checked where they may affect user experience.
+* Reliability: Features should handle loading states, empty states, errors, failed requests, and invalid input without crashing.
+* Security: Protected endpoints should require authentication, JWT tokens should be handled correctly, and sensitive information such as passwords, secrets, and local configuration values must not be committed to Git.
+* Maintainability: Code should follow the project structure, use clear naming, avoid unnecessary duplication, and include tests where behaviour may be affected by future changes.
+* Portability: The application should work in the supported development and testing environments, including local Flutter development, Docker-based backend services, Android emulator testing, and CI.
+
+Non-functional testing may be performed through automated tests, manual checks, code review, CI workflows, E2E tests, and security scanning. The depth of non-functional testing depends on the risk of the feature.
+
+## Test Documentation and Reporting
+
+Testing activities should be documented clearly enough for other team members to understand what was tested, how it was tested, and whether the feature is ready for review. This documentation does not need to be excessive, but it should make the testing status of a feature visible.
+
+For each pull request, the developer should include a short testing summary. This may include the commands that were run, the test files that were added or updated, any manual testing that was performed, and if a feature was tested against the real backend, Docker, PostgreSQL, or an Android emulator.
+
+Backend pull requests should mention whether unit tests, integration tests, Checkstyle, or Maven verification commands were run. If integration tests require local configuration such as application-test.properties, the developer should confirm that the file was used locally and not committed.
+
+E2E test results should be documented when a Maestro flow is added, changed, or manually executed. If an E2E test fails, developers should use the generated screenshots, logs, and Maestro reports to help identify the cause. Relevant findings should be noted in the pull request or issue.
+
+Defects should be reported with enough detail to reproduce the issue. A useful defect report should include:
+* A description of the problem.
+* Steps to reproduce the issue.
+* Expected behaviour.
+* Actual behaviour.
+* Screenshots, logs, or error messages.
+* The environment where the issue occurred, such as local backend, emulator, or CI.
+
+## Policy Maintenance
+
+The testing policy should be reviewed and updated as Mealchemy grows. As new features, tools, workflows, and CI checks are added, the policy should be adjusted so that it continues to reflect the team’s actual development process.
+
+The team should update the testing policy when:
+* A new testing tool or framework is introduced.
+* A new CI workflow or required check is added.
+* The backend, frontend, database, or deployment architecture changes.
+* New E2E flows are added for important user journeys.
+* The team agrees on new testing standards or naming conventions.
+* Repeated defects show that the current testing approach is missing an important risk.
+* Setup instructions for local testing change.
+
+Policy maintenance is a shared responsibility. Developers should raise updates when they notice that the documented process no longer matches the real workflow. Reviewers should also check whether testing expectations remain clear and practical during pull request reviews.
+
+The goal of maintaining the policy is to keep testing consistent, useful, and realistic for the team. The policy should support development instead of becoming outdated documentation that no longer reflects how the project is tested.
+
+## Testing Commands Reference:
+
+### Frontend Commands:
+* _flutter pub get_
+* _flutter analyze_
+* _flutter test_
+* _flutter test --coverage_

@@ -2,15 +2,15 @@
 
 The Mealchemy testing policy defines the standards and procedures followed when testing the system throughout development. Its purpose is to ensure that new features are verified before they are merged, and that existing functionality is protected against regressions as the project grows.
 
-Mealchemy consists of a Flutter frontend, a Spring Boot backend, a PostgreSQL database, and supporting services such as the recipe engine, which will be executed and implemented in the future. The system is split across multiple layers and testing is required at different levels. Unit tests are used to verify individual pieces of logic in isolation. Integration tests are used to confirm that controllers, services, repositories, the database, and API contracts work together correctly. Frontend tests are used to verify model mapping, repository behaviour, provider state management, and important UI interactions.
+Mealchemy consists of a Flutter frontend, a Spring Boot backend, a PostgreSQL database, and supporting services such as the recipe engine. The system is split across multiple layers, so testing is required at different levels. Unit tests are used to verify individual pieces of logic in isolation. Integration tests are used to confirm that controllers, services, repositories, the database, and API contracts work together correctly. Frontend tests are used to verify model mapping, repository behaviour, provider state management, and important UI interactions. End-to-end tests are used to validate complete user workflows against the real application environment.
 
-This policy also supports the team’s development workflow by defining when tests should be written, how they should be run, and what must pass before a feature is considered ready. Testing is treated as a shared responsibility: each user is expected to test the feature they are working on, keep test configuration local where needed, and ensure that automated checks pass before code is merged into the development branch.
+This policy also supports the team’s development workflow by defining when tests should be written, how they should be run, and what must pass before a feature is considered ready. Testing is treated as a shared responsibility: each developer is expected to test the feature they are working on, keep test configuration local where needed, and ensure that automated checks pass before code is merged into the development branch.
 
 The goal of this testing policy is not only to find defects, but also to improve confidence in the reliability, maintainability, and correctness of Mealchemy.
 
 ## Testing Objectives
 
-The main objective of testing in Mealchemy is to verify that the system behaves correctly, remains reliable after changes, and meets the functional and non-functional requirements. Testing is used throughout development to identify defects early and reduce regressions before code is merged. 
+The main objective of testing in Mealchemy is to verify that the system behaves correctly, remains reliable after changes, and meets the functional and non-functional requirements. Testing is used throughout development to identify defects early and reduce regressions before code is merged.
 
 The testing objects for Mealchemy are to:
 
@@ -18,6 +18,7 @@ The testing objects for Mealchemy are to:
 * Confirm that frontend features correctly communicate with backend API endpoints.
 * Ensure that backend controllers, services, repositories, database migrations, and security configuration work together correctly.
 * Validate that user-facing workflows, such as authentication, pantry management, shopping lists, recipes, and vault features, function correctly.
+* Verify end-to-end user journeys using the real frontend, backend, database, and mobile test environment.
 * Check that changes do not break existing functionality through regression testing.
 * Support maintainability by encouraging clear, testable code.
 * Ensure that automated tests and CI checks provide consistent quality feedback before pull requests are merged.
@@ -34,6 +35,7 @@ The scope of testing includes:
 * Frontend models, repositories, providers, screens, and important user interactions.
 * Backend controllers, services, repositories, DTOs, security behaviour, and error handling.
 * API communication between the Flutter frontend and Spring Boot backend.
+* End-to-end workflows running against the real backend, PostgreSQL database, and Android emulator.
 * Database-related behaviour, including repository queries and Flyway migrations.
 * Authentication and protected routes where user-specific data is involved.
 * Regression testing for features that may be affected by new changes.
@@ -56,6 +58,16 @@ In the backend, unit tests are used to test service-layer business logic with mo
 Integration testing verifies that multiple parts of the system work together correctly. In Mealchemy, this includes backend tests that load the Spring context, apply database migrations, use the real PostgreSQL database, and test controller behaviour through MockMvc.
 
 Integration testing is especially important for features that involve API endpoints, authentication, database queries, or multiple backend layers. These tests help confirm that the controller, service, repository, DTOs, database schema, and security configuration work together as expected.
+
+### End-to-End Testing
+
+End-to-end testing verifies complete user journeys through the Mealchemy application using the real frontend, backend, PostgreSQL database, and Android emulator. These tests confirm that the system works from the user’s perspective, rather than only testing individual units or isolated integrations.
+
+Mealchemy uses Maestro for E2E testing. Maestro flows are written as YAML files and are stored in the _e2e/flows/_ directory. These flows simulate real user interactions such as launching the app, entering text, tapping buttons, checking visible screen text, and completing key workflows.
+
+E2E tests are used for critical user journeys, such as registration, login, pantry updates, vault actions, recipe workflows, and shopping list flows. E2E tests are slower and require more setup than unit or integration tests, therefore they are more focused on important workflows rather than every small edge case.
+
+Local E2E testing requires Docker, the backend, PostgreSQL, an Android emulator, and the Flutter app running against the local backend URL. In CI, E2E tests are triggered manually because they are slower than regular pull request checks. When an E2E test fails, screenshots, logs, and Maestro reports should be used to diagnose the issue.
 
 ### Frontend Widget and UI Testing
 
@@ -89,6 +101,10 @@ For the Flutter frontend, the main tools are:
 * _flutter test_ for model, repository, provider, and widget tests.
 * Dio interceptors or mocked responses for testing API repository behaviour without calling the real backend.
 * Riverpod _ProviderContainer_ and provider overrides for testing state management in isolation.
+* Maestro for end-to-end testing using YAML flows.
+* Android Emulator for running E2E tests against a real mobile environment.
+* _e2e/flows/_ for storing committed E2E user-flow tests.
+* GitHub Actions manual workflow for running E2E tests in CI.
 
 For the Spring Boot backend, the main tools are:
 
@@ -167,7 +183,22 @@ For backend changes, developers should run the appropriate Maven test command ba
 * _./mvnw verify_
 * _./mvnw checkstyle:check_
 
+E2E tests are run separately from normal unit and integration tests because they require the full application environment. To run E2E tests locally, the developer must start the backend and PostgreSQL services with Docker Compose, confirm that the backend health endpoint returns UP, start an Android emulator, run the Flutter app against the local backend URL, and then execute the relevant Maestro flow.
+
+Example command:
+* _maestro test e2e/flows/auth-register.yaml_
+
+E2E tests should only be committed once the flow is complete and passing. Empty or unfinished YAML files should not be committed because Maestro attempts to parse all flow files and this can break the E2E test run.
+
 When backend integration tests are required, Docker Compose should be used to start the required local services:
 * _docker compose -f infrastructure/docker-compose.yml --env-file .env --profile engine up --build_
 
 Before a pull request is considered ready for review, the developer should confirm that:
+* The relevant frontend or backend tests pass locally.
+* Static analysis or linting passes.
+* The feature has been manually checked if it affects user-facing behaviour.
+* Mock data and real API behaviour have both been considered where applicable.
+* No local secrets or environment-specific files have been committed.
+* CI checks pass on the pull request.
+
+This procedure helps ensure that issues are caught early and that code submitted for review is stable, tested, and ready to be evaluated.

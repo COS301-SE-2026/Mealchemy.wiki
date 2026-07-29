@@ -27,3 +27,17 @@ Testing in Mealchemy is not treated as a final step after development, but as pa
 
 ## Testing Scope
 
+The testing policy applies to all parts of the Mealchemy system. This includes the Flutter frontend, Spring Boot backend, PostgreSQL database interactions, API integrations, and supporting services used during development. Testing is required for new features, bug fixes, integration work, and changes that may affect existing behaviour.
+
+The scope of testing includes:
+
+* Frontend models, repositories, providers, screens, and important user interactions.
+* Backend controllers, services, repositories, DTOs, security behaviour, and error handling.
+* API communication between the Flutter frontend and Spring Boot backend.
+* Database-related behaviour, including repository queries and Flyway migrations.
+* Authentication and protected routes where user-specific data is involved.
+* Regression testing for features that may be affected by new changes.
+* Non-functional concerns such as usability, security, performance, and maintainability where they are relevant to the feature being tested.
+
+Testing does not require every feature to be tested in the same way. Smaller isolated changes may only need focused unit tests, while features that involve multiple layers, database access, authentication, or API integration require broader integration testing. This ensures that testing effort is proportional to the risk and complexity of the change.
+

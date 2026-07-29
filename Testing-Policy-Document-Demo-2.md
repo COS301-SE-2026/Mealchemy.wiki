@@ -220,3 +220,54 @@ Defects should be handled according to their severity:
 Pull requests should not be merged while they contain known critical or high-severity defects. Medium and low-severity defects may be scheduled for follow-up only if they do not block the feature’s acceptance criteria.
 
 ## Acceptance Criteria
+
+A feature or fix is considered ready for review when it has been implemented, tested, and verified against the relevant requirements. The required level of testing depends on the complexity and risk of the change.
+
+Before a pull request is submitted, the developer should confirm that:
+* The feature meets the functional requirement or issue description.
+* Relevant unit tests have been added or updated.
+* Relevant frontend repository, provider, or widget tests have been added or updated.
+* Relevant backend unit or integration tests have been added or updated where backend behaviour is affected.
+* E2E testing has been considered for important user workflows.
+* _flutter analyze_ passes for frontend changes.
+* Relevant _flutter test_ commands pass for frontend changes.
+* Relevant Maven test or verification commands pass for backend changes.
+* API integration has been manually checked when the feature depends on backend communication.
+* Mock data and real API behaviour have both been considered where applicable.
+* No local configuration files, secrets, passwords, or generated environment files have been committed.
+* The code has been pushed to the correct feature branch.
+* CI checks pass on the pull request.
+* The pull request has been reviewed and approved according to the workflow.
+
+For high-risk features, such as authentication, database updates, pantry updates, shopping list completion, or recipe and vault workflows, broader testing is required. This may include backend integration tests, frontend provider tests, API repository tests, manual testing against Docker, and E2E validation using Maestro.
+
+A feature should not be merged into the development branch if it fails required automated checks, contains unresolved critical or high-severity defects, or has not been reviewed.
+
+## Roles and Responsibility
+
+Testing is a shared responsibility across the Mealchemy team. Each developer is responsible for testing the code they write and ensuring that their changes do not break existing functionality.
+
+Developers are responsible for:
+* Writing or updating tests for the features and fixes they implement.
+* Running the relevant local test commands before opening or updating a pull request.
+* Checking that frontend analysis, backend linting, and relevant automated tests pass.
+* Testing API integration locally when their feature communicates with the backend.
+* Keeping local configuration files, secrets, and environment-specific test files out of Git.
+* Fixing defects found during local testing, CI, E2E testing, or code review.
+
+Reviewers are responsible for:
+* Checking that the pull request meets the feature requirements.
+* Reviewing whether the submitted tests are appropriate for the scope of the change.
+* Identifying missing test coverage, unclear test data, or possible regressions.
+* Confirming that CI checks pass before approving the pull request.
+* Requesting follow-up changes where defects or testing gaps are found.
+
+The team is responsible for:
+* Maintaining shared testing standards and updating them when the project changes.
+* Agreeing on which workflows require E2E testing.
+* Keeping test commands, setup instructions, and environment requirements documented.
+* Ensuring that testing remains practical, consistent, and useful throughout development.
+* Reviewing recurring defects to identify areas where better tests or clearer implementation patterns are needed.
+
+This shared responsibility helps ensure that quality is built into the development process instead of being handled only at the end.
+

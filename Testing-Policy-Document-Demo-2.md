@@ -41,3 +41,35 @@ The scope of testing includes:
 
 Testing does not require every feature to be tested in the same way. Smaller isolated changes may only need focused unit tests, while features that involve multiple layers, database access, authentication, or API integration require broader integration testing. This ensures that testing effort is proportional to the risk and complexity of the change.
 
+## Testing Levels and Types
+
+Mealchemy uses different levels of testing to verify the system from small isolated units through to larger integrated workflows. The type of testing used depends on the feature being developed, the risk of the change, and the number of system layers involved.
+
+### Unit Testing
+
+Unit testing verifies individual pieces of logic in isolation. These tests should be fast, focused, and independent of external systems such as the database, network, or Docker containers.
+
+In the backend, unit tests are used to test service-layer business logic with mocked dependencies. These tests usually use JUnit 5 and Mockito. In the frontend, unit tests are used for models, repositories with mocked API responses, and Riverpod providers where state changes can be tested without running the full app.
+
+### Integration Testing
+
+Integration testing verifies that multiple parts of the system work together correctly. In Mealchemy, this includes backend tests that load the Spring context, apply database migrations, use the real PostgreSQL database, and test controller behaviour through MockMvc.
+
+Integration testing is especially important for features that involve API endpoints, authentication, database queries, or multiple backend layers. These tests help confirm that the controller, service, repository, DTOs, database schema, and security configuration work together as expected.
+
+### Frontend Widget and UI Testing
+
+Frontend widget tests are used to verify that important screens and UI interactions behave correctly. These tests check that screens render expected content, validation messages appear when required, buttons trigger the correct actions, and provider state updates are reflected in the UI.
+
+For Mealchemy, widget tests are particularly useful for screens such as pantry, vault, shopping lists, login, preferences, and recipe-related workflows.
+
+### API Repository Testing
+
+API repository tests verify that frontend repositories call the correct backend endpoints, send the correct request bodies, and correctly map backend JSON responses into frontend models. These tests are usually kept offline by using mocked Dio responses instead of calling the real backend.
+
+This is important because many Mealchemy features depend on backend integration. Repository tests help catch mismatches between frontend expectations and backend API contracts.
+
+### Regression Testing
+
+Regression testing ensures that existing functionality still works after changes are made. Whenever a bug is fixed or a feature is changed, relevant existing tests should be rerun. Automated CI checks also support regression testing by running tests before code is merged.
+

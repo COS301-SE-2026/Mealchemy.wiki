@@ -202,3 +202,21 @@ Before a pull request is considered ready for review, the developer should confi
 * CI checks pass on the pull request.
 
 This procedure helps ensure that issues are caught early and that code submitted for review is stable, tested, and ready to be evaluated.
+
+## Defect Management
+
+Defects found during testing must be recorded, investigated, fixed, and retested before the related feature is considered complete. A defect may be identified through unit tests, integration tests, frontend tests, E2E tests, manual testing, code review, CI failures, or user feedback during development.
+
+When a defect is found, the developer should first identify where the issue occurs. For example, the problem may be caused by frontend state management, incorrect API response mapping, backend validation, database configuration, authentication, routing, environment setup, or an incomplete endpoint. Once the cause is understood, the fix should be made on the relevant feature or bug-fix branch.
+
+After a defect is fixed, the developer must rerun the relevant tests to confirm that the issue has been resolved. If the defect reveals missing test coverage, a new test should be added where appropriate so that the same issue is less likely to return in future changes. For E2E failures, developers should also inspect the Maestro screenshots, logs, and failure reports to determine which part of the workflow failed.
+
+Defects should be handled according to their severity:
+* Critical: Prevents the application from running, blocks login, breaks core workflows, corrupts data, or causes serious security issues.
+* High: Breaks an important feature, API integration, or user workflow, but does not affect the entire system.
+* Medium: Causes incorrect behaviour in a smaller feature or edge case.
+* Low: Minor visual, wording, usability, or non-blocking issues.
+
+Pull requests should not be merged while they contain known critical or high-severity defects. Medium and low-severity defects may be scheduled for follow-up only if they do not block the feature’s acceptance criteria.
+
+## Acceptance Criteria

@@ -129,8 +129,9 @@ Users can access this page by selecting **Pantry** from the bottom navigation ba
 3. Use the search bar to look for a specific ingredient.
 4. Select a category filter, such as **Proteins**, **Vegetables**, or **Dairy**, to narrow down the pantry items.
 5. Review each ingredient’s quantity, storage details, and freshness status.
-6. Use the edit icon on an ingredient card to update its details.
-7. Select the plus button to add a new ingredient.
+6. Use the edit icon on an ingredient card to update its quantity or unit.
+7. Use the delete icon to remove an ingredient from the pantry.
+8. Select the plus button to add a new ingredient.
 
 ### Add Ingredient
 
@@ -183,7 +184,7 @@ Selected options are highlighted so users can easily see which preferences are c
 
 ### Guided Discovery
 
-Guided Discovery helps users discover recipes through a swipe-style interface. The app shows one recipe at a time, and users can either like or skip the recipe. These choices help Mealchemy understand the user’s taste preferences. A right swipe indicates a like, and a left swipe indicates a dislike to the recommended recipe.
+Guided Discovery helps users discover recipes through a swipe-style interface. The app shows one recipe at a time, and users can either like or skip the recipe. These choices help Mealchemy understand the user’s taste preferences. A right swipe indicates a like, and a left swipe indicates a dislike to the recommended recipe. This future integrated feature will take into account the user's likes and dislikes.
 
 At the end of the Guided Discovery session, Mealchemy gives a recommendation based on the recipes the user liked or skipped.
 
@@ -207,3 +208,137 @@ Users can access Guided Discovery from the **Dashboard**.
 10. Review the final recommendation generated from the user’s choices.
 
 Guided Discovery is useful when users are unsure what to cook and want Mealchemy to suggest recipes based on their reactions.
+
+### Vault
+
+The Vault page allows users to organise saved recipes into different vault areas. Users can view their private vault, shared vaults, and recipe folders. This helps users keep personal recipes separate from recipes shared with other users.
+
+Users can access this page by selecting **Vault** from the bottom navigation bar.
+
+<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/33ee5973-0d5b-4bb7-94d9-b1aa8b1f2527" />
+
+*Figure 11: Vault screens showing private and shared vault views.*
+
+#### How to Use the Vault
+
+1. Open the app and sign in.
+2. Select **Vault** from the bottom navigation bar.
+3. Use the vault selector to switch between **Private Vault** and **Shared Vaults**.
+4. View existing recipe folders in the selected vault.
+5. Select **Add More Folders** to create a new folder.
+6. Use the plus button to add recipes or vault content.
+7. Use the menu icon on a folder or vault section to access more actions.
+
+The Vault helps users organise recipes by ownership, folder, and sharing context.
+
+### Shared Vaults
+
+Shared Vaults allow users to create and manage recipe spaces that can be shared with other users. This feature supports collaborative recipe storage and makes it easier for households, families, or groups to manage shared recipes.
+
+Users can access shared vaults from the **Vault** page by selecting **Shared Vaults** from the vault selector.
+
+<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/a3874a5c-1173-4da8-96ba-e307cf2e3d4a" />
+
+*Figure 12: Shared Vault view showing a shared recipe vault.*
+
+#### How to Use Shared Vaults
+
+1. Open the app and sign in.
+2. Select **Vault** from the bottom navigation bar.
+3. Open the vault selector and choose **Shared Vaults**.
+4. Select **Add Vault** to create a new shared vault.
+5. Open an existing shared vault to view its folders and recipes.
+6. Add folders to organise recipes inside the shared vault.
+7. Use the menu icon to access shared vault actions.
+
+Shared Vaults are useful when users want to manage recipes together with other users.
+
+### Recipe Details
+
+The Recipe Details page displays the full information for a selected recipe. Users can view the recipe overview, ingredients, preparation steps, and nutrition information. From this page, users can also start cooking, save the recipe, or create a shopping list from the recipe.
+
+Users can access this page by selecting a recipe from the Discover page, Vault, or another recipe list.
+
+<img width="216" height="468" alt="Rec1" src="https://github.com/user-attachments/assets/5e71f1bd-a949-48c9-a546-681db15e680d" />
+
+*Figure 13: Recipe Details page showing recipe information for Tacos.*
+
+#### How to Use Recipe Details
+
+1. Open a recipe from Discover, Vault, or another recipe list.
+2. Review the recipe overview, including cook time and prep time.
+3. Select the **Ingredient** tab to view ingredients.
+4. Select the **Steps** tab to view preparation instructions.
+5. Select the **Nutrition** tab to view nutritional information.
+6. Select the shopping cart icon to generate a shopping list from the recipe.
+7. Select the bookmark icon to save the recipe.
+8. Select **Start Cooking** when ready to begin cooking.
+
+The Recipe Details page gives users all the information they need to prepare a recipe and connect it to other Mealchemy features.
+
+### Shopping Lists
+
+The Shopping Lists page allows users to view and manage multiple shopping lists. Users can create new lists manually, open existing lists, and access list actions from the menu.
+
+Users can access this page by selecting the shopping cart icon or by opening shopping lists from the app navigation.
+
+<img width="216" height="468" alt="Shopping List" src="https://github.com/user-attachments/assets/6ae8da3d-9e8b-4e96-a5d4-34dcfe5487dc" />
+
+*Figure 14: Shopping Lists page showing one or more shopping lists.*
+
+#### How to Use Shopping Lists
+
+1. Open the app and sign in.
+2. Open the **Shopping Lists** page.
+3. View the available shopping lists.
+4. Select the plus button to create a new shopping list.
+5. Tap a shopping list to open its items.
+6. Use the menu icon next to a list to access list actions, such as editing or deleting the list.
+
+Shopping Lists help users organise ingredients they need to buy and keep different shopping trips separate.
+
+### Shopping List Items
+
+The Shopping List detail page shows the items inside a selected shopping list. Items are grouped by ingredient category and can be selected when they have been purchased. Users can select all items, deselect items, delete selected items, or send selected items to the pantry.
+
+Users can access this page by selecting a shopping list from the **Shopping Lists** page.
+
+<img width="216" height="468" alt="ShoppingList3" src="https://github.com/user-attachments/assets/b14ebb50-de44-4d3d-91f8-cc9babaadf3a" />
+
+*Figure 15: Shopping List detail page showing item selection and pantry update.*
+
+#### How to Use Shopping List Items
+
+1. Open the **Shopping Lists** page.
+2. Select a shopping list to view its items.
+3. Tick an item when it has been purchased.
+4. Select **Select all** to mark all items as purchased.
+5. Select **Deselect** to clear selected items.
+6. Use the plus button to add another item to the list.
+7. Use the menu icon to access item actions.
+8. Select **Update Pantry** to send selected purchased items to the pantry.
+
+After selected items are sent to the pantry, the app confirms how many items were transferred.
+
+### Automatic Shopping List from Recipe
+
+Mealchemy can create a shopping list from a recipe. This allows users to move from meal planning into shopping without manually typing every ingredient. When a shopping list is generated, the app creates a new list using the recipe’s ingredients.
+
+Users can generate a shopping list from the **Recipe Details** page.
+
+<img width="216" height="468" alt="Auto Shopping List from Rec" src="https://github.com/user-attachments/assets/f154d8f6-f1ac-4ab5-9111-08b634fcd286" />
+
+*Figure 16: Recipe Details page confirming that a shopping list was created for a recipe.*
+
+#### How to Create a Shopping List from a Recipe
+
+1. Open a recipe from Discover, Vault, or another recipe list.
+2. Review the recipe ingredients.
+3. Select the shopping cart icon at the top of the recipe page.
+4. Wait for the confirmation message.
+5. Open the **Shopping Lists** page.
+6. Select the newly created shopping list.
+7. Review the generated items and update them as needed.
+
+This feature helps users quickly turn a recipe into a shopping list and reduces the need for manual list creation.
+

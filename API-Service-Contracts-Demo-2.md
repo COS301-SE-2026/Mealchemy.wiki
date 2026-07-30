@@ -202,13 +202,13 @@
 
 **Description:** Retrieves all vaults belonging to a specific owner.
 
-**Endpoint:** GET /vaults/owner/{ownerId}
+**Endpoint:** GET /vaults/owner/vaults
 
 **Inputs:**
 
 | Name | Type | Description |
 |------|------|-------------|
-| ownerId | integer | Path variable identifying the owner |
+| ownerId | integer | OwnerId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -221,7 +221,7 @@
 | created_at | OffsetDateTime | Timestamp of vault creation |
 
 **Usage / Interaction Rules:**
-- Send a GET request to /vaults/owner/{ownerId}
+- Send a GET request to /vaults/owner/vaults
 - Returns 200 OK with a list of vaults
 
 ---
@@ -237,6 +237,8 @@
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the vault |
+| userId | integer | UserId gets extracted from the JWT token |
+
 
 **Outputs:**
 
@@ -249,8 +251,40 @@
 | created_at | OffsetDateTime | Timestamp of vault creation |
 
 **Usage / Interaction Rules:**
+- Ensures the user making the call is the owner of the vault or a vault member.
 - Send a GET request to /vaults/{id}
 - Returns 200 OK with the vault object
+
+---
+
+
+### Get Accessible Vaults
+
+**Description:** Retrieves all the vaults that are accessible to a specific user (Vaults they own or are members of).
+
+**Endpoint:** GET /vaults/accessible
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | integer | UserId gets extracted from the JWT token |
+
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| vault_id | integer | Unique vault identifier |
+| owner_id | integer | ID of the vault's owner |
+| vault_type | VaultType (enum) | Type/category of the vault |
+| name | string | Name of the vault |
+| created_at | OffsetDateTime | Timestamp of vault creation |
+
+**Usage / Interaction Rules:**
+- Ensures the user making the call is the owner of the vault or a vault member.
+- Send a GET request to /vaults/accessible
+- Returns 200 OK with a list of vault objects.
 
 ---
 
@@ -267,6 +301,7 @@
 | owner_id | integer | The owner of the vault |
 | vault_type | VaultType (enum) | Type/category of the vault |
 | name | string | Name of the vault |
+| useId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -298,6 +333,7 @@
 | owner_id | integer | Updated owner ID |
 | vault_type | VaultType (enum) | Updated vault type |
 | name | string | Updated vault name |
+| ownerId | integer | OwnerId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -326,6 +362,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the vault to delete |
+| ownerId | integer | OwnerId gets extracted from the JWT token |
 
 **Outputs:** None
 
@@ -336,6 +373,33 @@
 ---
 
 ## 4. Vault Folder Services:
+
+### Get Folders In User's PRIVATE vault
+
+**Description:** Retrieves all folders within the user's PRIVATE vault.
+
+**Endpoint:** GET /folders/vault/private
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| userId | integer | userId gets extracted from the JWT token |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| folder_id | integer | Unique folder identifier |
+| vault_id | integer | ID of the parent vault |
+| folder_name | string | Name of the folder |
+| created_at | OffsetDateTime | Timestamp of folder creation |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /folders/vault/private
+- Returns 200 OK with a list of folders
+
+---
 
 ### Get Folders By Vault ID
 
@@ -348,6 +412,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | vaultId | integer | Path variable identifying the vault |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -368,13 +433,15 @@
 
 **Description:** Retrieves a single vault folder by its name.
 
-**Endpoint:** GET /folders/folder/name/{name}
+**Endpoint:** GET /folders/{vaultId}/folder/name/{name}
 
 **Inputs:**
 
 | Name | Type | Description |
 |------|------|-------------|
 | name | string | Path variable for the folder name |
+| vaultId | integer | Path variable for the vault id |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -386,7 +453,7 @@
 | created_at | OffsetDateTime | Timestamp of folder creation |
 
 **Usage / Interaction Rules:**
-- Send a GET request to /folders/folder/name/{name}
+- Send a GET request to /folders/{vaultId}/folder/name/{name}
 - Returns 200 OK with the matched folder
 
 ---
@@ -395,13 +462,15 @@
 
 **Description:** Retrieves a single vault folder by its unique identifier.
 
-**Endpoint:** GET /folders/folder/{id}
+**Endpoint:** GET /folders/{vaultId}/folder/{id}
 
 **Inputs:**
 
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the folder |
+| vaultId | integer | Path variable for the vault id |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -413,7 +482,7 @@
 | created_at | OffsetDateTime | Timestamp of folder creation |
 
 **Usage / Interaction Rules:**
-- Send a GET request to /folders/folder/{id}
+- Send a GET request to /folders/{vaultId}/folder/{id}
 - Returns 200 OK with the folder object
 
 ---
@@ -430,6 +499,7 @@
 |------|------|-------------|
 | vault_id | integer | The vault to create the folder in |
 | folder_name | string | Name of the new folder |
+| ownerId | integer | ownerId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -459,6 +529,7 @@
 | id | integer | Path variable for the folder to update |
 | vault_id | integer | Updated parent vault ID |
 | folder_name | string | Updated folder name |
+| ownerId | integer | ownerId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -479,18 +550,20 @@
 
 **Description:** Permanently deletes a folder by its ID.
 
-**Endpoint:** DELETE /folders/{id}
+**Endpoint:** DELETE /folders/vault/{vaultId}/folder/{id}
 
 **Inputs:**
 
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the folder to delete |
+| vaultId | integer | Path variable for the vault id |
+| ownerId | integer | ownerId gets extracted from the JWT token |
 
 **Outputs:** None
 
 **Usage / Interaction Rules:**
-- Send a DELETE request to /folders/{id}
+- Send a DELETE request to /folders/vault/{vaultId}/folder/{id}
 - Returns 200 OK (no body)
 
 ---
@@ -508,6 +581,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | folderId | integer | Path variable identifying the folder |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -535,6 +609,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | recipeId | integer | Path variable identifying the recipe |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -562,6 +637,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the association record |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -582,7 +658,7 @@
 
 **Description:** Links a recipe to a folder by creating a new association record.
 
-**Endpoint:** POST /recipefolders
+**Endpoint:** POST /recipefolders/folder/{folderId}
 
 **Inputs:**
 
@@ -590,6 +666,7 @@
 |------|------|-------------|
 | folder_id | integer | The folder to link to |
 | recipe_id | integer | The recipe to link |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -601,7 +678,7 @@
 | added_at | OffsetDateTime | When the recipe was added to the folder |
 
 **Usage / Interaction Rules:**
-- Send a POST request to /recipefolders with folder_id and recipe_id in JSON format
+- Send a POST request to /recipefolders/folder/{folderId} with folder_id and recipe_id in JSON format
 - Returns 200 OK with the created association record
 
 ---
@@ -619,6 +696,7 @@
 | id | integer | Path variable for the association to update |
 | folder_id | integer | Updated folder ID |
 | recipe_id | integer | Updated recipe ID |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:**
 
@@ -646,6 +724,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the association to delete |
+| userId | integer | userId gets extracted from the JWT token |
 
 **Outputs:** None
 

@@ -242,3 +242,21 @@ This keeps the undo logic isolated from the swipe-handling logic itself.
 ---
 
 ## Mapping Quality Requirements to Architectural Decisions
+
+ 
+ 
+| QR | Quality Requirement (quantified in Non-Functional Requirement Section) | Architectural Decision | Why it Satisfies the Requirement |
+|---|---|---|---|
+| QR1 | **Performance** - respond within 2s for 95% of requests, 500+ concurrent users | Application and database co-located in the same region; authentication state carried in a signed token rather than resolved via a database lookup; database connections released as soon as each service method completes | Removes cross-region latency from the request path, removes a database round-trip from every authenticated call, and prevents connection-pool exhaustion under load |
+| QR2 | **Scalability** - support a 200% workload increase with no major architectural change | Stateless backend (no server-side session state); scaling limits held in configuration rather than code; the recommendation engine deployed as an independently scalable service | Any instance can serve any request without coordination; load headroom is raised by changing a value, not the design; API traffic and recommendation compute scale independently of each other |
+| QR3 | **Security** - encryption for sensitive data, controlled access, no unauthorized modification | Signed, expiring tokens validated on every request with endpoints closed by default; ownership checks enforced in the service layer, not the controller; the recommendation engine holds no direct database credentials | Endpoints cannot be reached without a valid signature; no new endpoint can accidentally skip an ownership check, since the check lives below the routing layer; a compromised engine instance has nothing to exfiltrate |
+| QR4 | **Reliability & Availability** - uptime target, recovery within 5 minutes of failure | Every deployed revision is retained so recovery is a traffic switch, not a rebuild; schema migrations run and are validated before a new version can receive traffic; health checks gate service startup against unready dependencies | Recovery time no longer depends on build time; a failed migration halts the release before any code goes live; a service never starts serving traffic against a dependency that isn't ready |
+| QR5 | **Maintainability** - new features deployable within 2 hours, 80%+ automated coverage | Strict layer boundaries (Controller - Service - Repository - Entity); dependencies injected rather than hard-coded; a single automated deployment pipeline with no manual step between merge and release | Business logic is isolated and testable without a live server or database; test coverage is enforceable because logic doesn't depend on infrastructure; deployable within 2 hours is a pipeline property.
+---
+
+----
+updated 30 July 2026
+
+
+
+

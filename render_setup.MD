@@ -1,39 +1,56 @@
-# Render Setup
+# Render Setup (superseded)
 
-## What is Render
+> **Status: no longer in use as of 29 July 2026.**
+>
+> Render is not part of Mealchemy's deployment. The backend runs on Google Cloud Run,
+> deployed by the CD workflow. See [Deployment](Deployment-Demo-2) for the current
+> architecture.
+>
+> This page is kept for historical context only. Nothing here should be treated as the
+> live system.
 
-Render is a cloud hosting platform that deploys and runs web services directly from a GitHub repository. When code is pushed to a branch, Render can automatically pull the latest version, build it, and redeploy the service without any manual steps.
+---
 
-For Mealchemy, Render hosts the Spring Boot backend so it is accessible over the internet rather than just on a local machine. This is what makes the app usable on a real devices without needing Docker running on your laptop.
+## Why it was retired
 
-## How it works
+Render hosted the Spring Boot backend during sprint 1, purely so the app was reachable
+over the internet and Uptime Robot had a URL to ping. It was always a stop-gap while the
+real deployment was being built.
 
-Render connects to the GitHub repository and watches a specific branch ( `main`). When a new commit lands on that branch, Render triggers a new deployment automatically. It pulls the code, runs the build command, and starts the service. If the build fails, the previous deployment stays live.
+It was replaced because:
 
-Each service on Render gets a public URL that the Flutter app uses as its backend base URL.
+- **The free instance is not permanent.** Free Render Postgres instances expire after a
+  fixed window, and the free web service spins down after 15 minutes of inactivity.
+- **Cloud Run gives per-revision traffic control.** That is what makes the rollback
+  workflow possible: rolling back is a traffic shift to an existing revision, not a
+  rebuild.
+- **Secrets, identity, and deployment are separated on GCP.** Secret Manager holds
+  credentials, Workload Identity Federation removes the need for a stored deploy key, and
+  three separate service accounts split the deploy identity from the two runtime
+  identities.
 
-## What we use Render for
+The full comparison of alternatives is in section 12 of [Deployment](Deployment-Demo-2).
 
-Render hosts the Mealchemy backend as a live endpoint so that Uptime Robot has a URL
-to ping for uptime monitoring. This is what powers the uptime monitoring badge on the
-README.
+## What replaced it
 
-The live backend URL is:
+| Was | Now |
+|---|---|
+| `https://mealchemy-backend.onrender.com` | `https://mealchemy-backend-prod-otygypdv7a-ey.a.run.app` (production) |
+|  | `https://mealchemy-backend-staging-otygypdv7a-ey.a.run.app` (staging) |
+| Render auto-deploy on push to main | CD workflow on push to main (production) or deployment (staging) |
+| Render-managed Postgres | Neon Postgres 16, staging and production branches |
 
-https://mealchemy-backend.onrender.com
-
-Uptime Robot pings the health endpoint at regular intervals:
-
-https://mealchemy-backend.onrender.com/actuator/health
-
-Expected response:
+The health endpoint contract is unchanged:
 
 ```json
 { "status": "UP" }
 ```
 
-## Free tier behaviour
+Uptime Robot now monitors the Cloud Run production health endpoint as a keyword monitor,
+which asserts the response body actually reports `UP` rather than only checking that the
+request returned HTTP 200. This powers the uptime badge on the repository README.
 
-Render's free tier spins down the service after 15 minutes of inactivity. The first ping
-after a spin-down takes 30 to 60 seconds to respond while the service boots back up.
+## Historical note on the monitoring gap
 
+The Render service stopped responding on 20 June 2026. Uptime monitoring was repointed at Cloud Run on 29 July 2026, which
+is the start of the current monitoring window.

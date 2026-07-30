@@ -1,1 +1,1 @@
-## [Click to view Domain Model](https://github.com/cos301-se-2026/Mealchemy/blob/main/diagrams/Domain-Model.pdf)
+## [Click to view Domain Model](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Domain-Model-V2.pdf)

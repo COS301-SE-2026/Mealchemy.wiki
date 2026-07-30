@@ -350,7 +350,7 @@ Users can access this page from the app’s help or support area.
 
 <img width="216" height="468" alt="Help1" src="https://github.com/user-attachments/assets/1c1ecb94-a321-4823-9179-2028570d3fa3" /> <img width="216" height="468" alt="Help2" src="https://github.com/user-attachments/assets/b397d3d3-2c8c-4ae1-98ab-17a89f8bcd76" />
 
-<img width="312" height="628" alt="Help3" src="https://github.com/user-attachments/assets/36b8cf79-be30-4b8b-ae0b-59acf38a7a97" /> <img width="312" height="664" alt="Help4" src="https://github.com/user-attachments/assets/d4a9a703-4074-4230-91d5-ccdf40b068fe" />
+<img width="216" height="468" alt="Help3" src="https://github.com/user-attachments/assets/36b8cf79-be30-4b8b-ae0b-59acf38a7a97" /> <img width="216" height="468" alt="Help4" src="https://github.com/user-attachments/assets/d4a9a703-4074-4230-91d5-ccdf40b068fe" />
 
 *Figure 17: Help & Support screens showing support options and navigation guides.*
 

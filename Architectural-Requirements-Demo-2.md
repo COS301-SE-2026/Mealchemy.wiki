@@ -238,7 +238,8 @@ This keeps the undo logic isolated from the swipe-handling logic itself.
 ---
 
 ## Architectural Diagram
-<iframe src="https://raw.githubusercontent.com/COS301-SE-2026/Mealchemy/main/diagrams/Architectural-Diagram-V2.pdf" width="100%" height="600px"></iframe>
+
+[View Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Architectural-Diagram-V2.pdf)
 
 ---
 

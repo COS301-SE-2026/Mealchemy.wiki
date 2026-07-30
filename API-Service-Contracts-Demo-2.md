@@ -257,7 +257,6 @@
 
 ---
 
-
 ### Get Accessible Vaults
 
 **Description:** Retrieves all the vaults that are accessible to a specific user (Vaults they own or are members of).
@@ -372,7 +371,88 @@
 
 ---
 
-## 4. Vault Folder Services:
+## 4. Vault Member Services:
+
+### Get Members by Vault
+
+**Description:** Retrieves all members belonging to a specific vault.
+
+**Endpoint:** GET /vault/{vaultId}/members/all
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| vaultId | integer | Path variable for vault to view |
+| userId | integer | userId gets extracted from the JWT token |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| id | integer | Unique vaultMember identifier |
+| vaultId | integer | ID of the vault |
+| userId | integer | ID of the vault member |
+| joinedAt | OffsetDateTime | Timestamp of when member joined vault |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /vault/{vaultId}/members/all
+- Returns 200 OK with a list of members
+
+---
+
+### Create new members
+
+**Description:** Create a new member
+
+**Endpoint:** POST /vault/{vaultId}/members/create
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| vaultId | integer | Path variable for vault to view |
+| email | string | email of member to add |
+| ownerId | integer | ownerId gets extracted from the JWT token |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| id | integer | Unique vaultMember identifier |
+| vaultId | integer | ID of the vault |
+| userId | integer | ID of the vault member |
+| joinedAt | OffsetDateTime | Timestamp of when member joined vault |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /vault/{vaultId}/members/create
+- Returns 200 OK with newly created member
+
+---
+
+### Delete vault member
+
+**Description:** Permanently deletes a member by its ID.
+
+**Endpoint:** DELETE /vault/{vaultId}/members/delete
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| vaultId | integer | Path variable for the vault member to delete |
+| email | string | email of member to add |
+| ownerId | integer | OwnerId gets extracted from the JWT token |
+
+**Outputs:** None
+
+**Usage / Interaction Rules:**
+- Send a DELETE request to /vault/{vaultId}/members/delete
+- Returns 200 OK (no body)
+
+---
+
+## 5. Vault Folder Services:
 
 ### Get Folders In User's PRIVATE vault
 
@@ -568,7 +648,7 @@
 
 ---
 
-## 5. Vault Folder Recipe Services
+## 6. Vault Folder Recipe Services
 
 ### Get Recipes By Folder ID
 
@@ -734,7 +814,7 @@
 
 ---
 
-## 6. Recipe Services:
+## 7. Recipe Services:
 
 ### Get All Recipes
 
@@ -767,6 +847,40 @@
 **Usage / Interaction Rules:**
 - Send a GET request to /recipes/all - no request body
 - Returns 200 OK with a list of all recipes
+
+---
+
+### Get All Community Published Recipes
+
+**Description:** Retrieves all recipes that have been community published
+
+**Endpoint:** GET /recipes/community
+
+**Inputs:** None
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| recipeId | integer | Unique recipe identifier |
+| ownerId | integer | ID of the recipe's owner |
+| title | string | Recipe title |
+| description | string | null | Recipe description |
+| cuisineType | string | Cuisine category, validated against Flavour Profile Options |
+| prepTimeMins | integer | Preparation time in minutes |
+| cookingTimeMins | integer | Cooking time in minutes |
+| servingSize | integer | Number of servings |
+| photoUrl | string | null | Optional image URL |
+| videoUrl | string | null | Optional cooking video URL |
+| externalUrl | string | null | Optional external source URL |
+| isCommunityPublished | boolean | Whether the recipe is visible to the community |
+| createdAt | OffsetDateTime | Timestamp of recipe creation |
+| updatedAt | OffsetDateTime | Timestamp of last update |
+| parentRecipeId | integer | ID of the source recipe this was copied from, if any |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /recipes/community - no request body
+- Returns 200 OK with a list of all community published recipes
 
 ---
 
@@ -974,6 +1088,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | id | integer | Path variable for the recipe to delete |
+| ownerId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
 
 **Outputs:** None
 
@@ -985,7 +1100,37 @@
 
 ---
 
-## 7. Recipe Ingredient Services:
+## 8. Recipe Ingredient Services:
+
+### Get Recipe Ingredients By Recipe ID
+
+**Description:** Retrieves all ingredients of a specific recipe.
+
+**Endpoint:** GET /ingredients/recipe/{recipeId}
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| recipeId | integer | Path variable for the recipe |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| ingredientId | integer | Unique recipe-ingredient line identifier |
+| recipeId | integer | ID of the parent recipe |
+| ingId | integer | Linked ingredient catalogue ID |
+| quantity | decimal | Quantity amount |
+| unit | string | Unit of measurement |
+| sortOrder | integer | Display order within the recipe |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /ingredients/recipe/{recipeId}
+- Returns 200 OK with a list of recipe ingredient objects
+
+---
+
 
 ### Add Recipe Ingredient
 
@@ -1035,6 +1180,7 @@
 | Name | Type | Description |
 |------|------|-------------|
 | recipeId | integer | Path variable for the parent recipe |
+| ownerId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
 | id | integer | Path variable for the ingredient line to update |
 | ingId | integer | Required; must exist in the ingredient catalogue |
 | quantity | decimal | Required |
@@ -1074,6 +1220,7 @@
 |------|------|-------------|
 | recipeId | integer | Path variable for the parent recipe |
 | id | integer | Path variable for the ingredient line to delete |
+| ownerId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
 
 **Outputs:** None
 
@@ -1086,7 +1233,34 @@
 
 ---
 
-## 8. Recipe Step Services:
+## 9. Recipe Step Services:
+
+### Get Recipe Steps By Recipe ID
+
+**Description:** Retrieves all steps of a specific recipe.
+
+**Endpoint:** GET /steps/recipe/{recipeId}
+
+**Inputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| recipeId | integer | Path variable for the recipe |
+
+**Outputs:**
+
+| Name | Type | Description |
+|------|------|-------------|
+| stepId | integer | Unique step identifier |
+| recipeId | integer | ID of the parent recipe |
+| stepNr | integer | Step number/order |
+| content | string | Instruction text |
+
+**Usage / Interaction Rules:**
+- Send a GET request to /steps/recipe/{recipeId}
+- Returns 200 OK with a list of recipe step objects
+
+---
 
 ### Add Recipe Step
 
@@ -1101,6 +1275,7 @@
 | recipeId | integer | Path variable for the parent recipe |
 | stepNr | integer | Required, min 1 |
 | content | string | Required, not blank |
+| ownerId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
 
 **Outputs:**
 
@@ -1133,6 +1308,7 @@
 | id | integer | Path variable for the step to update |
 | stepNr | integer | Required, min 1 |
 | content | string | Required, not blank |
+| ownerId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
 
 **Outputs:** Same shape as Add Recipe Step
 
@@ -1157,6 +1333,7 @@
 |------|------|-------------|
 | recipeId | integer | Path variable for the parent recipe |
 | id | integer | Path variable for the step to delete |
+| ownerId | string | Extracted automatically from the JWT token via @AuthenticationPrincipal |
 
 **Outputs:** None
 
@@ -1169,7 +1346,7 @@
 
 ---
 
-## 9. Pantry Services:
+## 10. Pantry Services:
 
 ### Get Pantry Items
 
@@ -1327,7 +1504,7 @@
 
 ---
 
-## 10. Shopping List Services:
+## 11. Shopping List Services:
 
 ### Get Shopping Lists By User
 

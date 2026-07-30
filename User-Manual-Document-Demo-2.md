@@ -342,3 +342,25 @@ Users can generate a shopping list from the **Recipe Details** page.
 
 This feature helps users quickly turn a recipe into a shopping list and reduces the need for manual list creation.
 
+### Help & Support
+
+The Help & Support page provides users with guidance on how to use Mealchemy. It includes support contact details, a problem reporting section, navigation guides for key app features, video tutorial access, and frequently asked questions.
+
+Users can access this page from the app’s help or support area.
+
+<img width="216" height="468" alt="Help1" src="https://github.com/user-attachments/assets/1c1ecb94-a321-4823-9179-2028570d3fa3" /> <img width="216" height="468" alt="Help2" src="https://github.com/user-attachments/assets/b397d3d3-2c8c-4ae1-98ab-17a89f8bcd76" />
+
+<img width="312" height="628" alt="Help3" src="https://github.com/user-attachments/assets/36b8cf79-be30-4b8b-ae0b-59acf38a7a97" /> <img width="312" height="664" alt="Help4" src="https://github.com/user-attachments/assets/d4a9a703-4074-4230-91d5-ccdf40b068fe" />
+
+*Figure 17: Help & Support screens showing support options and navigation guides.*
+
+#### How to Use Help & Support
+
+1. Open the **Help & Support** page.
+2. Select **Contact Support** to view support contact information.
+3. Select **Report a Problem** to see how to report bugs or incorrect recipe information.
+4. Open the **Navigation Guide** sections to learn how to use features such as Pantry, Vaults, Recipes, and Shopping Lists.
+5. Use the **Video tutorials** section for additional help.
+6. Review the frequently asked questions for common app guidance.
+
+The Help & Support page makes it easier for users to understand the app and find assistance when something is unclear or not working correctly.

@@ -9,6 +9,31 @@
 - [Home](Home)
 
 <details>
+  <summary>Demo 3</summary>
+
+- Software Requirements Specifications (SRS)
+    - [Introduction](SRS-Introduction-Demo-3)
+    - [User Stories](User-Stories-and-Characteristics-Demo-3)
+    - [Use Cases](Use-Cases-Demo-3)
+    - [Functional Requirements](Functional-Requirements-Demo-3) 
+    - [Non-Functional Requirements](Non‐Functional-Requirements-Demo-3)
+    - [Domain Model](Domain-Model-Demo-3)
+
+- Software Architecture Specifications (SAS)
+    - [Introduction](SAS-Introduction-Demo-3)
+    - [Architectural Requirements](Architectural-Requirements-Demo-3) 
+    - [Technology Requirements](Technology-Requirements-Demo-3)
+    - [API Service Contracts](API-Service-Contracts-Demo-3)
+    - [Deployment](Deployment-Demo-3)
+
+- [Brand Style Guide Changelog](Changelog-Demo-3) 
+- [Coding Standards Document](Coding-Standards-Document-Demo-3)
+- [User Manual](User-Manual-Document-Demo-3) 
+- [Testing Policy Document](Testing-Policy-Document-Demo-3)
+
+</details>
+
+<details>
   <summary>Demo 2</summary>
 
 - Software Requirements Specifications (SRS)
@@ -75,4 +100,4 @@
 
 ---
 
-*Updated: 27 July 2026*
+*Updated: 18 August 2026*

@@ -11,6 +11,7 @@ Every managed service in Mealchemy's deployment and what each is used for.
 | Component | Provider | Used for |
 |---|---|---|
 | Cloud Run | Google Cloud | Runs the backend and engine container services in europe-west3. Scales to zero when idle. |
+| Cloud Storage | Google Cloud | Stores recipe photos in separate staging and production buckets in europe-west3. Flutter uploads directly with short-lived signed URLs. |
 | Artifact Registry | Google Cloud | Stores backend and engine Docker images. Each image is tagged with the git commit hash that produced it. |
 | Secret Manager | Google Cloud | Stores database credentials, database URLs (pooled and non-pooled), and the JWT secret. Injected into Cloud Run when a container starts. |
 | Workload Identity Federation | Google Cloud | Lets GitHub Actions authenticate to GCP with a short-lived token instead of a downloaded key. |
@@ -40,11 +41,11 @@ Every deployed URL and how it was verified live.
 
 Three environments, each running the same application against different data and under different service names.
 
-| Git branch | Trigger | Environment | Cloud Run services | Database |
-|---|---|---|---|---|
-| dev | none (local only) | development | local Docker Compose stack | local Postgres container |
-| deployment | CD workflow | staging | mealchemy-backend-staging, mealchemy-engine-staging | Neon staging branch |
-| main | CD workflow | production | mealchemy-backend-production, mealchemy-engine-production | Neon production branch |
+| Git branch | Trigger | Environment | Cloud Run services | Database | Recipe photo bucket |
+|---|---|---|---|---|---|
+| dev | none (local only) | development | local Docker Compose stack | local Postgres container | Not configured |
+| deployment | CD workflow | staging | mealchemy-backend-staging, mealchemy-engine-staging | Neon staging branch | mealchemy-recipe-photos-staging |
+| main | CD workflow | production | mealchemy-backend-production, mealchemy-engine-production | Neon production branch | mealchemy-recipe-photos-prod |
 
 Production deploys pass through a required-reviewer approval gate in GitHub Environments. A teammate must approve before any production job runs. Staging has no such gate. Cloud Run runs in europe-west3. Neon runs in eu-central-1. Same metro region, so cross-service latency is negligible.
 
@@ -54,7 +55,8 @@ Every deployable surface is version-controlled.
 
 - **Backend and engine containers.** Both defined by Dockerfiles in the infrastructure folder. Each uses a multi-stage build: a builder stage that compiles the code, and a runtime stage that keeps only what the app needs to run.
 - **Local development stack.** A Docker Compose file starts Postgres, the backend, and optionally the engine and pgAdmin. Local runs use the same container structure as Cloud Run does in the cloud.
-- **Cloud provisioning script.** A single shell script sets up the GCP project APIs, creates the container registry, sets up the three service accounts, configures the GitHub-to-GCP authentication link, and creates empty secret containers. Running it against a fresh GCP project reproduces the entire cloud project. The script never prints or hardcodes a secret value.
+- **Cloud provisioning script.** A single shell script sets up the GCP project APIs, creates the container registry, sets up the three service accounts, configures the GitHub-to-GCP authentication link, creates the recipe photo buckets, and creates empty secret containers. Running it against a fresh GCP project reproduces the entire cloud project. The script never prints or hardcodes a secret value.
+- **Recipe photo buckets.** Provisioning creates separate staging and production buckets in europe-west3 with Standard storage, uniform bucket-level access, public access prevention disabled, and soft delete disabled. The script is idempotent: it creates a missing bucket, then reapplies mutable bucket settings and IAM bindings on every run. Anonymous users receive object-read access without permission to list bucket contents. The backend runtime identity receives object access only on these two buckets and can sign as itself without a downloaded service-account key.
 
 ## 5. Secrets management
 
@@ -63,6 +65,7 @@ No credential is committed to the repository.
 - Local development uses a git-ignored env file. An example template lists field names only.
 - Cloud deployment stores all secrets in Google Secret Manager. Nine values in total: two database URLs per environment (pooled and non-pooled), a database username per environment, a database password per environment, and one JWT secret shared across environments. Secrets are injected when a container starts and never appear in the Docker image, the workflow file, or logs.
 - The JWT expiration time is not a secret. It is a plain configuration value.
+- Recipe photo bucket names and the signing service-account address are not secrets. The CD workflow selects the environment-specific bucket and injects both values into the backend Cloud Run service as plain configuration.
 
 Access rules for each secret are covered in the next section.
 
@@ -77,10 +80,12 @@ The system uses three distinct identities. Each has permissions scoped to only w
 | Account | Used by | What it can do | What it cannot do |
 |---|---|---|---|
 | cd-deployer | GitHub Actions at deploy time | Create and update Cloud Run services, push images to the registry, read the six migration secrets Flyway needs | Cannot read the running app's database URL or JWT secret |
-| backend-runtime | The running backend container | Read its seven runtime secrets, call the engine service | Cannot redeploy anything. Cannot touch the registry. Cannot call any other GCP service. |
+| backend-runtime | The running backend container | Read its seven runtime secrets, call the engine service, create and delete objects in the two recipe photo buckets, and use signBlob on itself  | Cannot redeploy anything. Cannot touch the registry. Cannot administer buckets or access project-wide storage. |
 | engine-runtime | The running engine container | Run the container | Has no secret access at all. Cannot read a database credential even if one were written into its code. |
 
 Splitting the identities enforces two rules at the infrastructure level. The engine never touches the database, because it has no database credentials to use. The backend is the only caller that can reach the engine, because the engine only accepts calls from the backend-runtime identity. Both rules are also true in the application code, but the infrastructure keeps them true even if future code tries to bypass them.
+
+signBlob elaboration: The backend runtime service account is granted permission to call iam.serviceAccounts.signBlob for its own identity. This allows Cloud Run to generate short-lived V4 upload URLs using Google-managed credentials without storing a downloadable service-account private key.
 
 ### 6.2 GitHub authenticates to GCP without a stored key
 
@@ -121,6 +126,7 @@ Automated checks run without a person in the loop. Production deploys add one ex
 Every network hop is encrypted.
 
 - The Flutter app talks to the backend over HTTPS with a JWT authentication token.
+- The Flutter app uploads recipe photos directly to Cloud Storage over HTTPS using a short-lived signed URL and retrieves displayed photos over HTTPS.
 - The backend talks to Neon over the standard PostgreSQL protocol with TLS required.
 - The backend calls the engine over HTTPS with a signed Cloud Run identity token that the engine verifies before responding.
 
@@ -163,6 +169,21 @@ flowchart TB
     classDef secret fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef warning fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
 ```
+
+### 6.10 Recipe photo storage
+
+Recipe photo uploads use a signed direct-upload flow so image bytes do not pass through the backend or Cloud Run request path.
+
+1. The authenticated Flutter client creates the recipe, then calls POST /recipes/{id}/photo-upload-url with the selected image's content type and size.
+2. The backend confirms that the recipe exists and that the authenticated user owns it. It accepts only JPEG, PNG, and WebP images greater than zero bytes and no larger than 5 MB.
+3. The backend creates a unique object name under recipes/{recipeId}/, then returns a V4 signed PUT URL, the permanent public photo URL, the required request headers, and the expiry time. The signed URL expires after 10 minutes and requires the declared Content-Type and Content-Length values.
+4. Flutter uploads the binary directly to Cloud Storage over HTTPS. Only after the upload succeeds does Flutter update the recipe's existing photoUrl field with the permanent URL.
+
+The backend signs URLs through its Google-managed Cloud Run identity. Its service account has signBlob permission on itself, so no downloadable private key is created or stored. Its storage role is granted only on the two recipe photo buckets rather than across the GCP project.
+
+Objects are deliberately public-read because the app displays the same photos repeatedly in lists and detail views and caches their permanent URLs. Public access uses roles/storage.legacyObjectReader, which permits retrieval of a known object but not listing bucket contents. Recipe visibility is still enforced when the backend returns recipe data, but anyone who obtains a raw photo URL can retrieve that photo without authentication. This is an accepted limitation of the public-read design.
+
+When a photo is replaced or its recipe is deleted, the database transaction commits first. An after-commit event then asks Cloud Storage to delete the previous object. A cleanup failure is logged and does not reverse the successful recipe update or deletion, because an unreferenced storage object is safer than a recipe that points to a missing image.
 
 ## 7. Rollback strategy
 
@@ -280,7 +301,7 @@ flowchart LR
 
 | Project | Purpose | Why isolated |
 |---|---|---|
-| mealchemy | Backend and engine, container registry, secrets, GitHub-to-GCP link | Holds every production credential. |
+| mealchemy | Backend and engine, recipe photo storage, container registry, secrets, GitHub-to-GCP link | Holds every production credential and both environment-specific recipe photo buckets. |
 | mealchemy-app | Android App Distribution only | Its only credential can push a build to testers. Cannot touch the database, Cloud Run, or any production secret. |
 | mealchemy-firebase | Landing page hosting | Fully static. Contains a button-link to download the Android app. |
 
@@ -378,6 +399,8 @@ Two quotas are at real risk under normal project activity. The rest (request cou
 
 - **A cleanup policy and a size gate solve two different problems.** Keep-last-five handles accumulation. The image size gate handles a single bloated artifact. Relying on only one leaves the other failure mode open.
 - **Anything that keeps a free resource artificially active defeats scale-to-zero.** A "keep it warm" mechanism (a periodic ping, a min-instances setting above zero, a connection pool that never releases idle connections) is the single biggest driver of avoidable compute cost. Both scale-to-zero and the pool minimum-idle settings are on.
+- **A public recipe photo URL is not an authenticated resource.** The backend controls whether a recipe response reveals the URL, and anonymous users cannot list the bucket. However, anyone who receives or discovers the exact URL can retrieve the object. Private-recipe photos therefore depend on the URL not being shared outside the authorised recipe response.
+- **Storage cleanup is deliberately secondary to recipe consistency.** Photo replacement and recipe deletion commit their database changes before removing the old object. If Cloud Storage deletion fails, the user-facing operation remains successful and the failure is logged. This can leave an unreferenced object that must be handled by a later bucket sweep.
 
 ## 12. Alternatives considered
 
@@ -423,4 +446,4 @@ The project must run on free-tier and open-source tooling with zero ongoing cost
 
 ---
 
-*updated 28 July 2026*
+*updated 17 August 2026*

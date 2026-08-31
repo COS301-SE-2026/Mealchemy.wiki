@@ -26,7 +26,6 @@
     - [API Service Contracts](API-Service-Contracts-Demo-3)
     - [Deployment](Deployment-Demo-3)
 
-- [Brand Style Guide Changelog](Changelog-Demo-3) 
 - [Coding Standards Document](Coding-Standards-Document-Demo-3)
 - [User Manual](User-Manual-Document-Demo-3) 
 - [Testing Policy Document](Testing-Policy-Document-Demo-3)
@@ -51,7 +50,7 @@
     - [API Service Contracts](API-Service-Contracts-Demo-2)
     - [Deployment](Deployment-Demo-2)
 
-- [Brand Style Guide Changelog](Changelog-Demo-2) 
+
 - [Coding Standards Document](Coding-Standards-Document-Demo-2)
 - [User Manual](User-Manual-Document-Demo-2) 
 - [Testing Policy Document](Testing-Policy-Document-Demo-2)

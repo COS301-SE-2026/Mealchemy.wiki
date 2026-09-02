@@ -158,27 +158,31 @@
 **TUCBW** the logged-in user navigates to their personal shopping lists.  
 **TUCEW** the user can see all their shopping lists with the respective names and number of items.
 
-## 6. Generate Shopping List
+## 6. Create Shopping List
 **TUCBW** the logged-in user selects the option to create a new shopping list and enters the new shopping list name.  
 **TUCEW** the new list is saved to the user’s shopping lists and is ready for items to be added to it.
 
-## 7. Delete Shopping List
+## 7. Generate Shopping List From Recipe
+**TUCBW** the logged-in user selects the option to generate a new shopping list from a recipe or add the recipe's ingredients to an existing shopping list.  
+**TUCEW** the recipe ingredients are added to the user's new or chosen shopping list.
+
+## 8. Delete Shopping List
 **TUCBW** the logged-in user selects the option to delete an entire shopping list.  
 **TUCEW** the shopping list and all its items are permanently deleted from the user’s shopping lists.
 
-## 8. Add Manual Shopping List Item
+## 9. Add Manual Shopping List Item
 **TUCBW** the logged-in user navigates to a shopping list and selects the option to add a new item to the list, then enters the name, quantity and unit of measure of the item.  
 **TUCEW** the item is saved to the user’s selected shopping list and can be view under the corresponding category.
 
-## 9. Remove Item from Shopping List
+## 10. Remove Item from Shopping List
 **TUCBW** the logged-in user navigates to a shopping list and selects the option to remove an item.  
 **TUCEW** the item is permanently removed from the shopping list.
 
-## 10. Check off Purchased Item
+## 11. Check off Purchased Item
 **TUCBW** the logged-in user navigates to a shopping list and selects items.  
 **TUCEW** the items are marked as purchased.  
 
-## 11. Update Pantry from Shopping List
+## 12. Update Pantry from Shopping List
 **TUCBW** the logged-in user navigates to a shopping list and selects the option to update pantry.  
 **TUCEW** all the items marked as purchased are automatically added to the user’s personal pantry and permanently removed from the shopping list.
 

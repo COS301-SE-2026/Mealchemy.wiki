@@ -209,6 +209,10 @@
 **TUCBW** the logged-in user clicks on the recommended.  
 **TUCEW** the user can see the recipes details (overview, ingredients, steps and nutritional information).
 
+## 5: View Liked Recipes
+**TUCBW** the logged-in user navigates to the Liked folder in their private vault.  
+**TUCEW** the user can see all the recommended recipes they have liked (swiped right on). 
+
 --- 
 
 ## Offline Use Case Diagram

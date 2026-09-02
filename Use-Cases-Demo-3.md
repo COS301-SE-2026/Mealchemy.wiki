@@ -197,11 +197,11 @@
 **TUCBW** the logged-in user navigates to their swipe interface.  
 **TUCEW** the user can see a tinder-like swipe interface where recipes are recommended to them based on their preferences.
 
-## 2: Like a Recommended Recipe
+## 2: Swipe Right / Like a Recommended Recipe
 **TUCBW** the logged-in user swipes right on the recommended recipe.  
 **TUCEW** the recipe is saved to the user's liked recipes folder in their private vault.
 
-## 3: Dislike a Recommended Recipe
+## 3: Swipe Left / Dislike a Recommended Recipe
 **TUCBW** the logged-in user swipes left on the recommended recipe.  
 **TUCEW** the recipe is is marked as disliked and will not be rerecommended again for a certain period of time.
 

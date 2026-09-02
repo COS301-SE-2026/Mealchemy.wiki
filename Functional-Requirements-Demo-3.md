@@ -62,12 +62,11 @@
    - R4.1.5 Users will be able to enter serving size.
    - R4.1.6 Users will be able to upload an optional recipe photo.
    - R4.1.7 Users will be able to upload an optional tutorial video.
-   - R4.1.8 Users will be able to upload an optional external link.
 
 - **R4.2** The system will allow users to manage recipe ingredients.
    - R4.2.1 Users will be able to add ingredients from a given catalogue.
    - R4.2.2 Users will be able to add ingredient quantities.
-   - R4.2.3 Users will be able to select ingredient units (Metric/Imperial).
+   - R4.2.3 Users will be able to select ingredient units based on the user's preferred measurement system (Metric/Imperial).
    - R4.2.4 Users will be able to edit recipe ingredients.
    - R4.2.5 Users will be able to remove recipe ingredients.
    - R4.2.6 Users will be able to reorder recipe ingredients.
@@ -91,6 +90,9 @@
 
 - **R4.6** The system will allow users to delete saved recipes.
    - R4.6.1 Users will be able to confirm recipe deletion before it is permanently removed.
+
+- **R4.7** The system will allow users to save external links.
+   - R4.7.1 Users will be able to add a title and a URL to a designated links folder in their private vault.
 
 ---
 

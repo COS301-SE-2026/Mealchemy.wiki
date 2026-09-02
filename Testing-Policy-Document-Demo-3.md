@@ -119,6 +119,19 @@ Offline tests should verify that:
 
 These tests should use mocked connectivity and storage dependencies where possible. Tests must not depend on physically disconnecting the developer’s machine unless performing manual acceptance testing.
 
+### External API Testing
+
+External services such as USDA must not be called directly by unit, provider, repository, or widget tests. Tests should use mocked responses or adapter implementations so that they remain fast, repeatable, and independent of third-party availability or rate limits.
+
+Tests for external ingredient data should cover:
+
+* Successful catalogue fallback searches.
+* Mapping external response fields into Mealchemy models.
+* Importing a selected external ingredient into the local catalogue.
+* Category-selection flows when an external ingredient has no mapped category.
+* Missing or partial nutritional values.
+* Invalid responses, timeouts, and external-service failures.
+
 ### Regression Testing
 
 Regression testing ensures that existing functionality still works after changes are made. Whenever a bug is fixed or a feature is changed, relevant existing tests should be rerun. Automated CI checks also support regression testing by running tests before code is merged.

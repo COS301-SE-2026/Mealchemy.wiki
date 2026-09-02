@@ -100,6 +100,8 @@ API repository tests verify that frontend repositories call the correct backend 
 
 This is important because many Mealchemy features depend on backend integration. Repository tests help catch mismatches between frontend expectations and backend API contracts.
 
+Nutritional calculator repository tests should verify the nested totals, per-serving values, and per-ingredient response structure returned by GET /api/nutritional-calculator/{recipeId}. Tests should cover integer and decimal numeric values, loading and retry behaviour, unavailable recipes, zero-calorie percentage calculations, and switching between per-recipe and per-serving presentation.
+
 ### Offline and Cache Testing
 
 Offline testing verifies that previously synchronised content remains safely readable when the backend cannot be reached. Tests should cover cached recipes, vaults, discovery content, pantry items, and shopping lists.
@@ -203,6 +205,10 @@ The test environment should support:
 
 This separation between mock testing, local integration testing, and CI testing helps the team identify whether failures are caused by frontend logic, backend logic, API contracts, database configuration, or environment setup.
 
+Tests that access cached data, secure storage, connectivity state, or SQLite must isolate their storage and user identity. Tests must not read or overwrite a developer’s real device credentials or production cache. Provider overrides, temporary databases, mocked connectivity services, and in-memory or test-specific storage implementations should be used where available.
+
+External API credentials, including USDA API keys, must remain in ignored local environment files or CI secrets. API keys must never be placed directly in source code, test fixtures, screenshots, documentation examples, or committed configuration files.
+
 ## Test Data Management
 
 Test data in Mealchemy must be controlled, repeatable, and suitable for the type of test being performed. Tests should not depend on random data, personal developer data, or database records that may change unexpectedly.
@@ -285,6 +291,12 @@ Before a pull request is submitted, the developer should confirm that:
 * Relevant Maven test or verification commands pass for backend changes.
 * API integration has been manually checked when the feature depends on backend communication.
 * Mock data and real API behaviour have both been considered where applicable.
+* Loading, empty, error, retry, and offline states have been tested where relevant.
+* API tests use mocked responses and do not consume external service quotas.
+* Cached data and provider state are isolated between tests.
+* User-specific cache isolation has been tested when offline functionality is affected.
+* Unit and nutrition values are rendered according to the backend contract without duplicating server-side calculations.
+* User-facing changes have been checked on a supported target device or emulator.
 * No local configuration files, secrets, passwords, or generated environment files have been committed.
 * The code has been pushed to the correct feature branch.
 * CI checks pass on the pull request.
@@ -348,6 +360,11 @@ The main non-functional areas considered are:
 * Security: Protected endpoints should require authentication, JWT tokens should be handled correctly, and sensitive information such as passwords, secrets, and local configuration values must not be committed to Git.
 * Maintainability: Code should follow the project structure, use clear naming, avoid unnecessary duplication, and include tests where behaviour may be affected by future changes.
 * Portability: The application should work in the supported development and testing environments, including local Flutter development, Docker-based backend services, Android emulator testing, and CI.
+* Offline resilience: Cached content should remain readable during network loss, and failed synchronization must not corrupt previously valid cached data.
+* Data isolation: Cached content, secure credentials, and user-specific state must not be exposed to another signed-in user.
+* External-service resilience: USDA failures, missing data, timeouts, and rate limits should produce controlled behaviour rather than crashes.
+* Accessibility: Important controls should have readable labels, adequate contrast, suitable touch targets, and meaningful semantics where practical.
+* Responsive layout: Important screens should be manually or automatically checked at supported mobile sizes to detect overflow and inaccessible content.
 
 Non-functional testing may be performed through automated tests, manual checks, code review, CI workflows, E2E tests, and security scanning. The depth of non-functional testing depends on the risk of the feature.
 

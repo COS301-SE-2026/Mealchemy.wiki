@@ -100,7 +100,7 @@
 
 ---
 
-## Recipe Use Case Diagram 
+## Recipes Use Case Diagram 
 
 ---
 

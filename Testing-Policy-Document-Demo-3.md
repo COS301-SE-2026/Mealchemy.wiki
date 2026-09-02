@@ -31,7 +31,7 @@ The goal of this testing policy is not only to find defects, but also to improve
 
 The main objective of testing in Mealchemy is to verify that the system behaves correctly, remains reliable after changes, and meets the functional and non-functional requirements. Testing is used throughout development to identify defects early and reduce regressions before code is merged.
 
-The testing objects for Mealchemy are to:
+The testing objectives for Mealchemy are to:
 
 * Verify that individual units of code, such as services, repositories, models, and providers, behave as expected.
 * Confirm that frontend features correctly communicate with backend API endpoints.
@@ -99,6 +99,25 @@ For Mealchemy, widget tests are particularly useful for screens such as pantry, 
 API repository tests verify that frontend repositories call the correct backend endpoints, send the correct request bodies, and correctly map backend JSON responses into frontend models. These tests are usually kept offline by using mocked Dio responses instead of calling the real backend.
 
 This is important because many Mealchemy features depend on backend integration. Repository tests help catch mismatches between frontend expectations and backend API contracts.
+
+### Offline and Cache Testing
+
+Offline testing verifies that previously synchronised content remains safely readable when the backend cannot be reached. Tests should cover cached recipes, vaults, discovery content, pantry items, and shopping lists.
+
+Offline tests should verify that:
+
+* Cached content remains available after connectivity is lost.
+* Cache data is isolated by user and does not leak between accounts.
+* Same-user re-authentication preserves the correct cache.
+* Signing in as another user switches to the correct cache namespace.
+* Partial or failed synchronisation does not destroy valid cached data.
+* Cache freshness is tracked independently for each collection.
+* Offline banners and freshness information are displayed correctly.
+* Create, edit, delete, favourite, checkbox, bulk-selection, and pantry-update actions are disabled while offline.
+* Central request protection prevents mutation requests while offline.
+* Online functionality is restored after reconnection.
+
+These tests should use mocked connectivity and storage dependencies where possible. Tests must not depend on physically disconnecting the developer’s machine unless performing manual acceptance testing.
 
 ### Regression Testing
 
@@ -171,7 +190,7 @@ The test environment should support:
 
 This separation between mock testing, local integration testing, and CI testing helps the team identify whether failures are caused by frontend logic, backend logic, API contracts, database configuration, or environment setup.
 
-## Test Management
+## Test Data Management
 
 Test data in Mealchemy must be controlled, repeatable, and suitable for the type of test being performed. Tests should not depend on random data, personal developer data, or database records that may change unexpectedly.
 
@@ -262,7 +281,7 @@ For high-risk features, such as authentication, database updates, pantry updates
 
 A feature should not be merged into the development branch if it fails required automated checks, contains unresolved critical or high-severity defects, or has not been reviewed.
 
-## Roles and Responsibility
+## Roles and Responsibilities
 
 Testing is a shared responsibility across the Mealchemy team. Each developer is responsible for testing the code they write and ensuring that their changes do not break existing functionality.
 

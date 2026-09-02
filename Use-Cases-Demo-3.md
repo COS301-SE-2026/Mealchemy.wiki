@@ -62,7 +62,7 @@
 
 ---
 
-## Vault and Vault Folders Use Case Diagram
+## Vaults and Vault Folders Use Case Diagram
 
 ---
 

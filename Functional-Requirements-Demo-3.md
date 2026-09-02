@@ -184,3 +184,9 @@
 - **R11.1** The system will allow users to log out of their account.
 
 ---
+
+### R12: Offline Functionality
+
+- **R12.1** The system will allow users to view their private vault recipes when not connect to the internet.
+
+---

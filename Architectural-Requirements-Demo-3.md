@@ -238,10 +238,72 @@ This keeps the undo logic isolated from the swipe-handling logic itself.
 ---
 
 ## Architectural Diagram
-
+update this link still
 [View Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Architectural-Diagram-V2.pdf)
 
----
+```mermaid
+
+flowchart TB
+ subgraph PRES["Presentation Layer"]
+        UP["User Profile"]
+        RVa["Recipe Vaults"]
+        RV["Recipe View"]
+        PA["Pantry"]
+        SL["Shopping List"]
+        GD["Guided Discovery"]
+  end
+ subgraph OFF["Offline Support - client-side"]
+        NS["Network Status<br>connectivity + reachability"]
+        LC[("Local Cache<br>Drift / SQLite<br>user-scoped · read-only")]
+  end
+ subgraph ACC["Access Layer"]
+        API["API"]
+  end
+ subgraph SVC["Services Layer"]
+        AUTH["Authentication"]
+        PREF["Preferences"]
+        VLT["Vault"]
+        RM["Recipe Management"]
+        SLS["Shopping List"]
+        PAN["Pantry"]
+        ING["Ingredient"]
+  end
+ subgraph REC["Recommendation Service"]
+        PF["Preference Filter"]
+        HE["Heuristic Engine"]
+        RP["Recommendation Processor"]
+  end
+ subgraph EXT["External Systems Layer"]
+        INDS["Ingredient and<br>Nutrition Data Service"]
+  end
+ subgraph PERS["Persistence Layer"]
+        DB[("User<br>Recipe Vault<br>Pantry<br>Shopping List<br>Ingredient Catalogue<br>Ingredient Category")]
+  end
+ subgraph s1["Legend"]
+        n1["-----------&gt; : dotted - offline / non-runtime relationship<br>————————&gt; : solid - primary request path"]
+  end
+    PRES L_PRES_ACC_0@<-- request / response --> ACC
+    SVC <--> PERS
+    SVC <-- invoked via backend only --> REC
+    EXT -- ingredient / nutrition data --> SVC
+    LC L_LC_PERS_0@-. caches subset of .-> PERS
+    NS -. online / offline signal .-> PRES
+    ACC <--> SVC
+    LC L_LC_PRES_0@<-. "cache-aside read" .-> PRES
+
+    style PRES fill:#b0e3e6,stroke:#0e8088,color:#000
+    style ACC fill:#ffe6cc,stroke:#d79b00,color:#000
+    style SVC fill:#fff2cc,stroke:#d6b656,color:#000
+    style PERS fill:#e1d5e7,stroke:#9673a6,color:#000
+    style REC fill:#dae8fc,stroke:#6c8ebf,color:#000
+    style EXT fill:#d5e8d4,stroke:#82b366,color:#000
+    style OFF fill:#f8cecc,stroke:#b85450,color:#000
+
+    L_PRES_ACC_0@{ curve: linear } 
+    L_LC_PERS_0@{ curve: linear } 
+    L_LC_PRES_0@{ curve: linear }
+
+```
 
 ## Mapping Quality Requirements to Architectural Decisions
 

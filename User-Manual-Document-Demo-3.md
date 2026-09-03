@@ -273,7 +273,7 @@ The Recipe Details page displays the full information for a selected recipe. Use
 
 Users can access this page by selecting a recipe from the Discover page, Vault, or another recipe list.
 
-<img width="216" height="468" alt="Rec1" src="https://github.com/user-attachments/assets/5e71f1bd-a949-48c9-a546-681db15e680d" /> <img width="443" height="893" alt="PHOTO-2026-09-03-21-38-29" src="https://github.com/user-attachments/assets/effc4cf7-574c-444e-a284-16caef05c717" />
+<img width="216" height="468" alt="Rec1" src="https://github.com/user-attachments/assets/5e71f1bd-a949-48c9-a546-681db15e680d" /> <img width="216" height="468" alt="PHOTO-2026-09-03-21-38-29" src="https://github.com/user-attachments/assets/effc4cf7-574c-444e-a284-16caef05c717" />
 
 *Figure 13: Recipe Details page showing recipe information.*
 

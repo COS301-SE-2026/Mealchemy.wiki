@@ -188,5 +188,10 @@
 ### R12: Offline Functionality
 
 - **R12.1** The system will allow users to view their private vault recipes when not connect to the internet.
+- **R12.2** The system will allow users to view their cached pantry ingredients offline (read-only).
+- **R12.3** The system will allow users to view their cached shopping lists offline (read-only).
+- **R12.4** The system will disable create/edit/delete/move/invite/upload actions while offline, with an explanation shown to the user.
+- **R12.5** The system will block access to the Discovery and Swipe interfaces while offline.
+- **R12.6** The system will display a freshness indicator showing when cached data was last synchronized.
 
 ---

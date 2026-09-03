@@ -195,3 +195,9 @@
 - **R12.6** The system will display a freshness indicator showing when cached data was last synchronized.
 
 ---
+
+### R13: Unit Conversion
+
+- **R13.1** The system will show users all quantities and units in their set preferred measurement system (Metric/Imperial).
+
+---

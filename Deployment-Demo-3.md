@@ -226,74 +226,128 @@ flowchart TB
 
 Technology-specific view of where the system runs, what is deployed on each node, and how the pieces talk to each other with protocol and port. Staging and production share this topology. The only differences are the Cloud Run service names and which Neon branch is used.
 
+[Deployment Diagram PDF link](Mealchemy/diagrams/Deployment-diagram-v3.pdf)
+
 ```mermaid
 ---
 config:
   layout: dagre
 ---
+
 flowchart LR
  subgraph Legend["Legend"]
         L1["Solid arrow = runtime request traffic"]
         L2["Dashed arrow = deploy-time or install-time path"]
   end
+
  subgraph Device["Mobile device (iOS / Android)"]
         FL["Flutter app<br>signed APK"]
   end
+
  subgraph Runner["GitHub Actions runner (CD only)"]
         FW["Flyway container<br>migration tool"]
   end
+
  subgraph GCP["Cloud Run (europe-west3)"]
-        BE["Backend service<br>Spring Boot container<br>public, --allow-unauthenticated"]
-        EN["Engine service<br>Python container<br>private, --no-allow-unauthenticated"]
+        BE["Backend service<br>Spring Boot container<br>public ingress, protected by JWT"]
+        EN["Engine service<br>Python container<br>private ingress"]
   end
- subgraph Support["Supporting services"]
-        AR["Artifact Registry<br>Docker images, tagged by git SHA"]
-        SM["Secret Manager<br>DB creds, JWT secret,<br>pooled + non-pooled URLs"]
+
+ subgraph Support["Supporting GCP services"]
+        AR["Artifact Registry<br>Docker images tagged by git SHA"]
+        SM["Secret Manager<br>DB credentials, JWT secret,<br>pooled and non-pooled URLs"]
+        IAM["IAM Credentials API<br>signBlob for backend-runtime"]
+        CS["Cloud Storage<br>staging or production<br>recipe photo bucket"]
   end
+
  subgraph GCPProj["GCP project: mealchemy"]
         GCP
         Support
   end
+
  subgraph FbApp["Firebase project: mealchemy-app"]
         FAD["Firebase App Distribution<br>signed Android build"]
   end
+
  subgraph FbHost["Firebase project: mealchemy-firebase"]
         FH["Firebase Hosting<br>static landing page"]
   end
- subgraph Neon["Neon, Postgres 16 (eu-central-1) - One DB, Two connection types:"]
-        DBP[("staging / production branch<br>pooled endpoint<br>runtime app traffic")]
-        DBM[("staging / production branch<br>non-pooled endpoint<br>Flyway migrations only")]
-  end
-    FL -- HTTPS + JWT bearer token, :443 --> BE
-    BE -- JDBC over TLS, :5432 pooled --> DBP
-    BE -- HTTPS + signed identity token, :443 --> EN
-    FW -. "JDBC over TLS, :5432 non-pooled, holds advisory lock" .-> DBM
-    SM -. runtime secrets injected at container start .-> BE
-    SM -. migration secrets fetched at CD start .-> FW
-    AR -. image pulled at deploy .-> BE & EN
-    FL -- HTTPS, :443 --> FH
-    FL -. install via invite link .-> FAD
 
-     L1:::legendNode
-     L2:::legendNode
-     FL:::appNode
-     FW:::runnerNode
-     BE:::gcpNode
-     EN:::gcpNode
-     AR:::supportNode
-     SM:::supportNode
-     FAD:::firebaseNode
-     FH:::firebaseNode
-     DBP:::dbNode
-     DBM:::dbNode
+ subgraph Neon["Neon, Postgres 16 (eu-central-1)"]
+        DBP[("Staging or production branch<br>pooled endpoint<br>runtime traffic")]
+        DBM[("Staging or production branch<br>non-pooled endpoint<br>Flyway migrations only")]
+  end
+
+    FL -- "API requests including signed-URL request<br>HTTPS + JWT, :443" --> BE
+    BE -- "Signed PUT URL and permanent photo URL<br>HTTPS response, :443" --> FL
+
+    BE -- "Generate V4 signature<br>HTTPS signBlob, :443" --> IAM
+    FL -- "Photo bytes sent directly<br>V4 signed PUT over HTTPS, :443" --> CS
+    FL -- "Display recipe photo<br>public HTTPS GET, :443" --> CS
+    BE -- "Delete replaced or removed photos<br>Storage API over HTTPS, :443" --> CS
+
+    BE -- "JDBC over TLS<br>:5432 pooled" --> DBP
+    BE -- "HTTPS + signed identity token<br>:443" --> EN
+
+    FW -. "JDBC over TLS, :5432 non-pooled<br>holds advisory lock" .-> DBM
+    SM -. "Runtime secrets injected<br>at container start" .-> BE
+    SM -. "Migration secrets fetched<br>at CD start" .-> FW
+    AR -. "Container image pulled<br>at deployment" .-> BE
+    AR -. "Container image pulled<br>at deployment" .-> EN
+
+    FL -- "HTTPS, :443" --> FH
+    FL -. "Install through invite link" .-> FAD
+
+    L1:::legendNode
+    L2:::legendNode
+    FL:::appNode
+    FW:::runnerNode
+    BE:::gcpNode
+    EN:::gcpNode
+    AR:::supportNode
+    SM:::supportNode
+    IAM:::identityNode
+    CS:::storageNode
+    FAD:::firebaseNode
+    FH:::firebaseNode
+    DBP:::dbNode
+    DBM:::dbNode
+
     classDef appNode stroke:#818cf8,fill:#eef2ff
     classDef gcpNode stroke:#38bdf8,fill:#f0f9ff
     classDef dbNode stroke:#4ade80,fill:#f0fdf4
     classDef firebaseNode stroke:#fb923c,fill:#fff7ed
     classDef supportNode stroke:#a78bfa,fill:#f5f3ff
+    classDef identityNode stroke:#f59e0b,fill:#fffbeb
+    classDef storageNode stroke:#14b8a6,fill:#f0fdfa
     classDef legendNode stroke:#94a3b8,fill:#f1f5f9,color:#334155
     classDef runnerNode stroke:#f472b6,fill:#fdf2f8
+
 ```
+```mermaid
+---
+config:
+  layout: dagre
+---
+flowchart TB
+    K1["Mobile application = Flutter"]
+    K2["Backend service = Spring Boot"]
+    K3["Recommendation service = Python"]
+    K4["Compute platform = Google Cloud Run"]
+    K5["Database = Neon PostgreSQL 16"]
+    K6["Photo object storage = Google Cloud Storage"]
+    K7["Container registry = Google Artifact Registry"]
+    K8["Secret storage = Google Secret Manager"]
+    K9["Identity signing = Google IAM Credentials API"]
+    K10["CI/CD runner = GitHub Actions"]
+    K11["Database migration = Flyway"]
+    K12["Android distribution = Firebase App Distribution"]
+    K13["Landing-page hosting = Firebase Hosting"]
+
+    classDef keyNode stroke:#64748b,fill:#ffffff,color:#1e293b
+    class K1,K2,K3,K4,K5,K6,K7,K8,K9,K10,K11,K12,K13 keyNode
+
+ ```
 
 **How to read it.** The Flutter client only talks to the backend. The engine has no public ingress and is only reachable from the backend's identity, over a signed identity token. The backend is the only service with database credentials. The engine has none. The Flyway container runs only during a CD job and connects to a different Neon endpoint than the running app.
 

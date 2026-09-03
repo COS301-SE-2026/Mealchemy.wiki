@@ -9,13 +9,16 @@ Mealchemy is a meal-planning and recipe management application that is designed 
 This manual explains each main feature of our app using clear instructions and screenshots to ensure users can follow with ease.
 
 This manual covers how to:
-* sign in to the app
-* set personal preferences
+* sign in or create an account
+* navigate between the main app areas
+* configure personal preferences, equipment, allergies, and measurement units
 * manage pantry ingredients
-* discover recipes
-* store recipes in a vault
-* use guided recipe discovery
+* discover recipes and use Guided Discovery
+* view recipes and nutritional information
+* organise recipes and external links in a Vault
 * manage shopping lists
+* browse previously saved content while offline
+* access in-product help and support
 
 ## Getting Started
 
@@ -51,20 +54,18 @@ After signing in or creating an account, users can begin exploring the main feat
 
 Mealchemy uses a bottom navigation bar to help users move between the different components and features of the app. The navigation bar stays at the bottom of the screen so users can quickly switch between pages.
 
-The main navigation options are:
-* preference profile
-* dashboard
-* guided discovery
-* pantry
-* vault (private, shared, global)
-* recipe management
-* shopping list
+The five main navigation options are:
+* **Home** — opens the main dashboard and personalised suggestions
+* **Swipes** — opens Guided Discovery
+* **Discover** — displays recipe categories and browsing options
+* **Vault** — opens saved recipes, shared collections, and external links
+* **Pantry** — displays and manages the ingredients the user has available
 
-<img width="216" height="43" alt="Navbar" src="https://github.com/user-attachments/assets/d2a3d311-36d6-404b-ac88-f1b977df1b7c" />
+<img width="442" height="77" alt="PHOTO-2026-09-03-21-36-48" src="https://github.com/user-attachments/assets/366eadbf-c569-4272-9c33-4b7edd7152fd" />
 
 *Figure 4: Bottom navigation bar used to move between the main app sections.*
 
-To open a section, users tap the matching icon or label in the bottom navigation bar. The selected section is highlighted so users can see where they are in the app.
+To open an area, tap its icon or label. The currently selected area is highlighted in burgundy. The Preference Profile and Help & Support pages are accessed through the account and help controls rather than through separate bottom-navigation items.
 
 ## Feature Walkthroughs
 
@@ -160,52 +161,57 @@ Keeping the pantry updated helps Mealchemy suggest recipes that better match the
 
 ### Preference Profile
 
-The Preference Profile page allows users to personalise their Mealchemy experience. Users can set dietary preferences, allergies, disliked ingredients, and flavour profiles. These choices help Mealchemy tailor recipe suggestions to the user’s lifestyle and food preferences.
+The Preference Profile allows users to personalise how Mealchemy selects and displays recipes. Users can choose a preferred measurement system, record the equipment available in their kitchen, manage critical allergies and ingredient aversions, select favourite cuisines, and specify nutritional goals.
 
-Users can access this page by selecting **Profile** from the bottom navigation bar.
+These choices are used to improve recipe matching and personalise recommendations throughout the application.
 
-<img width="218" height="469" alt="Preference Profile1" src="https://github.com/user-attachments/assets/47461bba-537c-472e-9059-b29cc7a3c4a6" /> <img width="214" height="472" alt="Preference Profile2" src="https://github.com/user-attachments/assets/0a318608-bd60-46f1-b22a-84d5ebb69ebf" />
+Users can access the Preference Profile by selecting the account/profile icon from the Home screen.
+
+<img width="215" height="468" alt="PHOTO-2026-09-03-21-40-59" src="https://github.com/user-attachments/assets/1625caae-7c03-4ae1-ae76-1a9a07b59bcc" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-41-13" src="https://github.com/user-attachments/assets/6f3a6205-f549-40a3-b29e-f9849c56aa4f" />
 
 *Figure 9: Preference Profile screen showing dietary directives and allergy options.*
 
 #### How to Use the Preference Profile
-
 1. Open the app and sign in.
-2. Select **Profile** from the bottom navigation bar.
-3. Review the available dietary directives.
-4. Select any dietary directive that applies, such as **Celiac Friendly / Gluten-Free**.
-5. Add or remove critical allergies, such as **Peanuts** or **Shellfish**.
-6. Add ingredients the user dislikes under **Aversions & Dislikes**.
-7. Select one or more flavour profiles that match the user’s taste preferences.
-8. Select **Update Profile** to save the changes.
-9. Select **Reset All Directives** to return the profile options to their original state.
+2. Select the account/profile icon from the Home screen.
+3. Under **Preferred Units**, choose **Metric** or **Imperial**.
+4. Under **Your Kitchen**, add or remove equipment such as an oven, stovetop, microwave, air fryer, or blender.
+5. Under **Critical Allergies**, add ingredients that must always be excluded.
+6. Under **Aversions**, add ingredients that should be avoided in recommendations.
+7. Under **Flavour Profiles**, select the cuisines the user prefers.
+8. Under **Nutritional Goals**, select goals such as **High Protein**.
+9. Review the saved-status indicator to confirm that the changes have been stored.
+
+Preference changes are saved automatically and are used to personalise recipe recommendations and measurements across the app.
 
 Selected options are highlighted so users can easily see which preferences are currently active.
 
 ### Guided Discovery
 
-Guided Discovery helps users discover recipes through a swipe-style interface. The app shows one recipe at a time, and users can either like or skip the recipe. These choices help Mealchemy understand the user’s taste preferences. A right swipe indicates a like, and a left swipe indicates a dislike to the recommended recipe. This future integrated feature will take into account the user's likes and dislikes.
+Guided Discovery helps users explore personalised recipes through an interactive swipe-style experience. Each recipe card displays a match percentage, preparation time, missing pantry ingredients, and filtering options.
 
-At the end of the Guided Discovery session, Mealchemy gives a recommendation based on the recipes the user liked or skipped.
+Users can like recipes that interest them, skip recipes that are unsuitable, or open a full preview before deciding. These interactions, together with pantry contents and saved preferences, help Mealchemy improve future recommendations.
 
-Users can access Guided Discovery from the **Dashboard**.
+Users can access Guided Discovery by selecting **Swipes** from the bottom navigation bar.
 
-<img width="215" height="468" alt="Guided Discovery" src="https://github.com/user-attachments/assets/bb49c5f1-a00e-4485-bc45-e2640d775fb9" />
+<img width="215" height="468" alt="PHOTO-2026-09-03-21-37-25" src="https://github.com/user-attachments/assets/a2025644-f04a-4b62-884f-470b40406a40" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-37-38" src="https://github.com/user-attachments/assets/6fffff0e-8f1b-41d1-900b-436ce24902c1" />
 
-*Figure 10: Guided Discovery screen where users can like or skip recipe recommendations.*
+*Figure 10: Integrated Guided Discovery showing a recommendation card and expanded recipe preview.*
 
 #### How to Use Guided Discovery
 
 1. Open the app and sign in.
-2. Go to the **Dashboard**.
-3. Open the **Guided Discovery** feature.
-4. Review the recipe card shown on the screen.
+2. Select **Swipes** from the bottom navigation bar.
+3. Use filters such as **All**, **Quick Meals**, **High Protein**, or **Vegetarian** to narrow the recommendations.
+4. Review the recipe’s match percentage, preparation time, and missing pantry ingredients.
 5. Swipe right or select the heart button to like a recipe.
 6. Swipe left or select the cross button to skip a recipe.
-7. Use the filter chips, such as **Quick Meals**, **High Protein**, or **Vegetarian**, to narrow down the recipe options.
-8. Select **View Full Recipe** to see more details about a recipe.
-9. Continue liking or skipping recipes until the session is complete.
-10. Review the final recommendation generated from the user’s choices.
+7. Select the centre button to move to the next recommendation where applicable.
+8. Select **View Full Recipe** to open the recipe preview.
+9. Review the recipe description, preparation time, cooking time, total time, serving count, and explanation of why the recipe matches the user.
+10. Continue browsing until a suitable recipe is found.
+
+Guided Discovery is useful when users are unsure what to cook and want recommendations shaped by their pantry, preferences, and previous interactions.
 
 Guided Discovery is useful when users are unsure what to cook and want Mealchemy to suggest recipes based on their reactions.
 
@@ -215,7 +221,7 @@ The Vault page allows users to organise saved recipes into different vault areas
 
 Users can access this page by selecting **Vault** from the bottom navigation bar.
 
-<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/33ee5973-0d5b-4bb7-94d9-b1aa8b1f2527" />
+<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/33ee5973-0d5b-4bb7-94d9-b1aa8b1f2527" /> <img width="440" height="888" alt="PHOTO-2026-09-03-21-38-03" src="https://github.com/user-attachments/assets/f3600828-93e3-4814-a49e-609f5bd5c1e6" />
 
 *Figure 11: Vault screens showing private and shared vault views.*
 
@@ -223,13 +229,21 @@ Users can access this page by selecting **Vault** from the bottom navigation bar
 
 1. Open the app and sign in.
 2. Select **Vault** from the bottom navigation bar.
-3. Use the vault selector to switch between **Private Vault** and **Shared Vaults**.
-4. View existing recipe folders in the selected vault.
-5. Select **Add More Folders** to create a new folder.
-6. Use the plus button to add recipes or vault content.
-7. Use the menu icon on a folder or vault section to access more actions.
+3. Use the Vault selector to switch between the user’s **Private Vault** and available **Shared Vaults**.
+4. Expand a recipe folder to view its saved recipes.
+5. Select **Add More Folders** to create another folder.
+6. Use the plus button to add a recipe or external link.
+7. Expand **My Links** to view recipes saved from external websites.
+8. Select an external link to open its original website.
+9. Use the edit icon to update a saved link.
+10. Use the delete icon to remove a saved link.
+11. Use the three-dot menus to access additional folder or Vault actions.
 
-The Vault helps users organise recipes by ownership, folder, and sharing context.
+The Vault gives users one organised location for recipes created inside Mealchemy and recipes discovered on external websites.
+
+The Vault allows users to organise saved recipes and external recipe links. Users can manage a private Vault, participate in shared Vaults, arrange recipes into folders, and keep recipes from external websites in the **My Links** folder.
+
+Users can access this page by selecting **Vault** from the bottom navigation bar.
 
 ### Shared Vaults
 
@@ -259,9 +273,9 @@ The Recipe Details page displays the full information for a selected recipe. Use
 
 Users can access this page by selecting a recipe from the Discover page, Vault, or another recipe list.
 
-<img width="216" height="468" alt="Rec1" src="https://github.com/user-attachments/assets/5e71f1bd-a949-48c9-a546-681db15e680d" />
+<img width="216" height="468" alt="Rec1" src="https://github.com/user-attachments/assets/5e71f1bd-a949-48c9-a546-681db15e680d" /> <img width="443" height="893" alt="PHOTO-2026-09-03-21-38-29" src="https://github.com/user-attachments/assets/effc4cf7-574c-444e-a284-16caef05c717" />
 
-*Figure 13: Recipe Details page showing recipe information for Tacos.*
+*Figure 13: Recipe Details page showing recipe information.*
 
 #### How to Use Recipe Details
 
@@ -274,7 +288,21 @@ Users can access this page by selecting a recipe from the Discover page, Vault, 
 7. Select the bookmark icon to save the recipe.
 8. Select **Start Cooking** when ready to begin cooking.
 
-The Recipe Details page gives users all the information they need to prepare a recipe and connect it to other Mealchemy features.
+#### How to View Nutritional Information
+
+1. Open a recipe.
+2. Select the **Nutrition** tab.
+3. Review the recipe’s serving count and total calories.
+4. Select **Per Recipe** to view nutritional values for the complete recipe.
+5. Select **Per Serving** to view nutritional values for one serving.
+6. Review the macronutrient values for protein, carbohydrates, and fat.
+7. Scroll down to view fibre and sodium under **Other Nutrients**.
+8. Expand an ingredient under **Ingredient Breakdown** to see its nutritional contribution.
+9. Review the USDA disclaimer at the bottom of the page.
+
+Nutritional values are estimates based on data provided by USDA FoodData Central and may not be completely accurate.
+
+The Recipe Details page connects recipe instructions, nutritional information, serving adjustments, shopping-list generation, and guided cooking in one place.
 
 ### Shopping Lists
 
@@ -356,11 +384,46 @@ Users can access this page from the app’s help or support area.
 
 #### How to Use Help & Support
 
-1. Open the **Help & Support** page.
-2. Select **Contact Support** to view support contact information.
-3. Select **Report a Problem** to see how to report bugs or incorrect recipe information.
-4. Open the **Navigation Guide** sections to learn how to use features such as Pantry, Vaults, Recipes, and Shopping Lists.
-5. Use the **Video tutorials** section for additional help.
-6. Review the frequently asked questions for common app guidance.
+1. Select the help icon from the application header.
+2. Select **Contact Support** to view support contact information and availability.
+3. Select **Report a Problem** to see how to report a bug or incorrect recipe.
+4. Expand **Getting to know your Pantry** for Pantry guidance.
+5. Expand **Vaults** or **Saving External Recipe Links** for help organising recipes and links.
+6. Expand **Guided Discovery** for help using recipe swipes.
+7. Expand **Understanding Nutrition** for guidance on recipe nutritional values.
+8. Expand **Using Mealchemy Offline** to learn which functionality remains available without a connection.
+9. Open the remaining Navigation Guide topics for recipe and Shopping List assistance.
+10. Review **Frequently Asked** for answers to common questions.
+
+Each Help row can be expanded or collapsed so users can read only the guidance they need.
 
 The Help & Support page makes it easier for users to understand the app and find assistance when something is unclear or not working correctly.
+
+### Offline Access
+
+Mealchemy provides read-only access to previously saved data when the backend cannot be reached. An offline banner appears at the top of the screen to make it clear that the user is viewing cached information.
+
+While offline, users can browse previously saved recipes, Vaults, Discover content, Pantry items, and Shopping Lists. Cache-freshness information indicates when content was last saved.
+
+Actions that change server data are unavailable offline. This prevents unsynchronised edits and protects the consistency of the user’s data.
+
+<img width="441" height="898" alt="PHOTO-2026-09-03-21-41-59" src="https://github.com/user-attachments/assets/47d130a9-1660-4ec8-9e1e-69cb1001c6a3" />
+
+<img width="215" height="468" alt="PHOTO-2026-09-03-21-43-06" src="https://github.com/user-attachments/assets/83f697ae-8683-4559-ae27-617e70e14775" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-44-03" src="https://github.com/user-attachments/assets/aa48fe77-2039-4308-b984-75875faee0fb" /> 
+
+<img width="215" height="462" alt="PHOTO-2026-09-03-21-44-03" src="https://github.com/user-attachments/assets/011f91a3-bea8-4efe-a45d-a73d61ae8336" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-44-37" src="https://github.com/user-attachments/assets/2f209ef0-9f7e-4651-bf9a-25c9f7ed5ede" />
+
+*Figure 18: Offline mode showing the global banner, cached browsing, cache freshness, and protected mutation routes.*
+
+#### How to Use Mealchemy Offline
+
+1. Use Mealchemy while online so supported content can be saved to the device.
+2. If the backend becomes unreachable, look for the **Offline – showing saved data** banner.
+3. Continue browsing previously saved recipes, Vaults, Discover content, Pantry items, and Shopping Lists.
+4. Look for freshness information, such as **Saved 5m ago**, to understand when cached content was last updated.
+5. Use available search, category-filter, navigation, and recipe-viewing functionality.
+6. Return online before attempting to create, edit, delete, favourite, check, or update data.
+7. If a protected add or edit route is opened offline, Mealchemy displays a message explaining that changes are unavailable.
+8. After connectivity is restored, wait for the offline banner to disappear before continuing with changes.
+
+Offline content is scoped to the signed-in user. Signing in as a different user switches to that user’s saved data.

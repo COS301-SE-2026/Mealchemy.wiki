@@ -226,7 +226,6 @@ flowchart TB
 
 Technology-specific view of where the system runs, what is deployed on each node, and how the pieces talk to each other with protocol and port. Staging and production share this topology. The only differences are the Cloud Run service names and which Neon branch is used.
 
-[Deployment Diagram PDF link](Mealchemy/diagrams/Deployment-diagram-v3.pdf)
 
 ```mermaid
 ---

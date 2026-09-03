@@ -23,7 +23,7 @@
     - [Introduction](SAS-Introduction-Demo-3)
     - [Architectural Requirements](Architectural-Requirements-Demo-3) 
     - [Technology Requirements](Technology-Requirements-Demo-3)
-    - [API Service Contracts - OpenAPI/Swagger Schema](https://mealchemy-backend-staging-otygypdv7a-ey.a.run.app/swagger-ui/index.html#/vault-controller/getVault)
+    - [API Service Contracts](https://mealchemy-backend-staging-otygypdv7a-ey.a.run.app/swagger-ui/index.html#/vault-controller/getVault)
     - [Deployment](Deployment-Demo-3)
 
 - [Coding Standards Document](Coding-Standards-Document-Demo-3)

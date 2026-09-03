@@ -407,7 +407,7 @@ While offline, users can browse previously saved recipes, Vaults, Discover conte
 
 Actions that change server data are unavailable offline. This prevents unsynchronised edits and protects the consistency of the user’s data.
 
-<img width="441" height="898" alt="PHOTO-2026-09-03-21-41-59" src="https://github.com/user-attachments/assets/47d130a9-1660-4ec8-9e1e-69cb1001c6a3" />
+<img width="215" height="468" alt="PHOTO-2026-09-03-21-41-59" src="https://github.com/user-attachments/assets/47d130a9-1660-4ec8-9e1e-69cb1001c6a3" />
 
 <img width="215" height="468" alt="PHOTO-2026-09-03-21-43-06" src="https://github.com/user-attachments/assets/83f697ae-8683-4559-ae27-617e70e14775" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-44-03" src="https://github.com/user-attachments/assets/aa48fe77-2039-4308-b984-75875faee0fb" /> 
 

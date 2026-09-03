@@ -52,11 +52,15 @@ Please scroll down.
 **TUCBW** the user opens the flavour profile section in their preference profile.  
 **TUCEW** the user has selected and saved their preferred flavour profile.
 
-## 10: Set Cooking Equipment
+## 10: Set Nutritional Goals
+**TUCBW** the user opens the nutritional goals section in their preference profile.  
+**TUCEW** the user has selected and saved their nutritional goals.
+
+## 11: Set Cooking Equipment
 **TUCBW** the user opens the cooking equipment section in their profile.  
 **TUCEW** the user has selected and saved the cooking equipment available to them.
 
-## 11: Set Preferred Units
+## 12: Set Preferred Units
 **TUCBW** the user opens the preferred units section in their profile.  
 **TUCEW** the user has selected and saved their preferred unit system, such as metric or imperial. 
 
@@ -96,7 +100,11 @@ Please scroll down.
 
 ## 8: Upload Recipe to Shared Vault
 **TUCBW** the logged-in user selects a recipe from their personal vault and chooses to upload it to a shared vault they belong to.   
-**TUCEW** the recipe is added to the shared vault and becomes accessible to all members of that vault.  
+**TUCEW** the recipe is added to the shared vault and becomes accessible to all members of that vault. 
+
+## 9: Save External Links
+**TUCBW** the logged-in user navigates to their External Links folder in their private vault.   
+**TUCEW** the external link (URL) is saved with a name to the user's folder and is immediately accessible.  
 
 ---
 

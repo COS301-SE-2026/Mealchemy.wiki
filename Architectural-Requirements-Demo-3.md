@@ -238,8 +238,8 @@ This keeps the undo logic isolated from the swipe-handling logic itself.
 ---
 
 ## Architectural Diagram
-update this link still
-[View Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Architectural-Diagram-V2.pdf)
+
+[View Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Architecture-diagram-Page1-V3.pdf)
 
 ```mermaid
 
@@ -304,6 +304,9 @@ flowchart TB
     L_LC_PRES_0@{ curve: linear }
 
 ```
+
+Note: the diagram above shows the high-level architecture only. See the Detailed Design diagram (Frontend Component Architecture and Backend Layer Architecture) at [View Detailed Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Detailed-Architectural-Diagram-Page-2-V3.pdf), which is not represented in the mermaid diagram above.
+
 
 ## Mapping Quality Requirements to Architectural Decisions
 

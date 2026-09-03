@@ -31,7 +31,7 @@
 | [Introduction](https://github.com/COS301-SE-2026/Mealchemy/wiki/SAS-Introduction-Demo-3) | Project background, motivation, and scope |
 | [Architectural Requirements](https://github.com/COS301-SE-2026/Mealchemy/wiki/Architectural-Requirements-Demo-3) | Intended users and how they interact with the system |
 | [Technology Requirements](https://github.com/COS301-SE-2026/Mealchemy/wiki/Technology-Requirements-Demo-3) | Technology Requirements |
-| [API Service Contracts](https://github.com/COS301-SE-2026/Mealchemy/wiki/API-Service-Contracts-Demo-3) | API Contracts |
+| [API Service Contracts](https://mealchemy-backend-staging-otygypdv7a-ey.a.run.app/swagger-ui/index.html#/vault-controller/getVault) | API Contracts |
 | [Deployment](https://github.com/COS301-SE-2026/Mealchemy/wiki/Deployment-Demo-3) | Deployment |
 
 ### Other Documents

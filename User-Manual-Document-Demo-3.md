@@ -77,7 +77,7 @@ The Dashboard is one of the main starting points in Mealchemy. It helps users br
 
 Users can access this page by selecting **Home** from the bottom navigation bar.
 
-<img width="212" height="470" alt="Dashboard" src="https://github.com/user-attachments/assets/bd4bb556-aead-480c-959a-17cfb6a6d5ed" />
+<img width="215" height="468" alt="PHOTO-2026-09-03-21-43-06 2" src="https://github.com/user-attachments/assets/e6b0e617-454e-4f07-b6fd-bdeb9dc29946" />
 
 *Figure 5: Dashboard where users can begin exploring recipes.*
 

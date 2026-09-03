@@ -221,7 +221,7 @@ The Vault page allows users to organise saved recipes into different vault areas
 
 Users can access this page by selecting **Vault** from the bottom navigation bar.
 
-<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/33ee5973-0d5b-4bb7-94d9-b1aa8b1f2527" /> <img width="440" height="888" alt="PHOTO-2026-09-03-21-38-03" src="https://github.com/user-attachments/assets/f3600828-93e3-4814-a49e-609f5bd5c1e6" />
+<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/33ee5973-0d5b-4bb7-94d9-b1aa8b1f2527" /> <img width="216" height="468" alt="PHOTO-2026-09-03-21-38-03" src="https://github.com/user-attachments/assets/f3600828-93e3-4814-a49e-609f5bd5c1e6" />
 
 *Figure 11: Vault screens showing private and shared vault views.*
 

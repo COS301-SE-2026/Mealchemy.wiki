@@ -9,6 +9,30 @@
 - [Home](Home)
 
 <details>
+  <summary>Demo 4</summary>
+
+- Software Requirements Specifications (SRS)
+    - [Introduction](SRS-Introduction-Demo-4)
+    - [User Stories](User-Stories-and-Characteristics-Demo-4)
+    - [Use Cases](Use-Cases-Demo-4)
+    - [Functional Requirements](Functional-Requirements-Demo-4) 
+    - [Non-Functional Requirements](Non‐Functional-Requirements-Demo-4)
+    - [Domain Model](Domain-Model-Demo-4)
+
+- Software Architecture Specifications (SAS)
+    - [Introduction](SAS-Introduction-Demo-4)
+    - [Architectural Requirements](Architectural-Requirements-Demo-4) 
+    - [Technology Requirements](Technology-Requirements-Demo-4)
+    - [API Service Contracts](https://mealchemy-backend-staging-otygypdv7a-ey.a.run.app/swagger-ui/index.html#/vault-controller/getVault)
+    - [Deployment](Deployment-Demo-4)
+
+- [Coding Standards Document](Coding-Standards-Document-Demo-4)
+- [User Manual](User-Manual-Document-Demo-4) 
+- [Testing Policy Document](Testing-Policy-Document-Demo-4)
+
+</details>
+
+<details>
   <summary>Demo 3</summary>
 
 - Software Requirements Specifications (SRS)
@@ -99,4 +123,4 @@
 
 ---
 
-*Updated: 18 August 2026*
+*Updated: 13 September 2026*

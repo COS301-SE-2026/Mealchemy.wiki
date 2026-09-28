@@ -13,9 +13,14 @@ This manual covers how to:
 * navigate between the main app areas
 * configure personal preferences, equipment, allergies, and measurement units
 * manage pantry ingredients
-* discover recipes and use Guided Discovery
-* view recipes and nutritional information
+* discover recipes through Guided Discovery and Sizzles
+* create recipes and view recipe details and nutritional information
 * organise recipes and external links in a Vault
+* create shared vaults, manage members, and respond to invitations
+* edit shared recipes and understand editing locks
+* view notifications and shared-vault activity
+* follow recipes using Hands-Free Cooking and cooking timers
+* report community recipes for moderation
 * manage shopping lists
 * browse previously saved content while offline
 * access in-product help and support
@@ -73,24 +78,27 @@ This section explains the main features available in Mealchemy. Each feature inc
 
 ### Dashboard
 
-The Dashboard is one of the main starting points in Mealchemy. It helps users browse recipe-related content and move into discovery features such as Guided Discovery.
+The Dashboard provides an overview of the user’s pantry, recipe recommendations, and useful shortcuts. Recipe cards show information such as the match percentage, preparation time, and ingredients still needed.
 
 Users can access this page by selecting **Home** from the bottom navigation bar.
 
-<img width="215" height="468" alt="PHOTO-2026-09-03-21-43-06 2" src="https://github.com/user-attachments/assets/e6b0e617-454e-4f07-b6fd-bdeb9dc29946" />
+<img width="215" height="468" alt="1  Home page" src="https://github.com/user-attachments/assets/a2bfd363-5785-44fd-b6ca-9fd294a94537" />
 
-*Figure 5: Dashboard where users can begin exploring recipes.*
+*Figure 5: Dashboard showing the pantry summary, smart suggestion, and personalised recipe recommendations.*
 
 #### How to Use the Dashboard
 
 1. Open the app and sign in.
 2. Select **Home** from the bottom navigation bar.
-3. Browse the recommended recipe discovery options shown on the screen.
-4. Select a recipe or discovery option to view more details.
+3. Review the **In Your Pantry** card to see the ingredient count.
+4. Select the plus button on the pantry card to add an ingredient.
+5. Review the **Smart Suggestion** card and select any available action.
+6. Browse **Recommended for You** and select a recipe to open its details.
+7. Select the shopping cart icon to open Shopping Lists.
+8. Select the account icon to open the Preference Profile.
+9. Select the bell icon to open Notifications.
 
-From the Dashboard, users can view recommended recipes, open recipe details, and manually add ingredients to their pantry.
-
-The Guided Discovery feature can also be accessed from the Dashboard area. This feature is explained later in the manual.
+When a cooking session or timers are active, the Dashboard also displays **Continue cooking** and **Active cooking timers**. These features are explained in the Hands-Free Cooking and Cooking Timers sections.
 
 ### Discover
 
@@ -98,7 +106,7 @@ The Discover page allows users to explore recipe recommendations and browse diff
 
 Users can access this page by selecting **Discover** from the bottom navigation bar.
 
-<img width="216" height="467" alt="Discover Dashboard" src="https://github.com/user-attachments/assets/a4ac7e18-8625-4824-819f-58ba6510a8d8" />
+<img width="215" height="468" alt="View recent photos 6" src="https://github.com/user-attachments/assets/308bad19-f8b4-4feb-ad04-bbca424eef1f" /> <img width="215" height="468" alt="View recent photos 8" src="https://github.com/user-attachments/assets/6f29b1ce-5a51-42c1-a40d-6f7fab459192" />
 
 *Figure 6: Discover page showing recipe categories and recommended meal ideas.*
 
@@ -194,7 +202,7 @@ Users can like recipes that interest them, skip recipes that are unsuitable, or 
 
 Users can access Guided Discovery by selecting **Swipes** from the bottom navigation bar.
 
-<img width="215" height="468" alt="PHOTO-2026-09-03-21-37-25" src="https://github.com/user-attachments/assets/a2025644-f04a-4b62-884f-470b40406a40" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-37-38" src="https://github.com/user-attachments/assets/6fffff0e-8f1b-41d1-900b-436ce24902c1" />
+<img width="215" height="468" alt="View recent photos 3" src="https://github.com/user-attachments/assets/1789eb36-dc91-420d-ab69-6f37bacacf84" /> <img width="215" height="468" alt="View recent photos 4" src="https://github.com/user-attachments/assets/ac9c289f-69bb-4530-bf55-0ed89554aa4c" /> <img width="215" height="468" alt="View recent photos 5" src="https://github.com/user-attachments/assets/3f16dd0b-179c-4b65-ab0a-2cb02278fec2" />
 
 *Figure 10: Integrated Guided Discovery showing a recommendation card and expanded recipe preview.*
 
@@ -213,7 +221,29 @@ Users can access Guided Discovery by selecting **Swipes** from the bottom naviga
 
 Guided Discovery is useful when users are unsure what to cook and want recommendations shaped by their pantry, preferences, and previous interactions.
 
-Guided Discovery is useful when users are unsure what to cook and want Mealchemy to suggest recipes based on their reactions.
+### Sizzles
+
+Sizzles allows users to discover recipes through short cooking videos. Each video displays the recipe name and provides controls for saving the recipe, changing the sound, and opening the full recipe.
+
+Users can access Sizzles by selecting **Swipes** from the bottom navigation bar and then selecting the **Sizzles** tab.
+
+<img width="215" height="468" alt="2  Sizzles" src="https://github.com/user-attachments/assets/0f83e80a-f967-4e93-b59d-459b97f44a49" />
+
+*Figure 10: Sizzles showing a cooking video with Save, Unmute, and Recipe controls.*
+
+#### How to Use Sizzles
+
+1. Open the app and sign in.
+2. Select **Swipes** from the bottom navigation bar.
+3. Select the **Sizzles** tab at the top of the screen.
+4. Watch the displayed cooking video.
+5. Swipe vertically to browse other videos.
+6. Select **Unmute** to enable sound, or **Mute** to turn it off.
+7. Select **Recipe** to open the recipe’s full details.
+8. Select **Save** to save a recipe using the available Vault options.
+9. Select the **Discover** tab to return to the recipe-card view.
+
+Sizzles provides a visual way to explore meal ideas before opening the ingredients and preparation instructions.
 
 ### Vault
 
@@ -221,7 +251,7 @@ The Vault page allows users to organise saved recipes into different vault areas
 
 Users can access this page by selecting **Vault** from the bottom navigation bar.
 
-<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/33ee5973-0d5b-4bb7-94d9-b1aa8b1f2527" /> <img width="216" height="468" alt="PHOTO-2026-09-03-21-38-03" src="https://github.com/user-attachments/assets/f3600828-93e3-4814-a49e-609f5bd5c1e6" />
+<img width="215" height="468" alt="View recent photos 9" src="https://github.com/user-attachments/assets/2fe8c14a-2186-49bb-b2dd-3b750cf716a6" />
 
 *Figure 11: Vault screens showing private and shared vault views.*
 
@@ -241,31 +271,125 @@ Users can access this page by selecting **Vault** from the bottom navigation bar
 
 The Vault gives users one organised location for recipes created inside Mealchemy and recipes discovered on external websites.
 
-The Vault allows users to organise saved recipes and external recipe links. Users can manage a private Vault, participate in shared Vaults, arrange recipes into folders, and keep recipes from external websites in the **My Links** folder.
+### Creating a Recipe
 
-Users can access this page by selecting **Vault** from the bottom navigation bar.
+The Create Recipe page allows users to add their own recipes to Mealchemy. Users can enter recipe details, ingredients, preparation instructions, and supporting media.
+
+Users can access recipe creation through the plus button in the Vault and the available recipe-creation controls.
+
+<img width="215" height="468" alt="3  Create a recipe" src="https://github.com/user-attachments/assets/2adc5996-82e4-4511-a2bb-934ffdea9f7c" />
+
+*Figure 11: Create Recipe page showing the title, description, cuisine, and recipe-photo fields.*
+
+#### How to Create a Recipe
+
+1. Open the **Vault** page.
+2. Select the plus button and choose the recipe-creation option.
+3. Enter a descriptive recipe title.
+4. Add a description of the dish.
+5. Select the cuisine.
+6. Add a recipe photo if desired.
+7. Scroll down and complete the preparation time, cooking time, and serving information.
+8. Add the ingredients and their quantities and units.
+9. Add the preparation steps in the order they should be followed.
+10. Select the equipment needed for the recipe.
+11. Review the information and select the save button.
+12. If validation messages appear, complete or correct the indicated fields before saving again.
+
+Once saved, the recipe can be opened from the Vault and used for cooking or shopping-list creation.
 
 ### Shared Vaults
 
-Shared Vaults allow users to create and manage recipe spaces that can be shared with other users. This feature supports collaborative recipe storage and makes it easier for households, families, or groups to manage shared recipes.
+Shared Vaults allow households, families, and groups to organise recipes together. Each shared vault has an Owner, and other members can participate as Viewers or Editors.
 
-Users can access shared vaults from the **Vault** page by selecting **Shared Vaults** from the vault selector.
+Users can access shared vaults by selecting **Vault** from the bottom navigation bar and choosing **Shared Vaults** from the vault selector.
 
-<img width="216" height="468" alt="Shared Vault" src="https://github.com/user-attachments/assets/a3874a5c-1173-4da8-96ba-e307cf2e3d4a" />
+<img width="215" height="468" alt="6  creating shared vault" src="https://github.com/user-attachments/assets/42232c37-3f02-40e1-a39a-7592e15de608" /> <img width="215" height="468" alt="7  shared vault creation" src="https://github.com/user-attachments/assets/7d9c82eb-734f-462a-bdd8-e8da02313d02" />
 
-*Figure 12: Shared Vault view showing a shared recipe vault.*
+*Figure 12: Creating a shared vault and viewing the newly created vault with its Members and folder controls.*
 
-#### How to Use Shared Vaults
+#### How to Create a Shared Vault
 
 1. Open the app and sign in.
 2. Select **Vault** from the bottom navigation bar.
 3. Open the vault selector and choose **Shared Vaults**.
-4. Select **Add Vault** to create a new shared vault.
-5. Open an existing shared vault to view its folders and recipes.
-6. Add folders to organise recipes inside the shared vault.
-7. Use the menu icon to access shared vault actions.
+4. Select **Add Vault**.
+5. Enter a name, such as **Family Recipes**.
+6. Select **Create**, or select **Cancel** to close without creating a vault.
+7. Select the new vault from the shared-vault row.
+8. Select **Add More Folders** to create a folder for organising recipes.
 
-Shared Vaults are useful when users want to manage recipes together with other users.
+The user who creates the vault becomes its Owner. When several shared vaults are available, swipe horizontally across the vault row to see more.
+
+#### How to Manage Members and Invitations
+
+1. Select the shared vault.
+2. Open **Members** to view its members and the user’s current role.
+3. As the Owner, open **Invitations** to invite another user by email.
+4. Review the invitation status and cancel a pending invitation if it is no longer needed.
+5. After a user joins, use the member controls to change their role or remove them when necessary.
+
+The available controls depend on the user’s role:
+
+* **Owner** — manages the vault’s members and invitations and can edit shared recipes.
+* **Editor** — can edit shared recipes.
+* **Viewer** — can browse shared recipes but cannot edit them.
+
+#### How to Edit a Shared Recipe
+
+1. Open the shared vault and expand the relevant folder.
+2. As an Owner or Editor, select the recipe’s edit icon.
+3. Wait while Mealchemy checks editing access and obtains an editing lock.
+4. Update the recipe information.
+5. Save the changes when finished.
+
+The editing lock prevents two users from editing the same shared recipe at the same time. If another user is editing it, wait until editing becomes available.
+
+Recipes added to a shared vault are shared copies. Changes to a shared copy do not change the original recipe in the private vault.
+
+### Incoming Invitations
+
+The Incoming Invitations page allows users to review invitations to shared vaults. Accepting an invitation joins the vault as a Viewer. The Owner can change the member’s role afterward.
+
+Users can access this page by selecting **Incoming invitations** in the Shared Vaults view.
+
+<img width="215" height="468" alt="5  pending invites" src="https://github.com/user-attachments/assets/df9936e1-00e9-4fe5-b59f-1b15578a4271" />
+
+*Figure 12: Incoming Invitations page showing the empty state when there are no pending invitations.*
+
+#### How to Respond to a Shared Vault Invitation
+
+1. Open **Vault** and select **Shared Vaults**.
+2. Select **Incoming invitations**.
+3. Review any pending invitations.
+4. Select **Accept** to join a shared vault, or **Decline** to reject the invitation.
+5. Return to Shared Vaults and select the vault after accepting.
+6. Use the refresh icon to check for updated invitations.
+
+If no invitations are awaiting a response, the page displays **No pending invitations**.
+
+### Notifications and Shared Vault Activity
+
+The Notifications page provides one inbox for activity across the user’s shared vaults. Notifications can include invitations, recipe updates, role changes, and other vault activity.
+
+Users can access Notifications through the bell icon on the Home or Vault page.
+
+<img width="215" height="468" alt="8  activity feed" src="https://github.com/user-attachments/assets/4be9539a-82c9-4ede-a658-f60bc8d0a712" />
+
+*Figure 12b: Notifications inbox showing the empty state before shared-vault activity is available.*
+
+#### How to Use Notifications
+
+1. Select the bell icon on the Home or Vault page.
+2. Review the notifications shown in the inbox.
+3. Select an actionable notification to open its related invitation, vault, or recipe.
+4. Select **Mark all read** to mark unread notifications as read.
+5. Use the refresh icon to request the latest notifications.
+6. Use the back arrow to return to the previous screen.
+
+The inbox combines activity from different shared vaults. Access is checked before opening a destination, so a notification may no longer open if the recipe was removed or the user no longer has access to the vault.
+
+When the inbox is empty, the page displays **No notifications yet**.
 
 ### Recipe Details
 
@@ -303,6 +427,88 @@ Users can access this page by selecting a recipe from the Discover page, Vault, 
 Nutritional values are estimates based on data provided by USDA FoodData Central and may not be completely accurate.
 
 The Recipe Details page connects recipe instructions, nutritional information, serving adjustments, shopping-list generation, and guided cooking in one place.
+
+### Hands-Free Cooking
+
+Hands-Free Cooking presents recipe instructions one step at a time. Users can listen to instructions, move between steps, and use supported voice commands while preparing a meal.
+
+Users can access this mode by opening a recipe and selecting **Start Cooking**.
+
+<img width="215" height="468" alt="4  Hands free cooking mode" src="https://github.com/user-attachments/assets/5cd17f5a-bb4c-410e-8e61-15d6deb0cb2f" />
+
+*Figure 13: Hands-Free Cooking showing the current instruction, progress indicator, playback speed, and cooking controls.*
+
+#### How to Use Hands-Free Cooking
+
+1. Open the recipe to be prepared.
+2. Select **Start Cooking**.
+3. Read or listen to the current instruction.
+4. Use **Next** to move forward or **Back** to return to the previous step.
+5. Select **Pause** to pause spoken instructions or **Replay** to hear the instruction again.
+6. Select the playback-speed control at the top right to adjust the reading speed.
+7. Select **Speak** to enable voice input and allow microphone access if prompted.
+8. When **Listening…** appears, use supported commands such as **next**, **back**, or **repeat**.
+9. On the final step, select **Finish** when cooking is complete.
+10. Use the close icon to leave the cooking screen.
+
+The step counter and progress bar help users keep track of their position in the recipe.
+
+### Cooking Timers
+
+Cooking timers help users track different parts of a meal while following a recipe. Multiple timers can run at the same time, and optional names make them easier to identify.
+
+Users can add timers from the cooking screen.
+
+<img width="215" height="468" alt="4 1 timer light" src="https://github.com/user-attachments/assets/6908552f-5b96-402e-86b0-7fe7f81329c4" />
+
+*Figure 13: Timer controls for entering an optional name, setting the duration, and managing active timers.*
+
+#### How to Add and Manage Timers
+
+1. Open a recipe in cooking mode.
+2. Select **Add a cooking timer** or the timer-plus icon.
+3. Enter an optional timer name, such as **Sauce**, **Rice**, or **Pasta**.
+4. Adjust the duration using the minus and plus controls.
+5. Select **Start timer**.
+6. Repeat these steps to add another timer if needed.
+7. Review the remaining time in the active timer display.
+8. Open the timer controls to pause or resume a timer.
+9. Select the cross beside an active timer to cancel it.
+
+Timers display their remaining time and associated recipe step. Named timers also display their chosen label.
+
+#### How to Return to Cooking from Home
+
+1. Leave the cooking screen and open **Home**.
+2. Review **Active cooking timers** to check the remaining time.
+3. Swipe horizontally through the timer row when several timers are active.
+4. Select **Continue cooking** to return to the current recipe and step.
+
+<img width="215" height="468" alt="4 3 timers on home page" src="https://github.com/user-attachments/assets/daa017ba-5d1c-49cd-9d62-6a497ec7c18f" />
+
+*Figure 13d: Dashboard showing Continue cooking and active timers while a cooking session is in progress.*
+
+### Reporting a Recipe
+
+Users can report a community recipe if they believe it contains inappropriate, misleading, copied, or unsafe content. A moderator can review the report.
+
+The report option appears within the details of eligible community recipes opened from areas such as Discover or the Global Vault. It is not shown on the outer recipe cards or for private-vault recipes.
+
+<img width="215" height="468" alt="9  report a recipe" src="https://github.com/user-attachments/assets/938a427c-c333-4042-bfea-e17b4a8a8f1e" />
+
+*Figure 13: Report Recipe dialog showing the available reasons and Submit report button.*
+
+#### How to Report a Recipe
+
+1. Open an eligible community recipe.
+2. Select the flag icon near the top of the Recipe Details page.
+3. Check that the dialog shows the intended recipe.
+4. Select the reason that best describes the problem.
+5. Select **Submit report**.
+6. Wait for the confirmation message.
+7. To leave without submitting, select the close icon.
+
+The **Submit report** button becomes available after a reason is selected. Reporting a recipe sends it for review; it does not immediately remove the recipe.
 
 ### Shopping Lists
 
@@ -354,7 +560,7 @@ Mealchemy can create a shopping list from a recipe. This allows users to move fr
 
 Users can generate a shopping list from the **Recipe Details** page.
 
-<img width="216" height="468" alt="Auto Shopping List from Rec" src="https://github.com/user-attachments/assets/f154d8f6-f1ac-4ab5-9111-08b634fcd286" />
+<img width="215" height="468" alt="View recent photos 10" src="https://github.com/user-attachments/assets/f6312f4d-0d98-4459-a716-494b4a92e1bc" />
 
 *Figure 16: Recipe Details page confirming that a shopping list was created for a recipe.*
 

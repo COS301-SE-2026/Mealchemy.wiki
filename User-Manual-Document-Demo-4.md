@@ -167,7 +167,7 @@ These choices are used to improve recipe matching and personalise recommendation
 
 Users can access the Preference Profile by selecting the account/profile icon from the Home screen.
 
-<img width="215" height="468" alt="PHOTO-2026-09-03-21-40-59" src="https://github.com/user-attachments/assets/1625caae-7c03-4ae1-ae76-1a9a07b59bcc" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-41-13" src="https://github.com/user-attachments/assets/6f3a6205-f549-40a3-b29e-f9849c56aa4f" />
+<img width="215" height="468" alt="PHOTO-2026-09-03-21-40-59" src="https://github.com/user-attachments/assets/1625caae-7c03-4ae1-ae76-1a9a07b59bcc" /> <img width="215" height="468" alt="View recent photos" src="https://github.com/user-attachments/assets/7c352378-4645-4d84-a6d6-476907547a43" />
 
 *Figure 9: Preference Profile screen showing dietary directives and allergy options.*
 

@@ -42,7 +42,7 @@ When the user opens the Mealchemy app, they are taken to the welcome and login s
 
 To sign in, the user enters their email address and password, then selects the 'Log In' button. After successfully logging in, the user is redirected to the main app area.
 
-<img width="209" height="458" alt="Login details" src="https://github.com/user-attachments/assets/4f377a69-9e6f-4a41-a661-175c514f2784" />
+<img width="215" height="468" alt="PHOTO-2026-09-29-17-25-13" src="https://github.com/user-attachments/assets/0d88733e-ff74-4e70-a4d2-b3e5f3040c27" />
 
 *Figure 2: Login form where users enter their email address and password.*
 

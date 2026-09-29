@@ -445,9 +445,57 @@ Please scroll down.
 
 ---
 
-## 1: 
-**TUCBW**  
-**TUCEW** 
+## 1: Create a Meal Plan
+**TUCBW** the logged-in user selects the option to create a new meal plan and provides its details.  
+**TUCEW** the meal plan is created and available in their private vault.
+
+## 2: Add a Recipe to the Meal Plan
+**TUCBW** the logged-in user selects a recipe, a date and a timeslot (breakfast, lunch, dinner or other) to add it to their meal plan.  
+**TUCEW** the recipe is added as a planned entry in the chosen timeslot. If the time falls outside the timeslot's allowed range, the entry is rejected and the user is told why.
+
+## 3: View a Planned Recipe
+**TUCBW** the logged-in user selects a planned entry in their meal plan.  
+**TUCEW** the user can see the planned recipe's details along with its date and timeslot.
+
+## 4: Edit a Planned Entry
+**TUCBW** the logged-in user selects a planned entry and changes its details, such as the date, time or timeslot.  
+**TUCEW** the entry is updated with the new details, provided they pass timeslot validation. Otherwise the change is rejected and the entry stays as it was.
+
+## 5: Remove a Planned Recipe
+**TUCBW** the logged-in user selects a planned entry and chooses to remove it.  
+**TUCEW** the entry is removed from the meal plan.
+
+## 6: View Planned Recipes Between Dates
+**TUCBW** the logged-in user specifies a start date and an end date for their meal plan.  
+**TUCEW** the user can see all planned recipes that fall between the two dates.
+
+## 7: Get a Recipe Recommended From Pantry and Preferences
+**TUCBW** the logged-in user requests a recipe recommendation.  
+**TUCEW** the user is shown a recipe recommended based on their pantry and preferences. If earlier planned recipes have not been cooked yet, the pantry projection accounts for their ingredients when weighing the pantry match.
+
+## 8: Create a Shopping List From One Recipe
+**TUCBW** the logged-in user selects a recipe and chooses to create a shopping list from it.  
+**TUCEW** a shopping list is created containing the ingredients of that recipe.
+
+## 9: Create a Shopping List From a Date Range
+**TUCBW** the logged-in user specifies a start date and an end date and chooses to create a shopping list.  
+**TUCEW** a shopping list is created containing the ingredients of all recipes planned between the two dates.
+
+## 10: Smart Add to Shopping List
+**TUCBW** the logged-in user chooses smart add when creating a shopping list.  
+**TUCEW** a fresh shopping list is created containing only the ingredients the user does not already own. Smart add cannot add to an existing list.
+
+## 11: Overwrite an Existing Planned Entry
+**TUCBW** the logged-in user adds a recipe to a slot that already holds a planned entry, and the system asks for confirmation.  
+**TUCEW** if the user confirms, the existing entry is replaced by the new recipe. If the user declines, the existing entry is kept.
+
+## 12: Manage a Meal Plan in a Shared Vault
+**TUCBW** the logged-in user with the required permissions creates a meal plan in, or adds a recipe to a meal plan in, a shared vault.  
+**TUCEW** the meal plan or entry is saved in the shared vault and visible to its members. Without the right permissions the action is rejected.
+
+## 13: Restrict Planning to Accessible Recipes
+**TUCBW** the logged-in user attempts to add a recipe to a meal plan.  
+**TUCEW** the recipe is only added if the user has access to it. Otherwise it is rejected and the user is informed.
 
 ---
  

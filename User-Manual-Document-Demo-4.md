@@ -42,7 +42,7 @@ When the user opens the Mealchemy app, they are taken to the welcome and login s
 
 To sign in, the user enters their email address and password, then selects the 'Log In' button. After successfully logging in, the user is redirected to the main app area.
 
-<img width="215" height="468" alt="PHOTO-2026-09-29-17-25-13" src="https://github.com/user-attachments/assets/0d88733e-ff74-4e70-a4d2-b3e5f3040c27" />
+
 
 *Figure 2: Login form where users enter their email address and password.*
 
@@ -50,7 +50,7 @@ To sign in, the user enters their email address and password, then selects the '
 
 New users can create an account by selecting the 'Create Account' button. They will be asked to input their personal details before accessing the app.
 
-<img width="211" height="465" alt="Create Account with details" src="https://github.com/user-attachments/assets/52cda6b9-4b5e-4cee-a159-0539f28236cc" />
+<img width="215" height="468" alt="PHOTO-2026-09-29-17-25-13" src="https://github.com/user-attachments/assets/0d88733e-ff74-4e70-a4d2-b3e5f3040c27" />
 
 *Figure 3: Create Account screen for creating a new Mealchemy account.*
 

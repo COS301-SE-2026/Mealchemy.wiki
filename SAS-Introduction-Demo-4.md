@@ -7,7 +7,7 @@ It provides a high level system overview by outlining the core components of the
 
 The Software Architecture Specification is broken down into the following sections:
 
-- **Architectural Requirements** define the high-level technical and structural expectations of Mealchemy. covering architectural patterns, design patterns, architectural constraints, the architecture diagram and its mapping of quality requirements to architectural decisions. 
+- **Architectural Requirements** define the high-level technical and structural expectations of Mealchemy. Covering architectural patterns, design patterns, architectural constraints, the architecture diagram and its mapping of quality requirements to architectural decisions. 
 
 - **Technology Requirements** outline the technologies, frameworks, tools and platforms selected to bring Mealchemy to life.
 

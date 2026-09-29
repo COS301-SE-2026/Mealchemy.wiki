@@ -16,11 +16,15 @@ The scope of this project includes:
    - Dietary preference and allergy management
    - Personal, shared, and global recipe vaults
    - Pantry and ingredient inventory management
-   - Heuristic-based recipe recommendation
+   - Heuristic-based recipe recommendation, with user based algorithm personalisation 
    - Guided recipe discovery and interaction
    - Shopping list generation and management
    - Nutritional calculation and meal analysis
    - Interactive recipe editing and organisation
+   - Global vault moderation
+   - Collaborative shared vaults and live in app notifications
+   - Meal planning management 
+   - Hands-free cooking
 
 ---
 

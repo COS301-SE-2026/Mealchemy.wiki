@@ -229,7 +229,7 @@ Users can access Sizzles by selecting **Swipes** from the bottom navigation bar 
 
 <img width="215" height="468" alt="2  Sizzles" src="https://github.com/user-attachments/assets/0f83e80a-f967-4e93-b59d-459b97f44a49" />
 
-*Figure 10: Sizzles showing a cooking video with Save, Unmute, and Recipe controls.*
+*Figure 11: Sizzles showing a cooking video with Save, Unmute, and Recipe controls.*
 
 #### How to Use Sizzles
 
@@ -253,7 +253,7 @@ Users can access this page by selecting **Vault** from the bottom navigation bar
 
 <img width="215" height="468" alt="View recent photos 9" src="https://github.com/user-attachments/assets/2fe8c14a-2186-49bb-b2dd-3b750cf716a6" />
 
-*Figure 11: Vault screens showing private and shared vault views.*
+*Figure 12: Vault screens showing private and shared vault views.*
 
 #### How to Use the Vault
 
@@ -279,7 +279,7 @@ Users can access recipe creation through the plus button in the Vault and the av
 
 <img width="215" height="468" alt="3  Create a recipe" src="https://github.com/user-attachments/assets/2adc5996-82e4-4511-a2bb-934ffdea9f7c" />
 
-*Figure 11: Create Recipe page showing the title, description, cuisine, and recipe-photo fields.*
+*Figure 13: Create Recipe page showing the title, description, cuisine, and recipe-photo fields.*
 
 #### How to Create a Recipe
 
@@ -306,7 +306,7 @@ Users can access shared vaults by selecting **Vault** from the bottom navigation
 
 <img width="215" height="468" alt="6  creating shared vault" src="https://github.com/user-attachments/assets/42232c37-3f02-40e1-a39a-7592e15de608" /> <img width="215" height="468" alt="7  shared vault creation" src="https://github.com/user-attachments/assets/7d9c82eb-734f-462a-bdd8-e8da02313d02" />
 
-*Figure 12: Creating a shared vault and viewing the newly created vault with its Members and folder controls.*
+*Figure 14: Creating a shared vault and viewing the newly created vault with its Members and folder controls.*
 
 #### How to Create a Shared Vault
 
@@ -355,7 +355,7 @@ Users can access this page by selecting **Incoming invitations** in the Shared V
 
 <img width="215" height="468" alt="5  pending invites" src="https://github.com/user-attachments/assets/df9936e1-00e9-4fe5-b59f-1b15578a4271" />
 
-*Figure 12: Incoming Invitations page showing the empty state when there are no pending invitations.*
+*Figure 15: Incoming Invitations page showing the empty state when there are no pending invitations.*
 
 #### How to Respond to a Shared Vault Invitation
 
@@ -376,7 +376,7 @@ Users can access Notifications through the bell icon on the Home or Vault page.
 
 <img width="215" height="468" alt="8  activity feed" src="https://github.com/user-attachments/assets/4be9539a-82c9-4ede-a658-f60bc8d0a712" />
 
-*Figure 12b: Notifications inbox showing the empty state before shared-vault activity is available.*
+*Figure 16: Notifications inbox showing the empty state before shared-vault activity is available.*
 
 #### How to Use Notifications
 
@@ -399,7 +399,7 @@ Users can access this page by selecting a recipe from the Discover page, Vault, 
 
 <img width="216" height="468" alt="Rec1" src="https://github.com/user-attachments/assets/5e71f1bd-a949-48c9-a546-681db15e680d" /> <img width="216" height="468" alt="PHOTO-2026-09-03-21-38-29" src="https://github.com/user-attachments/assets/effc4cf7-574c-444e-a284-16caef05c717" />
 
-*Figure 13: Recipe Details page showing recipe information.*
+*Figure 17: Recipe Details page showing recipe information.*
 
 #### How to Use Recipe Details
 
@@ -436,7 +436,7 @@ Users can access this mode by opening a recipe and selecting **Start Cooking**.
 
 <img width="215" height="468" alt="4  Hands free cooking mode" src="https://github.com/user-attachments/assets/5cd17f5a-bb4c-410e-8e61-15d6deb0cb2f" />
 
-*Figure 13: Hands-Free Cooking showing the current instruction, progress indicator, playback speed, and cooking controls.*
+*Figure 18: Hands-Free Cooking showing the current instruction, progress indicator, playback speed, and cooking controls.*
 
 #### How to Use Hands-Free Cooking
 
@@ -461,7 +461,7 @@ Users can add timers from the cooking screen.
 
 <img width="215" height="468" alt="4 1 timer light" src="https://github.com/user-attachments/assets/6908552f-5b96-402e-86b0-7fe7f81329c4" />
 
-*Figure 13: Timer controls for entering an optional name, setting the duration, and managing active timers.*
+*Figure 19: Timer controls for entering an optional name, setting the duration, and managing active timers.*
 
 #### How to Add and Manage Timers
 
@@ -486,7 +486,7 @@ Timers display their remaining time and associated recipe step. Named timers als
 
 <img width="215" height="468" alt="4 3 timers on home page" src="https://github.com/user-attachments/assets/daa017ba-5d1c-49cd-9d62-6a497ec7c18f" />
 
-*Figure 13d: Dashboard showing Continue cooking and active timers while a cooking session is in progress.*
+*Figure 20: Dashboard showing Continue cooking and active timers while a cooking session is in progress.*
 
 ### Reporting a Recipe
 
@@ -496,7 +496,7 @@ The report option appears within the details of eligible community recipes opene
 
 <img width="215" height="468" alt="9  report a recipe" src="https://github.com/user-attachments/assets/938a427c-c333-4042-bfea-e17b4a8a8f1e" />
 
-*Figure 13: Report Recipe dialog showing the available reasons and Submit report button.*
+*Figure 21: Report Recipe dialog showing the available reasons and Submit report button.*
 
 #### How to Report a Recipe
 
@@ -518,7 +518,7 @@ Users can access this page by selecting the shopping cart icon or by opening sho
 
 <img width="216" height="468" alt="Shopping List" src="https://github.com/user-attachments/assets/6ae8da3d-9e8b-4e96-a5d4-34dcfe5487dc" />
 
-*Figure 14: Shopping Lists page showing one or more shopping lists.*
+*Figure 22: Shopping Lists page showing one or more shopping lists.*
 
 #### How to Use Shopping Lists
 
@@ -539,7 +539,7 @@ Users can access this page by selecting a shopping list from the **Shopping List
 
 <img width="216" height="468" alt="ShoppingList3" src="https://github.com/user-attachments/assets/b14ebb50-de44-4d3d-91f8-cc9babaadf3a" />
 
-*Figure 15: Shopping List detail page showing item selection and pantry update.*
+*Figure 23: Shopping List detail page showing item selection and pantry update.*
 
 #### How to Use Shopping List Items
 
@@ -562,7 +562,7 @@ Users can generate a shopping list from the **Recipe Details** page.
 
 <img width="215" height="468" alt="View recent photos 10" src="https://github.com/user-attachments/assets/f6312f4d-0d98-4459-a716-494b4a92e1bc" />
 
-*Figure 16: Recipe Details page confirming that a shopping list was created for a recipe.*
+*Figure 24: Recipe Details page confirming that a shopping list was created for a recipe.*
 
 #### How to Create a Shopping List from a Recipe
 
@@ -586,7 +586,7 @@ Users can access this page from the app’s help or support area.
 
 <img width="216" height="468" alt="Help3" src="https://github.com/user-attachments/assets/36b8cf79-be30-4b8b-ae0b-59acf38a7a97" /> <img width="216" height="468" alt="Help4" src="https://github.com/user-attachments/assets/d4a9a703-4074-4230-91d5-ccdf40b068fe" />
 
-*Figure 17: Help & Support screens showing support options and navigation guides.*
+*Figure 25: Help & Support screens showing support options and navigation guides.*
 
 #### How to Use Help & Support
 
@@ -619,7 +619,7 @@ Actions that change server data are unavailable offline. This prevents unsynchro
 
 <img width="215" height="462" alt="PHOTO-2026-09-03-21-44-03" src="https://github.com/user-attachments/assets/011f91a3-bea8-4efe-a45d-a73d61ae8336" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-44-37" src="https://github.com/user-attachments/assets/2f209ef0-9f7e-4651-bf9a-25c9f7ed5ede" />
 
-*Figure 18: Offline mode showing the global banner, cached browsing, cache freshness, and protected mutation routes.*
+*Figure 26: Offline mode showing the global banner, cached browsing, cache freshness, and protected mutation routes.*
 
 #### How to Use Mealchemy Offline
 

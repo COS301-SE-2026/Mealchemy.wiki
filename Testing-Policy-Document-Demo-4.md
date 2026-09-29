@@ -54,6 +54,7 @@ The scope of testing includes:
 * Frontend models, repositories, providers, screens, and important user interactions.
 * Backend controllers, services, repositories, DTOs, security behaviour, and error handling.
 * API communication between the Flutter frontend and Spring Boot backend.
+* Recommendation engine hard filtering (allergens, dislikes, equipment), scoring, and API contract communication.
 * End-to-end workflows running against the real backend, PostgreSQL database, and Android emulator.
 * Database-related behaviour, including repository queries and Flyway migrations.
 * Authentication and protected routes where user-specific data is involved.
@@ -77,6 +78,28 @@ In the backend, unit tests are used to test service-layer business logic with mo
 Integration testing verifies that multiple parts of the system work together correctly. In Mealchemy, this includes backend tests that load the Spring context, apply database migrations, use the real PostgreSQL database, and test controller behaviour through MockMvc.
 
 Integration testing is especially important for features that involve API endpoints, authentication, database queries, or multiple backend layers. These tests help confirm that the controller, service, repository, DTOs, database schema, and security configuration work together as expected.
+
+### Recommendation Engine Testing
+
+The Python recommendation engine must be tested in isolation to ensure that recipe suggestions are safe, deterministic, and accurate. Tests are executed using `pytest` and `pytest-cov`.
+
+Recommendation engine tests must verify:
+* **Allergen and Equipment Safety (Critical):** Recipes containing ingredients listed in a user's critical allergies or requiring unavailable kitchen equipment must be completely excluded from results.
+* **Filter Exclusions:** Recipes containing user aversions or active suppression-period flags (recently skipped/disliked) must be filtered out.
+* **Deterministic Scoring:** Pantry matches, nutritional goals, and cuisine preferences must produce repeatable signal scores using fixed test fixtures.
+* **Dynamic Feedback Updates:** Swipe interactions (likes, skips) must correctly trigger internal weight adjustments.
+* **API Contract:** Data exchanged between the Spring Boot backend and the engine must strictly follow the defined request/response DTO schemas.
+* **Boundary States:** Clean handling of empty pantries, zero matches, and all-recipe exclusion scenarios without throwing unhandled exceptions.
+
+### Feature-Specific and Security Testing
+
+To ensure safety and integrity across collaborative and protected features, specific testing patterns must be enforced:
+
+* **Roles and Permissions Matrix:** Tests must verify that `Viewer` roles cannot edit/delete shared recipes, only `Owner` roles can manage members or send invitations, and private vaults remain strictly isolated from other users.
+* **Edit Locking:** Verify that concurrent edit attempts trigger an editing lock ("Editing unavailable"), and verify that locks release upon saving, navigation away, or timeout expiration.
+* **Authentication and Rate-Limiting:** Verify failed-login lockout count, token expiration (401 response), access restrictions on protected routes (403 response), and confirm that sensitive fields (e.g. password hashes) are never returned in responses.
+* **Hands-Free Cooking & Timers:** Use mocked speech-to-text/text-to-speech services, verify microphone permission denial states, and simulate background cooking timers using fake time providers.
+* **Meal Plan & Shopping List Integration:** Verify scheduling persistence, transfer of purchased list items to the pantry, and shopping list auto-generation from planned meals.
 
 ### End-to-End Testing
 
@@ -168,6 +191,13 @@ For the Spring Boot backend, the main tools are:
 * Spring Security Test for testing secured endpoints and authenticated controller behaviour.
 * Maven commands such as _./mvnw test_, _./mvnw verify_, and _./mvnw checkstyle:check_.
 
+For the Python Recommendation Engine:
+
+* ruff for static linting and formatting.
+* mypy --strict for strict type checking.
+* pytest and pytest-cov for unit, scoring, and coverage testing.
+* Secret detection via gitleaks in CI pipelines to prevent leaked tokens or credentials.
+
 For the local development and integration environment, the team uses:
 
 * Docker Compose to run the backend, PostgreSQL database, and supporting services such as the engine.
@@ -222,6 +252,8 @@ For backend integration tests, test data can be inserted into the local PostgreS
 For manual integration testing, developers may use local test accounts and local database records. This data should not be treated as permanent or shared project data. If data needs to exist for all developers or deployed environments, it should be added through a migration or agreed setup process rather than manually inserted into one developer’s local database.
 
 Sensitive information, such as database passwords, JWT secrets, and personal credentials, must not be committed to Git. Any required test configuration should be stored in ignored local files or documented through example files.
+
+Database tests must account for Flyway baseline seed data (such as the default global vault, sample recipes, and the seeded admin/moderator account). Integration tests should either run against known seed IDs or isolate their own test entities using generated UUIDs to avoid collision. Flyway migrations must be tested from a clean database state, using `docker compose down -v` locally to reset persistent volumes.
 
 ## Test Execution Procedure
 
@@ -429,6 +461,14 @@ To run backend unit tests only:
 To run backend integration tests only:
 
 * _./mvnw test -Dtest="*IntegrationTest" -DfailIfNoTests=true_
+
+### Engine Commands
+
+* cd engine
+* pip install -r requirements.txt
+* ruff check src/ tests/
+* mypy src/ --strict
+* pytest tests/ -v --cov=src --cov-fail-under=80
 
 ### Docker Commands
 

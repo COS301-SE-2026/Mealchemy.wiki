@@ -301,6 +301,49 @@
 
 ### R19: Meal Planning
 
-- **R19.1** 
+- **R19.1** Meal Plan Management
+   - R19.1.1 The system shall allow users to create and manage meal plans.
+      - R19.1.1.1 Users shall be able to create a meal plan.
+      - R19.1.1.2 Users shall be able to view a planned recipe, including its details.
+      - R19.1.1.3 Users shall be able to edit a planned entry.
+      - R19.1.1.4 Users shall be able to remove a planned recipe from a meal plan.
+      - R19.1.1.5 Users shall be able to view all planned recipes between a specified start and end date.
+   - R19.1.2 The system shall support meal planning in shared vaults.
+      - R19.1.2.1 Users shall be able to create a meal plan in a shared vault, provided they have the required permissions.
+      - R19.1.2.2 Users shall be able to add recipes to a meal plan in a shared vault, provided they have the required permissions.
+      - R19.1.2.3 The system shall prevent users without the required permissions from creating or modifying a shared vault meal plan.
+
+- **R19.2** Manual Addition
+   - R19.2.1 The system shall allow users to manually add a recipe to a meal plan.
+      - R19.2.1.1 Users shall be able to select a recipe to add to a meal plan.
+      - R19.2.1.2 The system shall only allow recipes the user has access to be added to a meal plan.
+      - R19.2.1.3 Users shall be able to allocate a recipe to a timeslot of Breakfast, Lunch, Dinner, or Other.
+      - R19.2.1.4 The system shall validate the time entered against the range of the selected timeslot.
+      - R19.2.1.5 The system shall reject any time that falls outside the range of the selected timeslot.
+   - R19.2.2 The system shall protect existing planned entries from accidental replacement.
+      - R19.2.2.1 The system shall prompt the user to confirm when adding a recipe would overwrite an existing planned entry.
+      - R19.2.2.2 The system shall overwrite the existing entry only if the user confirms.
+      - R19.2.2.3 The system shall leave the existing entry unchanged if the user declines.
+
+- **R19.3** Recommendation Addition
+   - R19.3.1 The system shall recommend recipes for a meal plan based on the user's pantry and saved preferences.
+      - R19.3.1.1 The system shall use the user's current pantry contents to determine how well a recipe matches.
+      - R19.3.1.2 The system shall use the user's saved preferences when selecting recommendations.
+      - R19.3.1.3 The system shall use pantry projection to weigh the pantry match when earlier planned recipes have not yet been cooked.
+      - R19.3.1.4 The system shall only recommend recipes the user has access to.
+   - R19.3.2 The system shall allow users to add a recommended recipe to their meal plan.
+      - R19.3.2.1 Users shall be able to add a recommended recipe to a timeslot in their meal plan.
+      - R19.3.2.2 The system shall apply the same timeslot validation and overwrite confirmation to recommended recipes as to manually added recipes.
+
+- **R19.4** Shopping List
+   - R19.4.1 The system shall allow users to create a shopping list from a single recipe.
+      - R19.4.1.1 Users shall be able to select a recipe and generate a shopping list containing all of its ingredients.
+   - R19.4.2 The system shall allow users to create a shopping list from a date range.
+      - R19.4.2.1 Users shall be able to specify a start and end date.
+      - R19.4.2.2 The system shall generate a shopping list containing all ingredients from recipes planned between those dates.
+   - R19.4.3 The system shall provide a smart-add option for shopping lists.
+      - R19.4.3.1 Smart add shall include only ingredients the user does not already own.
+      - R19.4.3.2 Smart add shall only create a fresh shopping list.
+      - R19.4.3.3 Smart add shall not add items to an existing shopping list.
 
 ---

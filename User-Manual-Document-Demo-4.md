@@ -585,7 +585,7 @@ Users can access the Meal Planner from their dashboard or the plan options menu.
 
 <img width="215" height="468" alt="mealplan 1" src="https://github.com/user-attachments/assets/1467fc7a-0ffc-464d-b509-87d852c6d255" /> <img width="215" height="468" alt="mealplan 2" src="https://github.com/user-attachments/assets/b836c988-d380-4c72-8dcc-df46ab6da547" />
 
-<img width="215" height="468" alt="mealplan 3" src="https://github.com/user-attachments/assets/7548042f-9d39-4130-88ba-72511d222629" /> <img width="215" height="468 alt="mealplan 4" src="https://github.com/user-attachments/assets/8584e82f-e829-4f5c-9faf-cf48520c8525" />
+<img width="215" height="468" alt="mealplan 3" src="https://github.com/user-attachments/assets/7548042f-9d39-4130-88ba-72511d222629" /> <img width="748" height="748" alt="mealplan 4" src="https://github.com/user-attachments/assets/e44e4d10-f7d9-482c-a0e0-585503a8b461" />
 
 <img width="215" height="468" alt="mealplan 5" src="https://github.com/user-attachments/assets/bb9fa418-8fa6-41af-a74f-48f7f3b22901" />
 

@@ -67,15 +67,13 @@ A privileged user responsible for moderating the community repository. Moderator
 
 3.3. As a home cook with dietary requirements, I want the app to use my saved preference profile details when recommending recipes, so that every suggestion is suitable for me to eat without having to re-enter my restrictions each time.
 
-3.4. As a home cook in a hurry, I want to filter recommendations by cooking time, so that I receive suggestions I can realistically prepare within my available time.
+3.4. As a health-conscious home cook, I want the app to use my saved nutritional goals (for example, Low Carb or High Protein) when recommending recipes, so that every suggestion aligns with my goals.
 
-3.5. As a health-conscious home cook, I want the app to use my saved nutritional goals (for example, Low Carb or High Protein) when recommending recipes, so that every suggestion aligns with my goals.
+3.5. As a home cook, I want to specify how many people I am cooking for, so that ingredient quantities and nutritional info are scaled to the right portion size automatically.
 
-3.6. As a home cook, I want to specify how many people I am cooking for, so that ingredient quantities and nutritional info are scaled to the right portion size automatically.
+3.6. As a home cook, I want to watch short cooking videos (Sizzles) and swipe vertically between them, so that I can be inspired and decide what to cook without manually searching for ideas.  
 
-3.7. As a home cook, I want to watch short cooking videos (Sizzles) and swipe vertically between them, so that I can be inspired and decide what to cook without manually searching for ideas.  
-
-3.8. As a home cook, I want to open the full recipe or save it directly from a Sizzles video, and mute or unmute the sound, so that I can act on a video I like.
+3.7. As a home cook, I want to open the full recipe or save it directly from a Sizzles video, and mute or unmute the sound, so that I can act on a video I like.
 
 ---
 
@@ -95,7 +93,7 @@ A privileged user responsible for moderating the community repository. Moderator
 
 4.7. As a home cook, I want to filter Guided Discovery by categories such as All, Quick Meals, High Protein and Vegetarian, so that I only see relevant recipes.
 
-4.8. As a home cook, I want to undo my last swipe if I change my mind, so that I do not miss a recipe because of an accidental or hasty gesture.
+4.8. As a home cook, I want to unlike a recipe if I change my mind, so that I do not have to sort through recipes I no longer like to find a newly added one.
 
 4.9. As a returning home cook, I want the discovery feed to surface recipes that better match my taste over time based on my swipe history, so that the app becomes more useful the more I use it.
 

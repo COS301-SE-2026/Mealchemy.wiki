@@ -34,7 +34,7 @@ This section explains how to open Mealchemy and begin using the app.
 
 When the user opens the Mealchemy app, they are taken to the welcome and login screen. From here, they can either log in with an existing account or create a new account.
 
-<img width="211" height="462" alt="Welcome and Login" src="https://github.com/user-attachments/assets/ecb7bd39-eae5-4c07-a184-1a4be320588b" />
+
 
 *Figure 1: Mealchemy welcome and login screen.*
 

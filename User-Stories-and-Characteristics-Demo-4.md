@@ -243,6 +243,31 @@ A privileged user responsible for moderating the community repository. Moderator
 
 ## 15. Meal Planning (Wow)
 
+15.1. As a home cook, I want to create a meal plan, so that I can organise what I intend to cook over a period of time.
+
+15.2. As a home cook, I want to add a recipe to my meal plan and allocate it to a timeslot (Breakfast, Lunch, Dinner, or Other), so that I know what I am cooking and when. Each timeslot should validate the time entered and reject any time that falls outside its range.
+
+15.3. As a home cook, I want to view a recipe I have planned, so that I can check its details before I cook it.
+
+15.4. As a home cook, I want to edit a planned entry, so that I can adjust my plan when my circumstances change.
+
+15.5. As a home cook, I want to remove a planned recipe from my meal plan, so that my plan only contains meals I still intend to cook.
+
+15.6. As a home cook, I want to view all planned recipes between a specified start and end date, so that I can see what I have lined up for a particular period.
+
+15.7. As a home cook, I want the app to recommend a recipe based on my pantry and saved preferences, so that I can decide what to cook without manually searching for ideas. Where earlier planned recipes have not yet been cooked, the app should use pantry projection to weigh the pantry match, so that the recommendation reflects what I will realistically have on hand.
+
+15.8. As a home cook, I want to create a shopping list from a single recipe, so that I can buy everything I need for that meal.
+
+15.9. As a home cook, I want to create a shopping list containing all the ingredients from recipes planned between a start and end date, so that I can do one shop for the whole period.
+
+15.10. As a home cook, I want a smart-add option on my shopping list that includes only the ingredients I do not already own, so that I do not buy things I already have. Smart add can only create a fresh list and cannot add to an existing one.
+
+15.11. As a home cook, I want to be asked to confirm before overwriting an existing planned recipe entry, so that I do not accidentally replace a meal I meant to keep.
+
+15.12. As a home cook who shares a vault, I want to create and add to a meal plan in a shared vault, provided I have the right permissions, so that the people I cook with can plan meals together.
+
+15.13. As a home cook, I want only recipes I have access to be addable to my meal plan, so that I never plan a meal I cannot actually view or cook.
 
 ---
 

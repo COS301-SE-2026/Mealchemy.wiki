@@ -21,6 +21,7 @@ This manual covers how to:
 * view notifications and shared-vault activity
 * follow recipes using Hands-Free Cooking and cooking timers
 * report community recipes for moderation
+* schedule and organise recipes using the Meal Planner
 * manage shopping lists
 * browse previously saved content while offline
 * access in-product help and support
@@ -576,6 +577,39 @@ Users can generate a shopping list from the **Recipe Details** page.
 
 This feature helps users quickly turn a recipe into a shopping list and reduces the need for manual list creation.
 
+### Meal Planner
+
+The Meal Planner allows users to plan meals for specific dates and meal slots (Breakfast, Lunch, Dinner, or Other). Users can choose from meal suggestions, search their Vault, specify scheduled times, add custom notes, and generate a shopping list directly from planned meals.
+
+Users can access the Meal Planner from their dashboard or the plan options menu.
+
+<img width="215" height="468" alt="mealplan 1" src="https://github.com/user-attachments/assets/1467fc7a-0ffc-464d-b509-87d852c6d255" /> <img width="215" height="468" alt="mealplan 2" src="https://github.com/user-attachments/assets/b836c988-d380-4c72-8dcc-df46ab6da547" />
+
+<img width="215" height="468" alt="mealplan 3" src="https://github.com/user-attachments/assets/7548042f-9d39-4130-88ba-72511d222629" /> <img width="215" height="468 alt="mealplan 4" src="https://github.com/user-attachments/assets/8584e82f-e829-4f5c-9faf-cf48520c8525" />
+
+<img width="215" height="468" alt="mealplan 5" src="https://github.com/user-attachments/assets/bb9fa418-8fa6-41af-a74f-48f7f3b22901" />
+
+*Figure 25: Meal Planner showing the date picker, day schedule, recipe selection from Vault, and meal slot configuration.*
+
+#### How to Use the Meal Planner
+
+1. Open the **Meal Plan** screen.
+2. Select the calendar date or use the arrow controls to switch between days.
+3. Select **+ Add** on the desired meal slot (**Breakfast**, **Lunch**, or **Dinner**), or open the three-dot menu and select **Add meal**.
+4. Choose a recipe from the **Suggested** section or pick one from **My Vault** using the folder dropdown and search bar.
+5. Select the meal slot under **When** (**Breakfast**, **Lunch**, **Dinner**, or **Other**).
+6. Set the scheduled meal time (e.g. `08:00`).
+7. Enter an optional **Display name** (defaults to the recipe name if left blank).
+8. Add an optional **Note** (such as *"Meal prepped"* or dietary reminders).
+9. Select **Add to Plan** to confirm and schedule the meal.
+
+#### How to Generate a Shopping List from a Meal Plan
+
+1. Open the **Meal Plan** page.
+2. Select the three-dot action menu in the top right corner.
+3. Select **Generate shopping list**.
+4. Review the generated list on the **Shopping Lists** page to verify needed ingredients.
+
 ### Help & Support
 
 The Help & Support page provides users with guidance on how to use Mealchemy. It includes support contact details, a problem reporting section, navigation guides for key app features, video tutorial access, and frequently asked questions.
@@ -586,7 +620,7 @@ Users can access this page from the app’s help or support area.
 
 <img width="216" height="468" alt="Help3" src="https://github.com/user-attachments/assets/36b8cf79-be30-4b8b-ae0b-59acf38a7a97" /> <img width="216" height="468" alt="Help4" src="https://github.com/user-attachments/assets/d4a9a703-4074-4230-91d5-ccdf40b068fe" />
 
-*Figure 25: Help & Support screens showing support options and navigation guides.*
+*Figure 26: Help & Support screens showing support options and navigation guides.*
 
 #### How to Use Help & Support
 
@@ -619,7 +653,7 @@ Actions that change server data are unavailable offline. This prevents unsynchro
 
 <img width="215" height="462" alt="PHOTO-2026-09-03-21-44-03" src="https://github.com/user-attachments/assets/011f91a3-bea8-4efe-a45d-a73d61ae8336" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-44-37" src="https://github.com/user-attachments/assets/2f209ef0-9f7e-4651-bf9a-25c9f7ed5ede" />
 
-*Figure 26: Offline mode showing the global banner, cached browsing, cache freshness, and protected mutation routes.*
+*Figure 27: Offline mode showing the global banner, cached browsing, cache freshness, and protected mutation routes.*
 
 #### How to Use Mealchemy Offline
 

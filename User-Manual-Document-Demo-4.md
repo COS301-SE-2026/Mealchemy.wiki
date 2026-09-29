@@ -643,9 +643,11 @@ The Help & Support page makes it easier for users to understand the app and find
 
 Mealchemy provides read-only access to previously saved data when the backend cannot be reached. An offline banner appears at the top of the screen to make it clear that the user is viewing cached information.
 
-While offline, users can browse previously saved recipes, Vaults, Discover content, Pantry items, and Shopping Lists. Cache-freshness information indicates when content was last saved.
+While offline, users can browse previously saved recipes, Vaults, Discover content, Pantry items, Shopping Lists, and Meal Plans. Cache-freshness information indicates when content was last saved. 
 
-Actions that change server data are unavailable offline. This prevents unsynchronised edits and protects the consistency of the user’s data.
+In the Meal Planner, saved days display cached meals alongside a "VIEW ONLY" badge. If a day has no scheduled meals, the app indicates that nothing was saved for that date. If an entire week was not cached prior to going offline, Mealchemy displays an advisory notice ("This week has not been saved for offline use.").
+
+Actions that change server data—such as creating, editing, or scheduling meals—are unavailable offline. Opening mutation screens (such as Add Meal) displays a notification that changes are unavailable until connectivity is restored.
 
 <img width="215" height="468" alt="PHOTO-2026-09-03-21-41-59" src="https://github.com/user-attachments/assets/47d130a9-1660-4ec8-9e1e-69cb1001c6a3" />
 
@@ -653,17 +655,23 @@ Actions that change server data are unavailable offline. This prevents unsynchro
 
 <img width="215" height="462" alt="PHOTO-2026-09-03-21-44-03" src="https://github.com/user-attachments/assets/011f91a3-bea8-4efe-a45d-a73d61ae8336" /> <img width="215" height="468" alt="PHOTO-2026-09-03-21-44-37" src="https://github.com/user-attachments/assets/2f209ef0-9f7e-4651-bf9a-25c9f7ed5ede" />
 
+<img width="215" height="468" alt="offline 1" src="https://github.com/user-attachments/assets/9643c51e-7e5b-47a4-8024-2aeb1728f9f2" /> <img width="215" height="468" alt="offline 2" src="https://github.com/user-attachments/assets/bcf84d7b-4621-4e0c-ae1a-135bb38ebf27" />
+
+<img width="215" height="468" alt="offline 3" src="https://github.com/user-attachments/assets/6f044242-f0af-4a58-b3d7-3309e4c0821e" /> <img width="215" height="468" alt="offline 4" src="https://github.com/user-attachments/assets/ddc4d36b-b8db-4bca-964d-bc8358291ef3" />
+
 *Figure 27: Offline mode showing the global banner, cached browsing, cache freshness, and protected mutation routes.*
 
 #### How to Use Mealchemy Offline
 
 1. Use Mealchemy while online so supported content can be saved to the device.
 2. If the backend becomes unreachable, look for the **Offline – showing saved data** banner.
-3. Continue browsing previously saved recipes, Vaults, Discover content, Pantry items, and Shopping Lists.
-4. Look for freshness information, such as **Saved 5m ago**, to understand when cached content was last updated.
-5. Use available search, category-filter, navigation, and recipe-viewing functionality.
-6. Return online before attempting to create, edit, delete, favourite, check, or update data.
-7. If a protected add or edit route is opened offline, Mealchemy displays a message explaining that changes are unavailable.
-8. After connectivity is restored, wait for the offline banner to disappear before continuing with changes.
+3. Continue browsing previously saved recipes, Vaults, Discover content, Pantry items, Shopping Lists, and Meal Plans.
+4. When viewing the **Meal Plan**, look for the **VIEW ONLY** badge to review scheduled meals and times.
+5. If viewing a date that was not previously loaded while online, note messages such as **Nothing planned yet** or **This week has not been saved for offline use.**
+6. Look for freshness information, such as **Saved 1m ago**, to understand when cached content was last updated.
+7. Use available search, category-filter, navigation, and recipe-viewing functionality.
+8. Return online before attempting to create, edit, delete, favourite, check, or update data.
+9. If a protected route is opened offline (such as **Add Meal**), Mealchemy displays **Changes are unavailable offline**.
+10. After connectivity is restored, wait for the offline banner to disappear before continuing with changes.
 
 Offline content is scoped to the signed-in user. Signing in as a different user switches to that user’s saved data.

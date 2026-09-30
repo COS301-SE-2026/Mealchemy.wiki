@@ -66,139 +66,105 @@ This approach keeps the frontend modular and improves separation between present
 
 Mealchemy uses selected object-oriented design patterns to improve modularity, maintainability, extensibility, and separation of concerns across the frontend, backend, and recommendation systems.
 
-The proposed participants and implementations described below are based on the current system design and domain model and may evolve as implementation progresses.
+The following design patterns have been implemented:
 
-
-## Strategy Pattern
-
-### Purpose
-
-The Strategy Pattern is used when multiple interchangable algorithms or processing approaches are required for the same operation.
-
-### Mealchemy Participants
-
-- **Context:** RecommendationEngine
-- **Strategy Interface:** RecommendationStrategy
-- **Concrete Strategies:**
-  - PantryCoverageBasedRecommendationStrategy
-  - CuisineAffinityBasedRecommendationStrategy
-  - NutritionalGoalBasedRecommendationStrategy
-  - FreshnessBasedRecommendationStrategy
-  - NoveltyRecommendationStrategy
-- **Supporting Domain Classes:**
-  - RecipeIngredient
-  - PantryIngredients
-  - IngredientCatalogue
-  - UserPreferences
-  - CuisineAffinities
-  - PreferenceWeights
-  - DiscoverySwipe
-
-### Use in Mealchemy
-
-Mealchemy generates recipe recommendations using several forms of user context, including dietary restrictions, pantry contents and ingredient freshness, flavour preferences (cuisine affinities), nutritional goals, and discovery history.
-
-The domain model includes classes such as PantryIngredients, RecipeIngredient, IngredientCatalogue, UserPreferences, CuisineAffinities, PreferenceWeights, DiscoverySwipe, all of which contribute to recommendation generation.
-
-Using the Strategy Pattern allows the recommendation engine to switch between or combine different recommendation algorithms without changing the rest of the system.
-
----
-
-## Prototype Pattern
-
-### Purpose
-
-Specifies the kind of object to create using a prototypical instance, and creates new objects by copying this prototype
-
-### Mealchemy Participants
-
-- **Prototype:** Recipe - implements the cloning directly. No separate cloning interface exists as Recipe is the only cloneable type in the domain model (Prototype and ConcretePrototype are collapsed into a single class here)
-- **Client:** RecipeService (Invokes the cloning of a recipe)
-
-### Use in Mealchemy
-
-The domain model shows Recipes which can be copied from a shared vault or the global vault (community repository) and saved to the user's private vault.
-
-Instead of manually reconstructing a copy field by field, the Prototype Pattern allows the existing recipe, including its ingredients and steps, to be cloned directly. The sourceId of the copy is set to reference the recipeId of the original recipe.
-
----
-
-## Facade Pattern
-
-### Purpose
-
-The Facade Pattern provides a unified interface to a set of interfaces in a subsystem. Facade defines a higher-level interface that makes the subsystem easier to use.
-
-### Mealchemy Participants
-
-- **Facade:** Access Layer API (Controllers)
-
-- **Subsystem classes:**
-  - AuthService
-  - PreferenceService
-  - IngredientService
-  - VaultService
-  - RecipeService
-  - PantryService
-  - ShoppingListService
-  - RecommendationEngine (Invoked through RecommendationService)
-
-### Use in Mealchemy
-
-The Facade (access layer) is the single entry point the frontend talks to, which hides the backend's service, repository and recommendation engine complexity from the frontend. The API knows which subsystem is responsible for the request and delegates the work to the the appropriate subsystem accordingly.  
-
-Using the Facade Pattern allows the frontend to be shielded from backend complexity, emphasising the separation of concerns. This improves maintainability, as frontend caller is not tightly coupled to the backend logic. The subsystems can change internally without affecting the client-facing contract.
-
----
 
 ## Adapter Pattern
-
+ 
 ### Purpose
-
-The Adapter Pattern is used to integrate external systems while isolating the rest of the application from external API structures or protocol differences.
-
-### Mealchemy Participants
-
-- **Target Interface:** Internal nutrition service interface
-- **Adapters:** NutritionDataAdapter
-
-- **Adaptees:** External nutrition service (e.g. USDA)
-
-### Use in Mealchemy
-
-Mealchemy integrates with external systems for nutritional information.
-
-Each external service may expose different request formats, authentication methods, or response structures. Adapter classes convert external responses into a consistent internal format used by Mealchemy services.
-
-This reduces coupling between the application and third-party systems and simplifies future API replacement or modification.
-
+ 
+The Adapter Pattern converts the interface of an external or platform-specific component into the interface the application expects. It isolates the rest of the application from external API structures, platform differences, and protocol differences, so the underlying component can be replaced or mocked without changing its users.
+ 
+Mealchemy uses the Adapter Pattern in three places.
+ 
+### Use 1: External Nutrition Data
+ 
+**Mealchemy Participants**
+ 
+- **Target interface:** `NutritionDataProvider` (`findExternalIngredient(name)`, `getExternalIngredientDetails(sourceId)`)
+- **Adapter:** `NutritionDataAdapter`
+- **Adaptee:** `UsdaApiClient`, with its raw response types `UsdaSearchResponse` and `UsdaFoodDetail`
+- **Client:** `IngredientCatalogueService`
+**Use in Mealchemy**
+ 
+Mealchemy uses USDA FoodData Central as an external source of ingredient and nutrition data. `UsdaApiClient` performs the HTTP calls and contains no business logic. `NutritionDataAdapter` translates USDA responses into Mealchemy's own `ExternalIngredientItemResponse`, mapping USDA nutrient codes to calories, protein, carbohydrates, fat, fibre and sodium, and recording USDA as the data source. Failures are converted into a `NutritionProviderException`.
+ 
+`IngredientCatalogueService` depends only on the `NutritionDataProvider` interface, so USDA field names never reach the rest of the application. This reduces coupling to the third-party system and allows the provider to be replaced or mocked in tests.
+ 
+### Use 2: Photo and Video
+ 
+**Mealchemy Participants**
+ 
+- **Target interface:** media interface
+- **Adapter:** media adapter class
+- **Adaptees:** the platform photo and video selection and capture services on Android and iOS, and the object storage service that receives uploaded files
+- **Client:** the recipe creation and editing features
+**Use in Mealchemy**
+ 
+Recipes can carry a photo and a video. The application depends on a single media interface instead of using device plugins or the storage service directly. The adapter converts platform-specific behaviour into Mealchemy's own request and result types: selecting or capturing a file, validating its type and size, obtaining a short-lived signed upload URL from the backend, uploading the file directly to object storage, and returning the stored URL.
+ 
+Platform differences and permission handling stay inside the adapter, and tests replace it with a fake that needs no device or storage service.
+ 
+### Use 3: Voice
+ 
+**Mealchemy Participants**
+ 
+- **Target interface:** voice interface (speak, pause, replay, stop, set speaking speed, start and stop listening, check availability)
+- **Adapter:** voice adapter class
+- **Adaptees:** the platform text-to-speech and speech-recognition services on Android and iOS
+- **Client:** the Hands-Free Cooking feature
+**Use in Mealchemy**
+ 
+Hands-Free Cooking reads recipe steps aloud, changes the speaking speed, and listens for commands such as "next", "back" and "repeat". The feature depends only on the voice interface. The adapter translates its calls into the correct Android or iOS calls, handles microphone permission, and reports whether speech recognition is available on the device.
+ 
+Platform differences therefore stay in one class, and tests replace it with a fake that needs no device or microphone.
+ 
 ---
-
-## Command Pattern
-
+ 
+## Decorator Pattern
+ 
 ### Purpose
-
-Encapsulate a request as an object, thereby letting you parameterise clients with different requests, queue or log requests, and support undoable operations.
-
+ 
+The Decorator Pattern attaches additional behaviour to an object dynamically while keeping the same interface, so the additional behaviour can be added without changing the object or the code that uses it.
+ 
 ### Mealchemy Participants
-
-- **Command Interface:** SwipeCommand 
-- **Concrete Commands:**
-  - LikeSwipeCommand
-  - PassSwipeCommand
-- **Invoker:** DiscoverySessionManager (holds a stack of recently executed commands)
-- **Receiver:** DiscoverySwipeService (performs the actual swipe recording/removal)
-
+ 
+- **Component interface:** the feature repository contract
+- **Concrete component:** the API repository, which calls the backend
+- **Decorator:** the cache-aware repository, which wraps the API repository and implements the same contract
+- **Collaborators:** Network Status (connectivity and reachability), the user-scoped Local Cache (Drift / SQLite), and the image cache
 
 ### Use in Mealchemy
-
-Each swipe action (like or pass) during the guided discovery session is wrapped in a Command object rather than being applied directly. 
-
-The DiscoverySessionManager pushes each executed command onto a stack as the user swipes. When the user taps undo, the manager pops the most recent command off the stack and calls its undo() method, reversing that action without needing to know if it was liked or passed.
-
-This keeps the undo logic isolated from the swipe-handling logic itself.
-
---- 
+ 
+Offline support is added to repositories without changing the screens, providers or API repositories that use them. The cache-aware repository is remote-first: it always tries the backend and falls back to the cache only when a request fails because the device is offline. Complete, successful responses are written to the cache transactionally, and a partly failed fetch never overwrites good cached data.
+ 
+Write operations always go to the backend and are never converted into local edits, and mutation requests are blocked centrally while offline. Cached data is read-only and scoped to the signed-in user.
+ 
+Because the decorator has the same interface as the component it wraps, dependency injection can supply either the plain API repository or the cache-aware one, and tests can use fakes for both.
+ 
+---
+ 
+## Mediator Pattern
+ 
+### Purpose
+ 
+The Mediator Pattern defines an object that encapsulates how a set of objects interact. Objects communicate through the mediator instead of referring to each other directly, which reduces coupling between them.
+ 
+### Mealchemy Participants
+ 
+- **Mediator:** `NotificationService`
+- **Colleagues (publishers):** `VaultInvitationService`, `VaultMemberService`, `VaultFolderService`, `VaultFolderRecipeService` and `RecipeEditLockService`
+- **Colleagues (delivery):** `NotificationRepository` (stored inbox and activity feed) and `SimpMessagingTemplate` (live push over STOMP WebSocket)
+- **Messages:** `NotificationEvent` (stored notifications) and `VaultLiveEvent` (live-only recipe lock events)
+### Use in Mealchemy
+ 
+Several services change the state of a shared vault: invitations, role changes, member removal, folder and recipe changes, and recipe edit locks. Each change must reach the affected users as a stored notification and as a live update for anyone who is connected.
+ 
+Instead of each service saving notifications and pushing messages itself, they call `NotificationService` (`publish` or `publishLiveEvent`). The mediator decides who receives the event, saves one `Notification` row per recipient, and pushes the result to each recipient's private queue (`/user/queue/notifications` and `/user/queue/vault-events`). Publishing services therefore have no dependency on the persistence or WebSocket infrastructure.
+ 
+The mediator publishes through Spring application events and delivers after the calling transaction commits, so users are never notified of a change that was rolled back. A failed push to one recipient is logged and does not affect other recipients or the stored notification. Recipe lock events are live-only and are not stored.
+ 
+---
 
 ## Architectural Constraints
 
@@ -239,87 +205,7 @@ This keeps the undo logic isolated from the swipe-handling logic itself.
 
 ## Architectural Diagram
 
-
-```mermaid
-
-
-flowchart TB
- subgraph PRES["Presentation Layer"]
-        UP["User Profile"]
-        RVa["Recipe Vaults"]
-        RV["Recipe View"]
-        PA["Pantry"]
-        SL["Shopping List"]
-        GD["Guided Discovery"]
-        SZ["Sizzles"]
-        HF["Hands-Free Cooking<br>and Timers"]
-        NT["Notifications"]
-  end
- subgraph ADP["Device Adapters - client-side"]
-        VA["Voice Adapter<br>text-to-speech + speech recognition"]
-        MA["Media Adapter<br>photo + video"]
-  end
- subgraph OFF["Offline Support - client-side"]
-        NS["Network Status<br>connectivity + reachability"]
-        CR["Cache-Aware Repositories<br>Decorator"]
-        LC[("Local Cache<br>Drift / SQLite<br>user-scoped · read-only")]
-  end
- subgraph ACC["Access Layer"]
-        API["REST API"]
-        WS["WebSocket / STOMP<br>/ws"]
-  end
- subgraph SVC["Services Layer"]
-        AUTH["Authentication"]
-        PREF["Preferences"]
-        VLT["Vault"]
-        RM["Recipe Management"]
-        SLS["Shopping List"]
-        PAN["Pantry"]
-        ING["Ingredient"]
-        NUT["Nutritional Calculator"]
-        NOTIF["Notification<br>Mediator"]
-  end
- subgraph REC["Recommendation Service"]
-        PF["Preference Filter"]
-        HE["Heuristic Engine"]
-        RP["Recommendation Processor"]
-  end
- subgraph EXT["External Systems Layer"]
-        INDS["Ingredient and<br>Nutrition Data Service<br>USDA via Adapter"]
-        OBJ["Object Storage<br>Google Cloud Storage"]
-  end
- subgraph PERS["Persistence Layer"]
-        DB[("User<br>Recipe Vault<br>Pantry<br>Shopping List<br>Ingredient Catalogue<br>Ingredient Category<br>Notifications<br>Invitations<br>Recipe Edit Locks<br>Preference Weights")]
-  end
- subgraph s1["Legend"]
-        n1["dotted line: offline or non-runtime relationship<br>solid line: primary request path"]
-  end
- 
-    PRES <-- "request / response" --> API
-    PRES <-- "live events (STOMP)" --> WS
-    ACC <--> SVC
-    NOTIF -- "pushes live events" --> WS
-    SVC <--> PERS
-    SVC <-- "invoked via backend only" --> REC
-    EXT -- "ingredient / nutrition data" --> SVC
-    SVC -- "issues signed upload URLs" --> OBJ
-    ADP -- "signed-URL upload" --> OBJ
-    PRES <-- "voice / media calls" --> ADP
-    LC -. "caches subset of" .-> PERS
-    NS -. "online / offline signal" .-> PRES
-    CR -. "falls back to" .-> LC
-    LC <-. "cache-aside read" .-> PRES
- 
-    style PRES fill:#b0e3e6,stroke:#0e8088,color:#000
-    style ADP fill:#eeeeee,stroke:#666666,color:#000
-    style ACC fill:#ffe6cc,stroke:#d79b00,color:#000
-    style SVC fill:#fff2cc,stroke:#d6b656,color:#000
-    style PERS fill:#e1d5e7,stroke:#9673a6,color:#000
-    style REC fill:#dae8fc,stroke:#6c8ebf,color:#000
-    style EXT fill:#d5e8d4,stroke:#82b366,color:#000
-    style OFF fill:#f8cecc,stroke:#b85450,color:#000
-
-```
+[View Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Architectural-Diagram-V4.pdf)
 
 Note: the diagram above shows the high-level architecture only. See the Detailed Design diagram (Frontend Component Architecture and Backend Layer Architecture) at [View Detailed Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Detailed-Architectural-Diagram-Page-2-V3.pdf), which is not represented in the mermaid diagram above.
 
@@ -338,6 +224,6 @@ Note: the diagram above shows the high-level architecture only. See the Detailed
 
 ---
 
-Updated 3 September 2026
+Updated 30 September 2026
 
 

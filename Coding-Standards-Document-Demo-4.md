@@ -15,20 +15,22 @@ This document defines the coding conventions, architectural standards, and repos
 - [Backend: Spring Boot and Java](#backend-spring-boot-and-java)
 - [Recommendation Engine: Python](#recommendation-engine-python)
 - [Security and Authentication](#security-and-authentication)
+- [Realtime Communication and WebSockets](#realtime-communication-and-websockets)
 - [Offline and Local Storage](#offline-and-local-storage)
 - [External Services](#external-services)
+- [Recipe Media](#recipe-media)
 - [Nutrition and Measurement Data](#nutrition-and-measurement-data)
 - [Maintenance](#maintenance)
 
 ## Core Engineering Principles
 
-### DRY — Don't Repeat Yourself
+### DRY - Don't Repeat Yourself
 
 Avoid duplicating logic. Shared behaviour should be extracted into reusable components, services, utilities, repositories, or widgets where appropriate.
 
 DRY supports maintainability by ensuring that a change generally needs to be made in one place.
 
-### KISS — Keep It Simple
+### KISS - Keep It Simple
 
 Prefer the simplest implementation that correctly meets the requirement. Simple solutions are easier to understand, test, review, maintain, and extend.
 
@@ -51,18 +53,28 @@ Mealchemy/
 │   └── settings.json
 ├── backend/
 │   ├── src/main/java/com/mealchemy/
+│   │   ├── allergens/
 │   │   ├── auth/
 │   │   ├── category/
 │   │   ├── config/
 │   │   ├── cuisinetype/
+│   │   ├── dietaryrestrictions/
+│   │   ├── engine/
 │   │   ├── equipment/
+│   │   ├── externallinks/
 │   │   ├── ingredient/
+│   │   ├── mealprep/
+│   │   ├── moderation/
 │   │   ├── nutritionalcalculator/
+│   │   ├── nutritionalgoals/
 │   │   ├── pantry/
 │   │   ├── preference/
+│   │   ├── profile/
 │   │   ├── recipe/
 │   │   ├── shared/
 │   │   ├── shoppinglist/
+│   │   ├── swipes/
+│   │   ├── tags/
 │   │   ├── unit/
 │   │   ├── vault/
 │   │   └── MealchemyApplication.java
@@ -89,17 +101,25 @@ Mealchemy/
 │   │   │   ├── theme/
 │   │   │   └── utils/
 │   │   ├── features/
+│   │   │   ├── admin/
 │   │   │   ├── auth/
+│   │   │   ├── cook_mode/
 │   │   │   ├── dashboard/
 │   │   │   ├── discovery/
+│   │   │   ├── external_links/
+│   │   │   ├── favourites/
 │   │   │   ├── guided_discovery/
 │   │   │   ├── help/
 │   │   │   ├── ingredients/
+│   │   │   ├── meal_plan/
+│   │   │   ├── notifications/
 │   │   │   ├── offline/
 │   │   │   ├── pantry/
 │   │   │   ├── preference/
+│   │   │   ├── profile/
 │   │   │   ├── recipe/
 │   │   │   ├── shopping_lists/
+│   │   │   ├── sizzles/
 │   │   │   └── vault/
 │   │   └── main.dart
 │   ├── test/
@@ -108,10 +128,15 @@ Mealchemy/
 │   ├── macos/
 │   └── pubspec.yaml
 ├── infrastructure/                     ← Docker and Compose configuration
-├── landing/
+├── landing-page/
+├── nfr-tests/                           ← Non-functional test assets and scripts
+├── wiki/                                ← Project standards and technical guidance
 ├── .env.example
+├── .gitleaks.toml
+├── .secrets.example
+├── firebase.json
 ├── README.md
-└── wiki/
+└── sonar-project.properties
 ```
 
 The repository tree must be updated when significant packages, services, or top-level directories are introduced or removed.
@@ -446,6 +471,14 @@ The recommendation-engine standards remain provisional until its linting, type-c
 - Personal and user-specific data must only be accessible to authorised users.
 - Security-sensitive changes require relevant tests and explicit review.
 
+## Realtime Communication and WebSockets
+
+- Realtime communication uses authenticated STOMP over the `/ws` WebSocket endpoint.
+- JWTs must be supplied in the STOMP `CONNECT` frame, and subscriptions must remain user-scoped and explicitly allowlisted.
+- WebSocket connection, reconnection, parsing, and disposal logic belongs in a dedicated service rather than widgets.
+- Realtime events supplement persisted REST data; clients must reconcile authoritative state after missed connections.
+- Authentication, permitted destinations, reconnection, malformed payloads, and state updates require automated tests.
+
 ## Offline and Local Storage
 
 - Offline application data is read-only unless a feature explicitly implements an approved and tested synchronisation strategy.
@@ -479,6 +512,14 @@ External services, including USDA, must be accessed through an adapter or provid
 - User-facing nutritional information derived from external data must include the approved accuracy disclaimer.
 - External-service failures must not crash the application or expose raw third-party error responses to users.
 
+## Recipe Media
+
+- Recipe photos and optional videos are stored as media URLs; videos currently support MP4 files up to 50 MB.
+- The frontend and backend must validate media type and size, while ownership validation remains a backend responsibility.
+- Media is uploaded directly to approved storage using backend-generated signed URLs, and recipe state is updated only after a successful upload.
+- Replacement, removal, and storage cleanup must preserve transaction integrity and must not delete unowned external media.
+- Media selection, display, and Sizzles playback belong in their feature-specific models, repositories, providers, services, and widgets, with loading, error, poster, playback, and upload behaviour covered by tests.
+
 ## Nutrition and Measurement Data
 
 - Canonical quantity normalisation and unit conversion are backend responsibilities.
@@ -510,3 +551,7 @@ The document should be updated when:
 - The team agrees on revised naming, branching, review, or deployment practices.
 
 Changes to this document should be reviewed by the team so that the standards remain accurate, practical, and consistently applied.
+
+----
+
+*last updated 30 September 2026*

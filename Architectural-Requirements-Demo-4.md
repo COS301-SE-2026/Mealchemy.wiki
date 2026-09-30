@@ -251,13 +251,22 @@ flowchart TB
         PA["Pantry"]
         SL["Shopping List"]
         GD["Guided Discovery"]
+        SZ["Sizzles"]
+        HF["Hands-Free Cooking<br>and Timers"]
+        NT["Notifications"]
+  end
+ subgraph ADP["Device Adapters - client-side"]
+        VA["Voice Adapter<br>text-to-speech + speech recognition"]
+        MA["Media Adapter<br>photo + video"]
   end
  subgraph OFF["Offline Support - client-side"]
         NS["Network Status<br>connectivity + reachability"]
+        CR["Cache-Aware Repositories<br>Decorator"]
         LC[("Local Cache<br>Drift / SQLite<br>user-scoped · read-only")]
   end
  subgraph ACC["Access Layer"]
-        API["API"]
+        API["REST API"]
+        WS["WebSocket / STOMP<br>/ws"]
   end
  subgraph SVC["Services Layer"]
         AUTH["Authentication"]
@@ -267,6 +276,8 @@ flowchart TB
         SLS["Shopping List"]
         PAN["Pantry"]
         ING["Ingredient"]
+        NUT["Nutritional Calculator"]
+        NOTIF["Notification<br>Mediator"]
   end
  subgraph REC["Recommendation Service"]
         PF["Preference Filter"]
@@ -274,34 +285,39 @@ flowchart TB
         RP["Recommendation Processor"]
   end
  subgraph EXT["External Systems Layer"]
-        INDS["Ingredient and<br>Nutrition Data Service"]
+        INDS["Ingredient and<br>Nutrition Data Service<br>USDA via Adapter"]
+        OBJ["Object Storage<br>Google Cloud Storage"]
   end
  subgraph PERS["Persistence Layer"]
-        DB[("User<br>Recipe Vault<br>Pantry<br>Shopping List<br>Ingredient Catalogue<br>Ingredient Category")]
+        DB[("User<br>Recipe Vault<br>Pantry<br>Shopping List<br>Ingredient Catalogue<br>Ingredient Category<br>Notifications<br>Invitations<br>Recipe Edit Locks<br>Preference Weights")]
   end
  subgraph s1["Legend"]
-        n1["-----------&gt; : dotted - offline / non-runtime relationship<br>————————&gt; : solid - primary request path"]
+        n1["dotted line: offline or non-runtime relationship<br>solid line: primary request path"]
   end
-    PRES L_PRES_ACC_0@<-- request / response --> ACC
-    SVC <--> PERS
-    SVC <-- invoked via backend only --> REC
-    EXT -- ingredient / nutrition data --> SVC
-    LC L_LC_PERS_0@-. caches subset of .-> PERS
-    NS -. online / offline signal .-> PRES
+ 
+    PRES <-- "request / response" --> API
+    PRES <-- "live events (STOMP)" --> WS
     ACC <--> SVC
-    LC L_LC_PRES_0@<-. "cache-aside read" .-> PRES
-
+    NOTIF -- "pushes live events" --> WS
+    SVC <--> PERS
+    SVC <-- "invoked via backend only" --> REC
+    EXT -- "ingredient / nutrition data" --> SVC
+    SVC -- "issues signed upload URLs" --> OBJ
+    ADP -- "signed-URL upload" --> OBJ
+    PRES <-- "voice / media calls" --> ADP
+    LC -. "caches subset of" .-> PERS
+    NS -. "online / offline signal" .-> PRES
+    CR -. "falls back to" .-> LC
+    LC <-. "cache-aside read" .-> PRES
+ 
     style PRES fill:#b0e3e6,stroke:#0e8088,color:#000
+    style ADP fill:#eeeeee,stroke:#666666,color:#000
     style ACC fill:#ffe6cc,stroke:#d79b00,color:#000
     style SVC fill:#fff2cc,stroke:#d6b656,color:#000
     style PERS fill:#e1d5e7,stroke:#9673a6,color:#000
     style REC fill:#dae8fc,stroke:#6c8ebf,color:#000
     style EXT fill:#d5e8d4,stroke:#82b366,color:#000
     style OFF fill:#f8cecc,stroke:#b85450,color:#000
-
-    L_PRES_ACC_0@{ curve: linear } 
-    L_LC_PERS_0@{ curve: linear } 
-    L_LC_PRES_0@{ curve: linear }
 
 ```
 

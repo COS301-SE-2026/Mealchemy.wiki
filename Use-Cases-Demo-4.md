@@ -325,7 +325,7 @@ Please scroll down.
 **TUCBW** the logged-in user navigates to the Ingredients drop down section in the Nutrition tab in a recipe.  
 **TUCEW** the user can see the individual nutrition values (calories, protein, carbs, fat, fibre and sodium) for each ingredient in the recipe.
 
-## 4: Scale Recipe's Seriving Size
+## 4: Scale Recipe's Serving Size
 **TUCBW** the logged-in user navigates to a selected recipe's details and temporarily adjusts the serving size.  
 **TUCEW** the user can see the recipe's ingredients adjusted accordingly.
 

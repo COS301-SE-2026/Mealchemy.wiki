@@ -136,7 +136,9 @@ The 80% coverage threshold is the enforced project baseline for both backend and
 | 1,000-user paced result | `nfr-tests/results/recipe-concurrency-1000vu-paced.json` |
 | ZAP preparation and evaluation tools | `nfr-tests/security/zap/` |
 
+
 Screenshot evidence can be found in Mealchemy/diagrams/NFR-Screenshots.pdf
+
 ---
 
 *Last updated: 30 September 2026*

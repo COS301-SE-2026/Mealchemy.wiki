@@ -239,9 +239,9 @@ This keeps the undo logic isolated from the swipe-handling logic itself.
 
 ## Architectural Diagram
 
-[View Architectural Diagram (PDF)](https://github.com/COS301-SE-2026/Mealchemy/blob/main/diagrams/Architecture-diagram-Page1-V3.pdf)
 
 ```mermaid
+
 
 flowchart TB
  subgraph PRES["Presentation Layer"]
